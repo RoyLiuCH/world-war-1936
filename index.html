@@ -3897,13 +3897,17 @@ function fightTick(){
   units.forEach(u=>{ unitById[u.id]=u; });
   
   // Find all battles: units of different warring countries in same province
+  // v2.3.0：用 combatSideOf() 而不是 u.country —— 「仍听我指挥」的志愿军（country=派出国、
+  // volunteerFor=受援国）要和受援国编为同一方，去打受援国的敌人。
   for(let p of provinces){
     let factions = {};
     p.unitIds.forEach(uid=>{
       let u = unitById[uid];
       if(!u) return;
-      if(!factions[u.country]) factions[u.country]=[];
-      factions[u.country].push(u);
+      let side = combatSideOf(u);
+      if(!side) return;
+      if(!factions[side]) factions[side]=[];
+      factions[side].push(u);
     });
     let cids = Object.keys(factions);
     for(let i=0;i<cids.length;i++){
@@ -4162,11 +4166,12 @@ function fightTick(){
       }
     }
     
-    // Check capture: if only one country's units remain and it's not the controller
+    // Check capture: if only one side's units remain and it's not the controller
+    // v2.3.0：志愿军打下的省归「作战归属」国（受援国），而不是派出国
     let survivorsAfter = {};
     p.unitIds.forEach(uid=>{
       let u = unitById[uid];
-      if(u) survivorsAfter[u.country] = (survivorsAfter[u.country]||0) + 1;
+      if(u){ let side = combatSideOf(u); survivorsAfter[side] = (survivorsAfter[side]||0) + 1; }
     });
     let survivorCids = Object.keys(survivorsAfter);
     if(survivorCids.length === 1 && survivorCids[0] !== p.controller){
@@ -4248,9 +4253,10 @@ function fightTick(){
     if(u.org<=0 && !u.moving && u.provinceId !== null){
       let p = provinces[u.provinceId];
       if(p){
+        let side = combatSideOf(u);
         let neighbors = getNeighbors(p.id).filter(n=>{
           let np = provinces[n];
-          return np && np.controller === u.country;
+          return np && np.controller === side;
         });
         if(neighbors.length>0) moveUnit(u, neighbors[0]);
       }
@@ -4297,7 +4303,8 @@ function moveUnit(unit, toProvinceId){
     unit.fighting = false;
     unit.fightTarget = null;
     // If flying into enemy territory, start air combat
-    if(areAtWar(unit.country, to.controller)){
+    // v2.3.0：志愿军按「作战归属」判定敌我（仍听我指挥的志愿军也要能打受援国的敌人）
+    if(areAtWar(combatSideOf(unit), to.controller)){
       unit.fighting = true;
       unit.fightTarget = toProvinceId;
     }
@@ -4344,8 +4351,10 @@ function moveUnit(unit, toProvinceId){
   unit.fightTarget = null;
   
   // Check if entering enemy territory
-  if(to.controller !== unit.country){
-    if(areAtWar(unit.country, to.controller)){
+  // v2.3.0：志愿军按「作战归属」判定敌我
+  let unitSide = combatSideOf(unit);
+  if(to.controller !== unitSide){
+    if(areAtWar(unitSide, to.controller)){
       // Attack!
       unit.fighting = true;
       unit.fightTarget = toProvinceId;
@@ -6985,7 +6994,10 @@ function renderProvPanel(){
       let icon = u.type==='destroyer' ? '⚓' : (u.type==='carrier' ? '🛩' : (u.type==='submarine' ? '🦈' : (u.type==='fighter' ? '✈️' : (u.type==='bomber' ? '💣' : ''))));
       // 经验等级标记
       let lvlTag = u.lvl>0 ? (u.lvl>=3?'<span style="color:#ffd700">★★★</span>':u.lvl===2?'<span style="color:#f0c040">★★</span>':'<span style="color:#8fb8e8">★</span>') : '';
-      let k = icon + UNIT_TYPES[u.type].name+'('+COUNTRY_DEFS[u.country].short+')'+lvlTag;
+      // v2.3.0：志愿军标注（谁派来的）
+      let volTag = (u.volunteer && u.origin && u.origin!==u.country)
+        ? '<span style="color:#7ee787">🪖'+(COUNTRY_DEFS[u.origin]||{short:u.origin}).short+'志愿军</span>' : '';
+      let k = icon + UNIT_TYPES[u.type].name+'('+COUNTRY_DEFS[u.country].short+')'+lvlTag+volTag;
       counts[k] = (counts[k]||0)+1;
     });
     for(let k in counts) html += `${k}×${counts[k]} `;
@@ -7082,6 +7094,9 @@ function gameTick(){
     checkPuppetRevolt();
     // AI 偶尔向你申请军队通行权（国境开放）
     aiAskAccessFromPlayer();
+    // v2.3.0：AI 互签互不侵犯条约 + 向盟友/友邦派遣志愿军
+    aiSignPacts();
+    aiSendVolunteers();
   }
   
   // 历史事件系统已移除：历史进程改由国策树（FOCUS_TREES）驱动，AI 按历史线推行国策
@@ -9415,6 +9430,297 @@ function lendLease(cid, eqType, amount){
   updateUI();
 }
 
+// ==================== 志愿军（Volunteer Forces）v2.3.0 ====================
+// 用户需求：「志愿军，就是直接派遣到该个国家进行支援」——从自己现有部队里抽调（自愿），
+// 开进受援国境内参战；指挥权可切换：仍由本国指挥（self）或交给受援国指挥（host）。
+// 数据结构：
+//   u.origin       派出国（志愿军才有；用于显示「德国志愿军」与撤回）
+//   u.volunteerFor 受援国
+//   u.volunteer    true = 志愿军标记
+// 指挥模式：
+//   host → u.country = 受援国（完全归对方，战斗/占领/伤亡都按对方算，最稳）
+//   self → u.country = 派出国，靠 combatSideOf() 把「作战归属」映射成受援国
+const VOLUNTEER_MAX_PER_TARGET = 5;    // 单个受援国最多接收 5 支
+const VOLUNTEER_MAX_TOTAL = 10;        // 玩家同时在外志愿军上限
+const VOLUNTEER_REL_GAIN = 10;         // 派遣一次关系 +10
+const VOLUNTEER_MIN_REL = -20;         // 敌对国不能派（关系低于此值视为敌对）
+
+// 部队的「作战归属」：志愿军即便仍由本国指挥，也按受援国编制参战。
+// 战斗分组、占领判定、撤退路线都必须走这个函数，否则志愿军帮别人打下的省会被算成自己的。
+function combatSideOf(u){
+  if(!u) return null;
+  if(u.volunteerFor && u.country !== u.volunteerFor) return u.volunteerFor;
+  return u.country;
+}
+function isVolunteer(u){ return !!(u && u.volunteer); }
+// 某国在外的志愿军（含两种指挥模式）
+function volunteersSentBy(cid){
+  return units.filter(u=>isVolunteer(u) && u.origin===cid);
+}
+// 某国境内的外国志愿军数量
+function volunteersIn(cid){
+  return units.filter(u=>isVolunteer(u) && u.volunteerFor===cid && u.origin!==cid).length;
+}
+// 能否向目标国派遣志愿军
+function canSendVolunteers(cid){
+  if(!game.player || !cid) return {ok:false, why:'无效目标'};
+  if(cid===game.player) return {ok:false, why:'不能向自己派遣'};
+  let ec = countries[cid], cd = COUNTRY_DEFS[cid];
+  if(!ec || ec.eliminated || !cd) return {ok:false, why:'目标国已灭亡'};
+  if(areAtWar(game.player, cid)) return {ok:false, why:'交战国不能派遣志愿军'};
+  let rel = (game.relations[game.player] && game.relations[game.player][cid]) || 0;
+  if(rel < VOLUNTEER_MIN_REL) return {ok:false, why:'两国关系过于敌对'};
+  if(volunteersIn(cid) >= VOLUNTEER_MAX_PER_TARGET) return {ok:false, why:'该国志愿军已达上限'};
+  if(volunteersSentBy(game.player).length >= VOLUNTEER_MAX_TOTAL) return {ok:false, why:'在外志愿军已达上限'};
+  if(myVolunteerSourcePool() <= 0) return {ok:false, why:'没有可抽调的空闲部队'};
+  return {ok:true};
+}
+// 可抽调兵力池：本国境内、非交战、非行军的**陆军**部队（首都守备也允许抽，但排最后）
+// 只抽陆军：海空军直接瞬移到受援国首都会出现「舰队开进内陆国」的怪事。
+function volunteerIsLandUnit(u){
+  let t = UNIT_TYPES[u.type] || {};
+  return !t.air && !t.naval;
+}
+function myVolunteerSourcePool(){
+  let cid = game.player;
+  if(!cid) return 0;
+  return units.filter(u=>u.country===cid && !isVolunteer(u) && !u.moving && volunteerIsLandUnit(u) &&
+    provinces[u.provinceId] && provinces[u.provinceId].controller===cid).length;
+}
+// 挑选可抽调的部队：优先非首都、非交战、血量高
+function pickVolunteerUnits(cid, count){
+  let myProvs = provinces.filter(p=>p.controller===cid);
+  let capIds = new Set(myProvs.filter(p=>p.capital).map(p=>p.id));
+  let pool = units.filter(u=>u.country===cid && !isVolunteer(u) && !u.moving && volunteerIsLandUnit(u) &&
+    provinces[u.provinceId] && provinces[u.provinceId].controller===cid);
+  // 首都守备排最后，避免一抽就空城
+  pool.sort((a,b)=>{
+    let ca = capIds.has(a.provinceId)?1:0, cb = capIds.has(b.provinceId)?1:0;
+    if(ca!==cb) return ca-cb;
+    if(!!a.fighting !== !!b.fighting) return a.fighting?1:-1;
+    return (b.hp/b.maxHp) - (a.hp/a.maxHp);
+  });
+  return pool.slice(0, count);
+}
+// 目标国的接收省：优先首都，其次第一个被其控制的省
+function volunteerHostProvince(cid){
+  let ps = provinces.filter(p=>p.controller===cid);
+  if(!ps.length) return null;
+  return (ps.find(p=>p.capital) || ps[0]).id;
+}
+// 派遣志愿军：mode = 'self'（仍听我指挥）| 'host'（交给对方指挥）
+function sendVolunteers(cid, count, mode){
+  let chk = canSendVolunteers(cid);
+  if(!chk.ok){ addLog('⚠️', chk.why); return false; }
+  let hostPid = volunteerHostProvince(cid);
+  if(hostPid===null){ addLog('⚠️','目标国没有可用省份'); return false; }
+  let picks = pickVolunteerUnits(game.player, Math.max(1, count||3));
+  if(!picks.length){ addLog('⚠️','没有可抽调的空闲部队'); return false; }
+  let hostName = COUNTRY_DEFS[cid].short;
+  picks.forEach(u=>{
+    // 从原省 unitIds 移除
+    let from = provinces[u.provinceId];
+    if(from && from.unitIds) from.unitIds = from.unitIds.filter(id=>id!==u.id);
+    u.provinceId = hostPid;
+    u.moving = false; u.moveTo = null; u.moveProgress = 0; u.moveTotal = 0;
+    u.fighting = false; u.fightTarget = null;
+    u.volunteer = true;
+    u.origin = game.player;
+    u.volunteerFor = cid;
+    if(mode === 'host') u.country = cid;   // 交给对方指挥
+    let hp = provinces[hostPid];
+    if(hp && hp.unitIds && hp.unitIds.indexOf(u.id)<0) hp.unitIds.push(u.id);
+  });
+  let rel = (game.relations[game.player] && game.relations[game.player][cid]) || 0;
+  if(game.relations[game.player]) game.relations[game.player][cid] = Math.min(100, rel + VOLUNTEER_REL_GAIN);
+  let modeTxt = (mode==='host') ? '归'+hostName+'指挥' : '仍由你指挥';
+  addLog('🪖','派遣 '+picks.length+' 支志愿军前往 '+hostName+' 参战（'+modeTxt+'）');
+  updateUI();
+  return picks.length;
+}
+// 撤回全部在外志愿军
+function recallVolunteers(){
+  let cid = game.player;
+  if(!cid) return 0;
+  let home = provinces.find(p=>p.controller===cid && p.capital) || provinces.find(p=>p.controller===cid);
+  if(!home){ addLog('⚠️','你没有可撤回的领土'); return 0; }
+  let list = volunteersSentBy(cid);
+  if(!list.length){ addLog('⚠️','没有在外志愿军'); return 0; }
+  list.forEach(u=>{
+    let from = provinces[u.provinceId];
+    if(from && from.unitIds) from.unitIds = from.unitIds.filter(id=>id!==u.id);
+    u.provinceId = home.id;
+    u.country = cid;
+    u.volunteer = false; u.origin = null; u.volunteerFor = null;
+    u.moving = false; u.moveTo = null; u.fighting = false; u.fightTarget = null;
+    if(home.unitIds.indexOf(u.id)<0) home.unitIds.push(u.id);
+  });
+  addLog('🪖','撤回 '+list.length+' 支志愿军，返回本土');
+  updateUI();
+  return list.length;
+}
+// 派遣志愿军弹窗：数量 + 指挥权（仍听我指挥 / 交给对方）
+function openVolunteerDialog(cid){
+  let cd = COUNTRY_DEFS[cid];
+  if(!cd) return;
+  let chk = canSendVolunteers(cid);
+  if(!chk.ok){ addLog('⚠️', chk.why); return; }
+  let pool = myVolunteerSourcePool();
+  let room = Math.min(pool, VOLUNTEER_MAX_TOTAL - volunteersSentBy(game.player).length);
+  let n1 = Math.min(1, room), n3 = Math.min(3, room), n5 = Math.min(5, room);
+  let ov = document.getElementById('volunteer-overlay');
+  if(!ov){
+    ov = document.createElement('div');
+    ov.className = 'modal-overlay';
+    ov.id = 'volunteer-overlay';
+    ov.style.zIndex = '262';
+    document.body.appendChild(ov);
+  }
+  let mkBtn = (n, mode, label, color, bg) =>
+    `<button class="btn-sm" style="font-size:11px;padding:5px 9px;margin:2px;background:${bg};color:${color}"
+      onclick="doSendVolunteers('${cid}',${n},'${mode}')">${label}</button>`;
+  let counts = [5,3,1].filter(n=>n<=room);
+  let selfBtns = counts.map(n=>mkBtn(n,'self',n+' 支','#7ee787','#1a4a3a')).join('');
+  let hostBtns = counts.map(n=>mkBtn(n,'host',n+' 支','#a78bfa','#3a2a5c')).join('');
+  ov.innerHTML = `<div class="modal-box" style="max-width:430px;text-align:left">
+    <h3 style="margin:0 0 6px;color:#7ee787">🪖 派遣志愿军 · ${cd.flag} ${cd.short}</h3>
+    <div style="font-size:11px;color:#c9d1d9;margin-bottom:8px">
+      从你的部队中抽调（自愿），开赴 ${cd.short} 境内参战。<br>
+      可抽调空闲部队：<b>${pool}</b> 支 · 在外志愿军：<b>${volunteersSentBy(game.player).length}</b>/${VOLUNTEER_MAX_TOTAL}
+    </div>
+    <div style="font-size:11px;color:#8b949e;margin:6px 0 2px">① 🎖️ <b style="color:#7ee787">仍由你指挥</b> —— 国籍不变、你还能调动，但按 ${cd.short} 的敌我关系作战，它打下的省归它</div>
+    <div style="margin-bottom:6px">${selfBtns || '<span style="font-size:10px;color:#8b949e">没有可抽调部队</span>'}</div>
+    <div style="font-size:11px;color:#8b949e;margin:6px 0 2px">② 🎭 <b style="color:#a78bfa">交给对方指挥</b> —— 部队并入 ${cd.short} 军队，由它调度，你不能再直接指挥</div>
+    <div style="margin-bottom:8px">${hostBtns || '<span style="font-size:10px;color:#8b949e">没有可抽调部队</span>'}</div>
+    <div style="text-align:right">
+      <button class="btn-sm" style="font-size:11px;background:#333;color:#c9d1d9" onclick="closeVolunteerDialog()">取消</button>
+    </div>
+  </div>`;
+  ov.style.display = 'flex';
+}
+function closeVolunteerDialog(){
+  let ov = document.getElementById('volunteer-overlay');
+  if(ov) ov.style.display = 'none';
+}
+function doSendVolunteers(cid, count, mode){
+  closeVolunteerDialog();
+  sendVolunteers(cid, count, mode);
+}
+// AI 派志愿军：对盟友或关系好的交战国支援（每国每周最多 1 支）
+function aiSendVolunteers(){
+  for(let cid in countries){
+    let c = countries[cid];
+    if(!c || c.eliminated || cid===game.player) continue;
+    if(COUNTRY_DEFS[cid] && COUNTRY_DEFS[cid].puppetOf) continue;
+    // 自己的兵够多才派（不要求自己正在打仗——HOI4 里志愿军正是「不参战也能支援」）
+    let myUnits = units.filter(u=>u.country===cid && !isVolunteer(u) && !u.moving && volunteerIsLandUnit(u));
+    if(myUnits.length < 5) continue;
+    if(Math.random() > 0.3) continue;           // 每周约 30% 概率尝试，避免全球志愿军泛滥
+    if(volunteersSentBy(cid).length >= 2) continue;
+    // 找一个盟友/关系好的交战目标（不是自己）
+    for(let tid in countries){
+      if(tid===cid || countries[tid].eliminated) continue;
+      let rel = (game.relations[cid] && game.relations[cid][tid]) || 0;
+      if(rel < 50 && !areAllies(cid, tid)) continue;
+      if(areAtWar(cid, tid)) continue;
+      if(volunteersIn(tid) >= VOLUNTEER_MAX_PER_TARGET) continue;
+      let tidAtWar = game.wars.some(w=>w.attacker===tid || w.defender===tid);
+      if(!tidAtWar) continue;
+      let hostPid = volunteerHostProvince(tid);
+      if(hostPid===null) continue;
+      let u = myUnits[0];
+      let from = provinces[u.provinceId];
+      if(from && from.unitIds) from.unitIds = from.unitIds.filter(id=>id!==u.id);
+      u.provinceId = hostPid; u.moving=false; u.moveTo=null; u.fighting=false; u.fightTarget=null;
+      u.volunteer = true; u.origin = cid; u.volunteerFor = tid;
+      // 只有 AI 受援国才接管指挥；玩家受援时保持原国籍，玩家不能白拿一支军队
+      if(tid !== game.player && Math.random() < 0.5) u.country = tid;
+      let hp = provinces[hostPid];
+      if(hp && hp.unitIds && hp.unitIds.indexOf(u.id)<0) hp.unitIds.push(u.id);
+      addLog('🪖', COUNTRY_DEFS[cid].short+' 向 '+COUNTRY_DEFS[tid].short+' 派出志愿军');
+      break;
+    }
+  }
+}
+
+// ==================== 互不侵犯条约（玩家主动签约）v2.3.0 ====================
+// 用户需求：「所有国家都可以签，前提是和这个国家的关系较好」——关系 >29 或盟友即可；
+// 中立国只要关系够好同样能签（neutral 标志不参与判定）。引擎已有 hasPact/declareWar 拦截，
+// 这里补的是「玩家与 AI 主动签约」的入口。
+const PACT_REL_MIN = 30;     // 关系 ≥30（即 >29）
+const PACT_COST = 150;       // 外交费用
+const PACT_DAYS = 365;       // 有效期 1 年
+
+function canSignPact(cid){
+  if(!game.player || !cid) return {ok:false, why:'无效目标'};
+  if(cid===game.player) return {ok:false, why:'不能与自己签约'};
+  let ec = countries[cid], cd = COUNTRY_DEFS[cid];
+  if(!ec || ec.eliminated || !cd) return {ok:false, why:'目标国已灭亡'};
+  if(areAtWar(game.player, cid)) return {ok:false, why:'交战国不能签约'};
+  if(hasPact(game.player, cid)) return {ok:false, why:'已有互不侵犯条约'};
+  let rel = (game.relations[game.player] && game.relations[game.player][cid]) || 0;
+  let allied = areAllies(game.player, cid);
+  if(!allied && rel < PACT_REL_MIN) return {ok:false, why:'关系需 ≥'+PACT_REL_MIN+'（当前 '+rel+'）'};
+  return {ok:true, allied};
+}
+function signPact(cid){
+  let chk = canSignPact(cid);
+  if(!chk.ok){ addLog('⚠️', chk.why); return false; }
+  let c = countries[game.player];
+  if(c.cash < PACT_COST){ addLog('⚠️','外交费用不足（需要 '+PACT_COST+'💰）'); return false; }
+  c.cash -= PACT_COST;
+  let until = game.tick + PACT_DAYS;
+  if(!c.pacts) c.pacts = {};
+  if(!countries[cid].pacts) countries[cid].pacts = {};
+  c.pacts[cid] = until;
+  countries[cid].pacts[game.player] = until;
+  let rel = game.relations[game.player][cid]||0;
+  game.relations[game.player][cid] = Math.min(100, rel + 10);
+  if(game.relations[cid]) game.relations[cid][game.player] = Math.min(100, (game.relations[cid][game.player]||0) + 10);
+  addLog('📜','与 '+COUNTRY_DEFS[cid].short+' 签订互不侵犯条约（'+PACT_DAYS+' 天，费用 '+PACT_COST+'💰）');
+  updateUI();
+  return true;
+}
+function breakPact(cid){
+  if(!game.player) return;
+  let c = countries[game.player];
+  if(!c.pacts || c.pacts[cid]===undefined){ addLog('⚠️','没有与该国的条约'); return; }
+  delete c.pacts[cid];
+  if(countries[cid] && countries[cid].pacts) delete countries[cid].pacts[game.player];
+  if(game.relations[game.player]) game.relations[game.player][cid] = Math.max(-100, (game.relations[game.player][cid]||0) - 25);
+  if(game.relations[cid]) game.relations[cid][game.player] = Math.max(-100, (game.relations[cid][game.player]||0) - 25);
+  c.stability = Math.max(0, c.stability - 5);
+  addLog('📜','💔 单方面撕毁与 '+COUNTRY_DEFS[cid].short+' 的互不侵犯条约（关系 -25，稳定 -5）');
+  updateUI();
+}
+// AI 主动签约：关系好的国家互相签，避免被打
+function aiSignPacts(){
+  for(let cid in countries){
+    let c = countries[cid];
+    if(!c || c.eliminated || cid===game.player) continue;
+    if(COUNTRY_DEFS[cid] && COUNTRY_DEFS[cid].puppetOf) continue;
+    let myUnits = units.filter(u=>u.country===cid);
+    if(!myUnits.length) continue;
+    if(Math.random() > 0.12) continue;          // 每周约 12% 概率尝试
+    for(let tid in countries){
+      if(tid===cid || countries[tid].eliminated) continue;
+      if(areAtWar(cid, tid) || areAllies(cid, tid)) continue;
+      if(hasPact(cid, tid)) continue;
+      let rel = (game.relations[cid] && game.relations[cid][tid]) || 0;
+      if(rel < 45) continue;
+      let until = game.tick + PACT_DAYS;
+      if(!c.pacts) c.pacts = {};
+      if(!countries[tid].pacts) countries[tid].pacts = {};
+      c.pacts[tid] = until;
+      countries[tid].pacts[cid] = until;
+      if(tid===game.player){
+        addLog('📜', COUNTRY_DEFS[cid].short+' 与你签订互不侵犯条约（'+PACT_DAYS+' 天）');
+      }
+      break;
+    }
+  }
+}
+
 // 外交援助：花钱提升关系
 function diploAid(cid){
   if(!game.player) return;
@@ -10998,7 +11304,16 @@ function renderActiveTab(){
       
     case 'dip':
       content.innerHTML = '<div class="panel"><h3>🤝 外交关系</h3>';
-      content.innerHTML += '<p style="font-size:10px;color:#8b949e">🔴敌对 | 🟡冷淡 | 🟢友好</p>';
+      content.innerHTML += '<p style="font-size:10px;color:#8b949e">🔴敌对 | 🟡冷淡 | 🟢友好 · 📜关系≥30 可签互不侵犯条约</p>';
+      // 🪖 在外志愿军总览（v2.3.0）
+      let vSent = volunteersSentBy(game.player);
+      if(vSent.length > 0){
+        let byHost = {};
+        vSent.forEach(u=>{ byHost[u.volunteerFor] = (byHost[u.volunteerFor]||0)+1; });
+        let desc = Object.keys(byHost).map(h=>((COUNTRY_DEFS[h]||{}).short||h)+' '+byHost[h]+'支').join('、');
+        content.innerHTML += `<div style="font-size:10px;color:#7ee787;margin:2px 0 6px">🪖 在外志愿军 ${vSent.length} 支：${desc}
+          <button class="btn-sm" style="font-size:9px;background:#5c1a1a;color:#ff7b72;margin-left:4px" onclick="askConfirm('撤回全部在外志愿军？部队将返回本土。',function(){recallVolunteers();})">🚩 全部撤回</button></div>`;
+      }
       
       let relList = [];
       for(let cid in countries){
@@ -11081,6 +11396,31 @@ function renderActiveTab(){
           content.innerHTML += `<button class="btn-sm" style="font-size:9px" onclick="lendLease('${r.cid}','摩托化装备',5)">+5摩托装</button>`;
           content.innerHTML += `<button class="btn-sm" style="font-size:9px" onclick="lendLease('${r.cid}','坦克',5)">+5坦克</button>`;
           content.innerHTML += `</div>`;
+        }
+        // 🪖 志愿军 / 📜 互不侵犯条约（v2.3.0）：所有未交战、未灭亡的国家都能派兵或签约
+        // 性能：面板有 180 行，这里合并成一次 innerHTML 写入（不要每行多次 +=）
+        if(!r.atWar && !r.dead){
+          let extra = '';
+          let sentHere = units.filter(u=>isVolunteer(u) && u.origin===game.player && u.volunteerFor===r.cid).length;
+          if(sentHere > 0){
+            extra += ` <span style="font-size:9px;color:#7ee787">🪖 你在此有 ${sentHere} 支志愿军</span>`;
+          }
+          if(canSendVolunteers(r.cid).ok){
+            extra += ` <button class="btn-sm" style="font-size:10px;background:#1a4a3a;color:#7ee787" onclick="openVolunteerDialog('${r.cid}')">🪖 派遣志愿军</button>`;
+          }
+          if(hasPact(game.player, r.cid)){
+            let pactLeft = Math.max(0, Math.ceil(((countries[game.player].pacts||{})[r.cid]||0) - game.tick));
+            extra += ` <span style="font-size:9px;color:#7ee787">📜 互不侵犯剩 ${pactLeft} 天</span>`;
+            extra += ` <button class="btn-sm" style="font-size:9px;background:#5c1a1a;color:#ff7b72" onclick="askConfirm('撕毁与 ${cd.short} 的互不侵犯条约？关系 -25、稳定 -5。',function(){breakPact('${r.cid}');})">💔 撕毁</button>`;
+          } else {
+            let pchk = canSignPact(r.cid);
+            if(pchk.ok){
+              extra += ` <button class="btn-sm" style="font-size:10px;background:#3a2a1a;color:#f0c040" onclick="signPact('${r.cid}')">📜 互不侵犯(150💰)</button>`;
+            } else if(!isAlly && r.rel < PACT_REL_MIN){
+              extra += ` <span style="font-size:9px;color:#8b949e">📜 关系 ${r.rel}/30 不足</span>`;
+            }
+          }
+          if(extra) content.innerHTML += extra;
         }
         content.innerHTML += `</div></div>`;
       });
@@ -12547,6 +12887,12 @@ function doLoadFromSlot(slot){
       if(su.fighting && su.fightTarget!==null && su.fightTarget!==undefined){
         if(provinces[su.fightTarget]){ u.fighting = true; u.fightTarget = su.fightTarget; }
       }
+      // v2.3.0 志愿军标记（旧存档无此字段 → 普通部队）
+      if(su.volunteer){
+        u.volunteer = true;
+        u.origin = su.origin || null;
+        u.volunteerFor = su.volunteerFor || null;
+      }
       units.push(u);
       p.unitIds.push(u.id);
     }
@@ -12606,7 +12952,9 @@ function buildSaveData(){
       exp: u.exp || 0, lvl: u.lvl || 0,
       moving: !!u.moving, moveTo: u.moveTo!==undefined?u.moveTo:null,
       moveProgress: u.moveProgress||0, moveTotal: u.moveTotal||0,
-      fighting: !!u.fighting, fightTarget: (u.fightTarget!==undefined&&u.fightTarget!==null)?u.fightTarget:null
+      fighting: !!u.fighting, fightTarget: (u.fightTarget!==undefined&&u.fightTarget!==null)?u.fightTarget:null,
+      // v2.3.0 志愿军：派出国 / 受援国 / 标记（旧存档没有则为 undefined，读档按普通部队处理）
+      origin: u.origin || null, volunteerFor: u.volunteerFor || null, volunteer: !!u.volunteer
     })),
     wars: game.wars,
     alliances: game.alliances,
@@ -13916,8 +14264,13 @@ setSpeed = function(s){
 // ---- 版本与更新日志 ----
 // 每次发布新版本：改 GAME_VERSION，并在 UPDATE_HISTORY 顶部加一条。
 // 玩家打开线上版时若版本号与 localStorage 记录不同，就弹「本次版本更新了以下内容」弹窗。
-const GAME_VERSION = 'v2.2.2';
+const GAME_VERSION = 'v2.3.0';
 const UPDATE_HISTORY = [
+  { ver:'v2.3.0', date:'2026-12-10', items:[
+    '🪖 **志愿军派遣（全新）**：在外交面板点任意国家（未交战）的「🪖 派遣志愿军」，即可从你现役部队里**自愿抽调**几支开进对方境内参战。派遣时可选两种指挥权 —— 🎖️**仍由你指挥**（国籍不变、你还能调动，但会按受援国的敌我关系作战、帮它打下的省会算它的）或 🎭**交给对方指挥**（部队并入该国军队，由它调度）。单个受援国最多 5 支、你在外总数最多 10 支，外交面板顶部可看总览并一键「🚩 全部撤回」。AI 也会向盟友/友邦派志愿军',
+    '📜 **互不侵犯条约（玩家可主动签）**：外交面板上，与某国**关系 ≥30 或互为盟友**时（中立国只要关系够好同样能签）可花 150💰 签 1 年条约。条约期内双方无法互相宣战（国策宣战会先撕毁）；面板显示「剩 N 天」，也可「💔 撕毁」（关系 -25、稳定 -5）。AI 之间也会主动互签，你关系好的邻居可能突然主动找你签',
+    '🗂️ 新增志愿军字段进存档（origin/volunteerFor/volunteer），旧存档读入按普通部队处理，不炸档',
+  ]},
   { ver:'v2.2.2', date:'2026-11-26', items:[
     '🇭🇰 **香港、澳门也纳入历史占领标注**：点开英属香港、葡属澳门，信息卡现在会显示「⚑ **占领区 · 从 中华民国 占领**」—— 和伪满、台湾、朝鲜一样按历史来源标注，而不是当成英/葡的固有领土（香港 1842 南京条约割香港岛、1860 北京条约割九龙、1898 租借新界 99 年；澳门 1557 起葡人居住、1887 中葡和好通商条约「永居管理」）。历史来源**只影响显示**，法理归属/投降/还地逻辑照旧',
   ]},
