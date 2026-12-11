@@ -274,215 +274,215 @@ canvas{display:block}
 // ==================== 数据定义 ====================
 
 const COUNTRY_DEFS = {
-  germany:{id:'germany',name:'德意志国',short:'德国',color:'#5c6b8a',axis:true,leader:'阿道夫·希特勒',flag:'🇩🇪',aggression:90,
+  germany:{id:'germany',name:'德意志国',short:'德国',color:'#8b6d4b',axis:true,leader:'阿道夫·希特勒',flag:'🇩🇪',aggression:90,
     doctrine:{armorAtk:8,armorDef:5},startTechs:[3]},
-  uk:{id:'uk',name:'联合王国',short:'英国',color:'#c94c4c',allies:true,leader:'内维尔·张伯伦',flag:'🇬🇧',aggression:45,
+  uk:{id:'uk',name:'联合王国',short:'英国',color:'#b22a2d',allies:true,leader:'内维尔·张伯伦',flag:'🇬🇧',aggression:45,
     doctrine:{navalAtk:8,navalDef:6},startTechs:[10]},
-  france:{id:'france',name:'法兰西共和国',short:'法国',color:'#4169e1',allies:true,leader:'阿尔贝·勒布伦',flag:'🇫🇷',aggression:40,
+  france:{id:'france',name:'法兰西共和国',short:'法国',color:'#296fae',allies:true,leader:'阿尔贝·勒布伦',flag:'🇫🇷',aggression:40,
     doctrine:{fortDef:10,infDef:4},startTechs:[4]},
-  ussr:{id:'ussr',name:'苏维埃社会主义共和国联盟',short:'苏联',color:'#cc3333',comintern:true,leader:'约瑟夫·斯大林',flag:'☭',aggression:65,
+  ussr:{id:'ussr',name:'苏维埃社会主义共和国联盟',short:'苏联',color:'#c72f3e',comintern:true,leader:'约瑟夫·斯大林',flag:'☭',aggression:65,
     doctrine:{infDef:6,infAtk:4,manpowerRecovery:0.15},startTechs:[2]},
   // 日本：1936 年尚未加入轴心（三国同盟 1940.9 才签订），开局中立阵营；
   // 由 `_joinAxisYear:1940` 在日历走到 1940 年时自动转入轴心（见 checkTimedFactionEntries）
-  japan:{id:'japan',name:'大日本帝国',short:'日本',color:'#8b4513',neutral:true,_joinAxisYear:1940,leader:'昭和天皇',flag:'🇯🇵',aggression:85,
+  japan:{id:'japan',name:'大日本帝国',short:'日本',color:'#da8562',neutral:true,_joinAxisYear:1940,leader:'昭和天皇',flag:'🇯🇵',aggression:85,
     doctrine:{navalAtk:6,infJungleAtk:5},startTechs:[4]},
-  china:{id:'china',name:'中华民国',short:'中国',color:'#3388cc',allies:true,leader:'蒋介石',flag:'🇨🇳',aggression:35},
-  usa:{id:'usa',name:'美利坚合众国',short:'美国',color:'#3377bb',allies:true,leader:'富兰克林·罗斯福',flag:'🇺🇸',aggression:25,
+  china:{id:'china',name:'中华民国',short:'中国',color:'#d1da62',allies:true,leader:'蒋介石',flag:'🇨🇳',aggression:35},
+  usa:{id:'usa',name:'美利坚合众国',short:'美国',color:'#5882d8',allies:true,leader:'富兰克林·罗斯福',flag:'🇺🇸',aggression:25,
     doctrine:{airAtk:6,navalAtk:5,production:10},startTechs:[5]},
-  italy:{id:'italy',name:'意大利王国',short:'意大利',color:'#5a8a5a',axis:true,leader:'贝尼托·墨索里尼',flag:'🇮🇹',aggression:75,
+  italy:{id:'italy',name:'意大利王国',short:'意大利',color:'#3d9943',axis:true,leader:'贝尼托·墨索里尼',flag:'🇮🇹',aggression:75,
     doctrine:{morale:-5}},
-  poland:{id:'poland',name:'波兰共和国',short:'波兰',color:'#e87d8a',allies:true,leader:'伊格纳齐·莫希奇茨基',flag:'🇵🇱',aggression:30},
-  spain:{id:'spain',name:'西班牙共和国',short:'西班牙',color:'#d4a444',neutral:true,leader:'曼努埃尔·阿萨尼亚',flag:'🇪🇸',aggression:30},
-  turkey:{id:'turkey',name:'土耳其共和国',short:'土耳其',color:'#b87333',neutral:true,leader:'穆斯塔法·凯末尔',flag:'🇹🇷',aggression:70},
-  netherlands:{id:'netherlands',name:'荷兰王国',short:'荷兰',color:'#ff8c00',neutral:true,leader:'威廉明娜女王',flag:'🇳🇱',aggression:15},
-  belgium:{id:'belgium',name:'比利时王国',short:'比利时',color:'#daa520',neutral:true,leader:'利奥波德三世',flag:'🇧🇪',aggression:15},
-  canada:{id:'canada',name:'加拿大',short:'加拿大',color:'#bb4444',allies:true,leader:'麦肯齐·金',flag:'🇨🇦',aggression:30},
+  poland:{id:'poland',name:'波兰共和国',short:'波兰',color:'#b23d56',allies:true,leader:'伊格纳齐·莫希奇茨基',flag:'🇵🇱',aggression:30},
+  spain:{id:'spain',name:'西班牙共和国',short:'西班牙',color:'#ca9f2f',neutral:true,leader:'曼努埃尔·阿萨尼亚',flag:'🇪🇸',aggression:30},
+  turkey:{id:'turkey',name:'土耳其共和国',short:'土耳其',color:'#88ac65',neutral:true,leader:'穆斯塔法·凯末尔',flag:'🇹🇷',aggression:70},
+  netherlands:{id:'netherlands',name:'荷兰王国',short:'荷兰',color:'#c67f2f',neutral:true,leader:'威廉明娜女王',flag:'🇳🇱',aggression:15},
+  belgium:{id:'belgium',name:'比利时王国',short:'比利时',color:'#b3b335',neutral:true,leader:'利奥波德三世',flag:'🇧🇪',aggression:15},
+  canada:{id:'canada',name:'加拿大',short:'加拿大',color:'#a14135',allies:true,leader:'麦肯齐·金',flag:'🇨🇦',aggression:30},
   // ---- 新增国家 ----
-  sweden:{id:'sweden',name:'瑞典王国',short:'瑞典',color:'#4a7c8c',neutral:true,leader:'佩尔·阿尔宾·汉松',flag:'🇸🇪',aggression:15},
-  norway:{id:'norway',name:'挪威王国',short:'挪威',color:'#6a8c4a',neutral:true,leader:'哈康七世',flag:'🇳🇴',aggression:15},
-  denmark:{id:'denmark',name:'丹麦王国',short:'丹麦',color:'#c94c8c',neutral:true,leader:'克里斯蒂安十世',flag:'🇩🇰',aggression:10},
-  finland:{id:'finland',name:'芬兰共和国',short:'芬兰',color:'#7a9cbf',neutral:true,leader:'里斯托·吕蒂',flag:'🇫🇮',aggression:40},
-  yugoslavia:{id:'yugoslavia',name:'南斯拉夫王国',short:'南斯拉夫',color:'#8c6a4a',neutral:true,leader:'彼得二世',flag:'🇷🇸',aggression:25},
-  greece:{id:'greece',name:'希腊王国',short:'希腊',color:'#4a8c9c',neutral:true,leader:'乔治二世',flag:'🇬🇷',aggression:25},
-  romania:{id:'romania',name:'罗马尼亚王国',short:'罗马尼亚',color:'#9c6a4a',axis:true,leader:'卡罗尔二世',flag:'🇷🇴',aggression:50},
-  hungary:{id:'hungary',name:'匈牙利王国',short:'匈牙利',color:'#8c4a6a',axis:true,leader:'霍尔蒂·米克洛什',flag:'🇭🇺',aggression:45},
-  bulgaria:{id:'bulgaria',name:'保加利亚王国',short:'保加利亚',color:'#6a8c6a',axis:true,leader:'鲍里斯三世',flag:'🇧🇬',aggression:40},
-  thailand:{id:'thailand',name:'泰王国',short:'泰国',color:'#cccc44',axis:true,leader:'銮披汶·颂堪',flag:'🇹🇭',aggression:35},
+  sweden:{id:'sweden',name:'瑞典王国',short:'瑞典',color:'#436a95',neutral:true,leader:'佩尔·阿尔宾·汉松',flag:'🇸🇪',aggression:15},
+  norway:{id:'norway',name:'挪威王国',short:'挪威',color:'#80adbc',neutral:true,leader:'哈康七世',flag:'🇳🇴',aggression:15},
+  denmark:{id:'denmark',name:'丹麦王国',short:'丹麦',color:'#c0605a',neutral:true,leader:'克里斯蒂安十世',flag:'🇩🇰',aggression:10},
+  finland:{id:'finland',name:'芬兰共和国',short:'芬兰',color:'#a8775c',neutral:true,leader:'里斯托·吕蒂',flag:'🇫🇮',aggression:40},
+  yugoslavia:{id:'yugoslavia',name:'南斯拉夫王国',short:'南斯拉夫',color:'#415296',neutral:true,leader:'彼得二世',flag:'🇷🇸',aggression:25},
+  greece:{id:'greece',name:'希腊王国',short:'希腊',color:'#55a6cf',neutral:true,leader:'乔治二世',flag:'🇬🇷',aggression:25},
+  romania:{id:'romania',name:'罗马尼亚王国',short:'罗马尼亚',color:'#d0b849',axis:true,leader:'卡罗尔二世',flag:'🇷🇴',aggression:50},
+  hungary:{id:'hungary',name:'匈牙利王国',short:'匈牙利',color:'#ba6e69',axis:true,leader:'霍尔蒂·米克洛什',flag:'🇭🇺',aggression:45},
+  bulgaria:{id:'bulgaria',name:'保加利亚王国',short:'保加利亚',color:'#5e9542',axis:true,leader:'鲍里斯三世',flag:'🇧🇬',aggression:40},
+  thailand:{id:'thailand',name:'泰王国',short:'泰国',color:'#9ebb81',axis:true,leader:'銮披汶·颂堪',flag:'🇹🇭',aggression:35},
   // 傀儡国命名规范："宗主国属 + 原国名"（如 英属埃及、日属满洲国、德属法兰西）
   // _origName/_origShort 记录原名，释放/恢复独立时还原
   // _regime 标记政权类型：colony 自治领 / protector 保护国 / domestic 傀儡国
-  egypt:{id:'egypt',name:'英属埃及王国',short:'英属埃及',_origName:'埃及王国',_origShort:'埃及',_regime:'protector',color:'#d4a444',allies:true,puppetOf:'uk',leader:'法鲁克一世',flag:'🇪🇬',aggression:20},
-  india:{id:'india',name:'英属印度帝国',short:'英属印度',_origName:'印度帝国',_origShort:'印度',_regime:'colony',color:'#cc8844',allies:true,puppetOf:'uk',leader:'林利斯戈侯爵',flag:'🇮🇳',aggression:30},
-  australia:{id:'australia',name:'澳大利亚联邦',short:'澳大利亚',color:'#4c8c4c',allies:true,leader:'约瑟夫·莱昂斯',flag:'🇦🇺',aggression:35},
-  southafrica:{id:'southafrica',name:'南非联邦',short:'南非',color:'#8c7c4a',allies:true,leader:'巴里·赫佐格',flag:'🇿🇦',aggression:25},
-  brazil:{id:'brazil',name:'巴西合众国',short:'巴西',color:'#4ca050',neutral:true,leader:'热图利奥·瓦加斯',flag:'🇧🇷',aggression:65},
-  mexico:{id:'mexico',name:'墨西哥合众国',short:'墨西哥',color:'#8c4c4c',neutral:true,leader:'拉萨罗·卡德纳斯',flag:'🇲🇽',aggression:15},
-  manchukuo:{id:'manchukuo',name:'日属满洲国',short:'日属满洲国',_origName:'满洲国',_origShort:'满洲国',_regime:'protector',color:'#9c7c5a',neutral:true,puppetOf:'japan',leader:'溥仪',flag:'🏴',aggression:30},
-  mongolia:{id:'mongolia',name:'苏属蒙古',short:'苏属蒙古',_origName:'蒙古人民共和国',_origShort:'蒙古',_regime:'protector',color:'#7c5a9c',comintern:true,puppetOf:'ussr',leader:'霍尔洛·乔巴山',flag:'🇲🇳',aggression:20},
+  egypt:{id:'egypt',name:'英属埃及王国',short:'英属埃及',_origName:'埃及王国',_origShort:'埃及',_regime:'protector',color:'#d9a83f',allies:true,puppetOf:'uk',leader:'法鲁克一世',flag:'🇪🇬',aggression:20},
+  india:{id:'india',name:'英属印度帝国',short:'英属印度',_origName:'印度帝国',_origShort:'印度',_regime:'colony',color:'#d13b2f',allies:true,puppetOf:'uk',leader:'林利斯戈侯爵',flag:'🇮🇳',aggression:30},
+  australia:{id:'australia',name:'澳大利亚联邦',short:'澳大利亚',color:'#3d9968',allies:true,leader:'约瑟夫·莱昂斯',flag:'🇦🇺',aggression:35},
+  southafrica:{id:'southafrica',name:'南非联邦',short:'南非',color:'#825f45',allies:true,leader:'巴里·赫佐格',flag:'🇿🇦',aggression:25},
+  brazil:{id:'brazil',name:'巴西合众国',short:'巴西',color:'#59aa4a',neutral:true,leader:'热图利奥·瓦加斯',flag:'🇧🇷',aggression:65},
+  mexico:{id:'mexico',name:'墨西哥合众国',short:'墨西哥',color:'#689952',neutral:true,leader:'拉萨罗·卡德纳斯',flag:'🇲🇽',aggression:15},
+  manchukuo:{id:'manchukuo',name:'日属满洲国',short:'日属满洲国',_origName:'满洲国',_origShort:'满洲国',_regime:'protector',color:'#bfa06e',neutral:true,puppetOf:'japan',leader:'溥仪',flag:'🏴',aggression:30},
+  mongolia:{id:'mongolia',name:'苏属蒙古',short:'苏属蒙古',_origName:'蒙古人民共和国',_origShort:'蒙古',_regime:'protector',color:'#7fa531',comintern:true,puppetOf:'ussr',leader:'霍尔洛·乔巴山',flag:'🇲🇳',aggression:20},
   // ---- 二战参战国扩充（第二轮）：欧洲被吞并国/中立国/英联邦/美国自治领/中东/波罗的海/东南亚殖民地 ----
   // 奥地利：1938年德奥合并的目标
-  austria:{id:'austria',name:'奥地利联邦国',short:'奥地利',color:'#c96a6a',neutral:true,leader:'库尔特·许士尼格',flag:'🇦🇹',aggression:10},
+  austria:{id:'austria',name:'奥地利联邦国',short:'奥地利',color:'#818abb',neutral:true,leader:'库尔特·许士尼格',flag:'🇦🇹',aggression:10},
   // 捷克斯洛伐克：1938年慕尼黑阴谋的牺牲品，斯柯达军工
-  czechoslovakia:{id:'czechoslovakia',name:'捷克斯洛伐克共和国',short:'捷克斯洛伐克',color:'#7a8fb5',neutral:true,leader:'爱德华·贝奈斯',flag:'🇨🇿',aggression:20},
-  switzerland:{id:'switzerland',name:'瑞士联邦',short:'瑞士',color:'#d4574e',neutral:true,leader:'朱塞佩·莫塔',flag:'🇨🇭',aggression:5},
-  ireland:{id:'ireland',name:'爱尔兰共和国',short:'爱尔兰',color:'#4a9e5f',neutral:true,leader:'埃蒙·德·瓦莱拉',flag:'🇮🇪',aggression:10},
-  portugal:{id:'portugal',name:'葡萄牙共和国',short:'葡萄牙',color:'#3c8a6e',neutral:true,leader:'安东尼奥·萨拉查',flag:'🇵🇹',aggression:10},
+  czechoslovakia:{id:'czechoslovakia',name:'捷克斯洛伐克共和国',short:'捷克斯洛伐克',color:'#5b90a6',neutral:true,leader:'爱德华·贝奈斯',flag:'🇨🇿',aggression:20},
+  switzerland:{id:'switzerland',name:'瑞士联邦',short:'瑞士',color:'#c64040',neutral:true,leader:'朱塞佩·莫塔',flag:'🇨🇭',aggression:5},
+  ireland:{id:'ireland',name:'爱尔兰共和国',short:'爱尔兰',color:'#61ae29',neutral:true,leader:'埃蒙·德·瓦莱拉',flag:'🇮🇪',aggression:10},
+  portugal:{id:'portugal',name:'葡萄牙共和国',short:'葡萄牙',color:'#399d91',neutral:true,leader:'安东尼奥·萨拉查',flag:'🇵🇹',aggression:10},
   // 阿尔巴尼亚：1939年意大利入侵目标
-  albania:{id:'albania',name:'阿尔巴尼亚王国',short:'阿尔巴尼亚',color:'#a44a4a',neutral:true,leader:'佐格一世',flag:'🇦🇱',aggression:15},
+  albania:{id:'albania',name:'阿尔巴尼亚王国',short:'阿尔巴尼亚',color:'#b24642',neutral:true,leader:'佐格一世',flag:'🇦🇱',aggression:15},
   // 埃塞俄比亚：1936年意大利入侵（阿杜瓦复仇）
-  ethiopia:{id:'ethiopia',name:'埃塞俄比亚帝国',short:'埃塞俄比亚',color:'#8f9a3a',neutral:true,leader:'海尔·塞拉西一世',flag:'🇪🇹',aggression:20},
-  newzealand:{id:'newzealand',name:'新西兰',short:'新西兰',color:'#3c7c9c',allies:true,leader:'迈克尔·萨维奇',flag:'🇳🇿',aggression:25},
+  ethiopia:{id:'ethiopia',name:'埃塞俄比亚帝国',short:'埃塞俄比亚',color:'#957fbd',neutral:true,leader:'海尔·塞拉西一世',flag:'🇪🇹',aggression:20},
+  newzealand:{id:'newzealand',name:'新西兰',short:'新西兰',color:'#6c9fb1',allies:true,leader:'迈克尔·萨维奇',flag:'🇳🇿',aggression:25},
   // 菲律宾：美国自治领，1941年日本南侵目标
-  philippines:{id:'philippines',name:'美属菲律宾',short:'美属菲律宾',_origName:'菲律宾自治领',_origShort:'菲律宾',_regime:'colony',color:'#56b0c4',allies:true,puppetOf:'usa',leader:'曼努埃尔·奎松',flag:'🇵🇭',aggression:15},
-  iraq:{id:'iraq',name:'伊拉克王国',short:'伊拉克',color:'#8c9c4a',neutral:true,leader:'加齐·伊本·费萨尔',flag:'🇮🇶',aggression:30},
+  philippines:{id:'philippines',name:'美属菲律宾',short:'美属菲律宾',_origName:'菲律宾自治领',_origShort:'菲律宾',_regime:'colony',color:'#ce9e4a',allies:true,puppetOf:'usa',leader:'曼努埃尔·奎松',flag:'🇵🇭',aggression:15},
+  iraq:{id:'iraq',name:'伊拉克王国',short:'伊拉克',color:'#bc8577',neutral:true,leader:'加齐·伊本·费萨尔',flag:'🇮🇶',aggression:30},
   // 伊朗：1941年英苏联合入侵目标
-  iran:{id:'iran',name:'伊朗王国',short:'伊朗',color:'#c07850',neutral:true,leader:'礼萨·巴列维',flag:'🇮🇷',aggression:25},
+  iran:{id:'iran',name:'伊朗王国',short:'伊朗',color:'#4b8b73',neutral:true,leader:'礼萨·巴列维',flag:'🇮🇷',aggression:25},
   // 波罗的海三国：1940年苏联强行合并
-  lithuania:{id:'lithuania',name:'立陶宛共和国',short:'立陶宛',color:'#c9b03c',neutral:true,leader:'安塔纳斯·斯梅托纳',flag:'🇱🇹',aggression:10},
-  latvia:{id:'latvia',name:'拉脱维亚共和国',short:'拉脱维亚',color:'#a04a6a',neutral:true,leader:'卡尔利斯·乌尔马尼斯',flag:'🇱🇻',aggression:10},
-  estonia:{id:'estonia',name:'爱沙尼亚共和国',short:'爱沙尼亚',color:'#88b5c9',neutral:true,leader:'康斯坦丁·帕茨',flag:'🇪🇪',aggression:10},
+  lithuania:{id:'lithuania',name:'立陶宛共和国',short:'立陶宛',color:'#b1a55a',neutral:true,leader:'安塔纳斯·斯梅托纳',flag:'🇱🇹',aggression:10},
+  latvia:{id:'latvia',name:'拉脱维亚共和国',short:'拉脱维亚',color:'#8e484a',neutral:true,leader:'卡尔利斯·乌尔马尼斯',flag:'🇱🇻',aggression:10},
+  estonia:{id:'estonia',name:'爱沙尼亚共和国',short:'爱沙尼亚',color:'#7f9cba',neutral:true,leader:'康斯坦丁·帕茨',flag:'🇪🇪',aggression:10},
   // 法属印度支那：1940年日本进驻
-  indochina:{id:'indochina',name:'法属印度支那',short:'法属印支',_origName:'印度支那联邦',_origShort:'印支',_regime:'colony',color:'#b89a5a',allies:true,puppetOf:'france',leader:'朱尔斯·布勒维耶',flag:'🇻🇳',aggression:15},
+  indochina:{id:'indochina',name:'法属印度支那',short:'法属印支',_origName:'印度支那联邦',_origShort:'印支',_regime:'colony',color:'#d043d0',allies:true,puppetOf:'france',leader:'朱尔斯·布勒维耶',flag:'🇻🇳',aggression:15},
   // 荷属东印度：1942年日本夺取（婆罗洲石油）
-  dutchindies:{id:'dutchindies',name:'荷属东印度',short:'荷属东印度',_origName:'东印度群岛',_origShort:'东印度',_regime:'colony',color:'#d4903c',neutral:true,puppetOf:'netherlands',leader:'博尼法西乌斯·科尼利斯',flag:'🇮🇩',aggression:10},
+  dutchindies:{id:'dutchindies',name:'荷属东印度',short:'荷属东印度',_origName:'东印度群岛',_origShort:'东印度',_regime:'colony',color:'#43d056',neutral:true,puppetOf:'netherlands',leader:'博尼法西乌斯·科尼利斯',flag:'🇮🇩',aggression:10},
   // 英属马来亚：1941-42年日军南进首要目标（橡胶/锡矿 + 新加坡海军基地）
-  malaya:{id:'malaya',name:'英属马来亚',short:'英属马来亚',_origName:'马来亚联合邦',_origShort:'马来亚',_regime:'colony',color:'#9cc45c',allies:true,puppetOf:'uk',leader:'珊顿·托马斯',flag:'🇲🇾',aggression:10},
+  malaya:{id:'malaya',name:'英属马来亚',short:'英属马来亚',_origName:'马来亚联合邦',_origShort:'马来亚',_regime:'colony',color:'#4343d0',allies:true,puppetOf:'uk',leader:'珊顿·托马斯',flag:'🇲🇾',aggression:10},
   // ---- v1.9.8 补齐小国 / 殖民地（24 个）----
-  burma:{id:'burma',name:'英属缅甸',short:'英属缅甸',_origName:'缅甸',_origShort:'缅甸',_regime:'colony',color:'#b8a04a',puppetOf:'uk',allies:true,leader:'阿奇博尔德·科克伦',flag:'🇲🇲',aggression:25},
-  bhutan:{id:'bhutan',name:'不丹王国',short:'不丹',color:'#c9a227',neutral:true,leader:'吉格梅·旺楚克',flag:'🇧🇹',aggression:15},
-  sikkim:{id:'sikkim',name:'锡金王国',short:'锡金',_origName:'锡金王国',_origShort:'锡金',_regime:'protector',color:'#d4b84a',puppetOf:'uk',allies:true,leader:'塔希·纳姆加尔',flag:'🏴',aggression:25},
-  maldives:{id:'maldives',name:'英属马尔代夫',short:'马尔代夫',_origName:'马尔代夫苏丹国',_origShort:'马尔代夫',_regime:'protector',color:'#4a9ec4',puppetOf:'uk',allies:true,leader:'穆罕默德·沙姆苏丁',flag:'🇲🇻',aggression:25},
-  sarawak:{id:'sarawak',name:'沙捞越王国',short:'沙捞越',_origName:'沙捞越王国',_origShort:'沙捞越',_regime:'protector',color:'#8c9c4a',puppetOf:'uk',neutral:true,leader:'查尔斯·维纳·布鲁克',flag:'🏴',aggression:15},
-  northborneo:{id:'northborneo',name:'英属北婆罗洲',short:'北婆罗洲',_origName:'北婆罗洲',_origShort:'北婆罗洲',_regime:'colony',color:'#a06a4a',puppetOf:'uk',allies:true,leader:'特许公司总督',flag:'🏴',aggression:25},
-  macau:{id:'macau',name:'葡属澳门',short:'澳门',_origName:'澳门',_origShort:'澳门',_regime:'colony',color:'#3c8a6e',puppetOf:'portugal',neutral:true,leader:'澳门总督府',flag:'🇲🇴',aggression:15},
-  andorra:{id:'andorra',name:'安道尔公国',short:'安道尔',color:'#d4a444',neutral:true,leader:'共治亲王',flag:'🇦🇩',aggression:15},
-  monaco:{id:'monaco',name:'摩纳哥公国',short:'摩纳哥',color:'#d4574e',neutral:true,leader:'路易二世',flag:'🇲🇨',aggression:15},
-  sanmarino:{id:'sanmarino',name:'圣马力诺共和国',short:'圣马力诺',color:'#7a9cbf',neutral:true,leader:'执政官二人',flag:'🇸🇲',aggression:15},
-  liechtenstein:{id:'liechtenstein',name:'列支敦士登公国',short:'列支敦士登',color:'#c96a6a',neutral:true,leader:'弗朗茨一世',flag:'🇱🇮',aggression:15},
-  danzig:{id:'danzig',name:'但泽自由市',short:'但泽',color:'#9c8c5a',neutral:true,leader:'国联高级专员',flag:'🏴',aggression:15},
-  greenland:{id:'greenland',name:'丹属格陵兰',short:'格陵兰',_origName:'格陵兰',_origShort:'格陵兰',_regime:'colony',color:'#6a8c9c',puppetOf:'denmark',neutral:true,leader:'格陵兰总督',flag:'🇬🇱',aggression:15},
-  newfoundland:{id:'newfoundland',name:'纽芬兰自治领',short:'纽芬兰',_origName:'纽芬兰',_origShort:'纽芬兰',_regime:'colony',color:'#bb6b6b',puppetOf:'uk',neutral:true,leader:'委任政府主席',flag:'🏴',aggression:15},
-  puertorico:{id:'puertorico',name:'美属波多黎各',short:'波多黎各',_origName:'波多黎各',_origShort:'波多黎各',_regime:'colony',color:'#56b0c4',puppetOf:'usa',allies:true,leader:'波多黎各总督',flag:'🇵🇷',aggression:25},
-  bermuda:{id:'bermuda',name:'英属百慕大',short:'百慕大',_origName:'百慕大',_origShort:'百慕大',_regime:'colony',color:'#c94c8c',puppetOf:'uk',allies:true,leader:'百慕大总督',flag:'🇧🇲',aggression:25},
-  tonga:{id:'tonga',name:'汤加王国',short:'汤加',_origName:'汤加王国',_origShort:'汤加',_regime:'protector',color:'#c9b03c',puppetOf:'uk',neutral:true,leader:'萨洛特·图普三世',flag:'🇹🇴',aggression:15},
-  samoa:{id:'samoa',name:'西萨摩亚',short:'西萨摩亚',_origName:'西萨摩亚',_origShort:'西萨摩亚',_regime:'protector',color:'#4a8c9c',puppetOf:'newzealand',neutral:true,leader:'新西兰行政官',flag:'🇼🇸',aggression:15},
-  nauru:{id:'nauru',name:'瑙鲁',short:'瑙鲁',_origName:'瑙鲁',_origShort:'瑙鲁',_regime:'protector',color:'#8c9c4a',puppetOf:'australia',neutral:true,leader:'瑙鲁行政官',flag:'🇳🇷',aggression:15},
-  papuanewguinea:{id:'papuanewguinea',name:'澳属巴布亚',short:'巴布亚',_origName:'巴布亚新几内亚',_origShort:'巴布亚',_regime:'colony',color:'#4c8c4c',puppetOf:'australia',allies:true,leader:'巴布亚行政官',flag:'🇵🇬',aggression:25},
-  seychelles:{id:'seychelles',name:'英属塞舌尔',short:'塞舌尔',_origName:'塞舌尔',_origShort:'塞舌尔',_regime:'colony',color:'#4a9e5f',puppetOf:'uk',allies:true,leader:'塞舌尔总督',flag:'🇸🇨',aggression:25},
-  saintelena:{id:'saintelena',name:'英属圣赫勒拿',short:'圣赫勒拿',_origName:'圣赫勒拿',_origShort:'圣赫勒拿',_regime:'colony',color:'#6a8c4a',puppetOf:'uk',allies:true,leader:'圣赫勒拿总督',flag:'🇸🇭',aggression:25},
-  aden:{id:'aden',name:'英属亚丁',short:'亚丁',_origName:'亚丁',_origShort:'亚丁',_regime:'colony',color:'#c07850',puppetOf:'uk',allies:true,leader:'亚丁总督',flag:'🏴',aggression:25},
+  burma:{id:'burma',name:'英属缅甸',short:'英属缅甸',_origName:'缅甸',_origShort:'缅甸',_regime:'colony',color:'#43d0d0',puppetOf:'uk',allies:true,leader:'阿奇博尔德·科克伦',flag:'🇲🇲',aggression:25},
+  bhutan:{id:'bhutan',name:'不丹王国',short:'不丹',color:'#bf8964',neutral:true,leader:'吉格梅·旺楚克',flag:'🇧🇹',aggression:15},
+  sikkim:{id:'sikkim',name:'锡金王国',short:'锡金',_origName:'锡金王国',_origShort:'锡金',_regime:'protector',color:'#47be98',puppetOf:'uk',allies:true,leader:'塔希·纳姆加尔',flag:'🏴',aggression:25},
+  maldives:{id:'maldives',name:'英属马尔代夫',short:'马尔代夫',_origName:'马尔代夫苏丹国',_origShort:'马尔代夫',_regime:'protector',color:'#ad3484',puppetOf:'uk',allies:true,leader:'穆罕默德·沙姆苏丁',flag:'🇲🇻',aggression:25},
+  sarawak:{id:'sarawak',name:'沙捞越王国',short:'沙捞越',_origName:'沙捞越王国',_origShort:'沙捞越',_regime:'protector',color:'#c86ac8',puppetOf:'uk',neutral:true,leader:'查尔斯·维纳·布鲁克',flag:'🏴',aggression:15},
+  northborneo:{id:'northborneo',name:'英属北婆罗洲',short:'北婆罗洲',_origName:'北婆罗洲',_origShort:'北婆罗洲',_regime:'colony',color:'#7c43d0',puppetOf:'uk',allies:true,leader:'特许公司总督',flag:'🏴',aggression:25},
+  macau:{id:'macau',name:'葡属澳门',short:'澳门',_origName:'澳门',_origShort:'澳门',_regime:'colony',color:'#4f9c8a',puppetOf:'portugal',neutral:true,leader:'澳门总督府',flag:'🇲🇴',aggression:15},
+  andorra:{id:'andorra',name:'安道尔公国',short:'安道尔',color:'#b07a3c',neutral:true,leader:'共治亲王',flag:'🇦🇩',aggression:15},
+  monaco:{id:'monaco',name:'摩纳哥公国',short:'摩纳哥',color:'#c95f5f',neutral:true,leader:'路易二世',flag:'🇲🇨',aggression:15},
+  sanmarino:{id:'sanmarino',name:'圣马力诺共和国',short:'圣马力诺',color:'#9fabc2',neutral:true,leader:'执政官二人',flag:'🇸🇲',aggression:15},
+  liechtenstein:{id:'liechtenstein',name:'列支敦士登公国',short:'列支敦士登',color:'#aa93c3',neutral:true,leader:'弗朗茨一世',flag:'🇱🇮',aggression:15},
+  danzig:{id:'danzig',name:'但泽自由市',short:'但泽',color:'#a89566',neutral:true,leader:'国联高级专员',flag:'🏴',aggression:15},
+  greenland:{id:'greenland',name:'丹属格陵兰',short:'格陵兰',_origName:'格陵兰',_origShort:'格陵兰',_regime:'colony',color:'#738fa6',puppetOf:'denmark',neutral:true,leader:'格陵兰总督',flag:'🇬🇱',aggression:15},
+  newfoundland:{id:'newfoundland',name:'纽芬兰自治领',short:'纽芬兰',_origName:'纽芬兰',_origShort:'纽芬兰',_regime:'colony',color:'#c08f8a',puppetOf:'uk',neutral:true,leader:'委任政府主席',flag:'🏴',aggression:15},
+  puertorico:{id:'puertorico',name:'美属波多黎各',short:'波多黎各',_origName:'波多黎各',_origShort:'波多黎各',_regime:'colony',color:'#7cb9c9',puppetOf:'usa',allies:true,leader:'波多黎各总督',flag:'🇵🇷',aggression:25},
+  bermuda:{id:'bermuda',name:'英属百慕大',short:'百慕大',_origName:'百慕大',_origShort:'百慕大',_regime:'colony',color:'#d0798f',puppetOf:'uk',allies:true,leader:'百慕大总督',flag:'🇧🇲',aggression:25},
+  tonga:{id:'tonga',name:'汤加王国',short:'汤加',_origName:'汤加王国',_origShort:'汤加',_regime:'protector',color:'#c9b067',puppetOf:'uk',neutral:true,leader:'萨洛特·图普三世',flag:'🇹🇴',aggression:15},
+  samoa:{id:'samoa',name:'西萨摩亚',short:'西萨摩亚',_origName:'西萨摩亚',_origShort:'西萨摩亚',_regime:'protector',color:'#5f9f9c',puppetOf:'newzealand',neutral:true,leader:'新西兰行政官',flag:'🇼🇸',aggression:15},
+  nauru:{id:'nauru',name:'瑙鲁',short:'瑙鲁',_origName:'瑙鲁',_origShort:'瑙鲁',_regime:'protector',color:'#a7a771',puppetOf:'australia',neutral:true,leader:'瑙鲁行政官',flag:'🇳🇷',aggression:15},
+  papuanewguinea:{id:'papuanewguinea',name:'澳属巴布亚',short:'巴布亚',_origName:'巴布亚新几内亚',_origShort:'巴布亚',_regime:'colony',color:'#6fa87a',puppetOf:'australia',allies:true,leader:'巴布亚行政官',flag:'🇵🇬',aggression:25},
+  seychelles:{id:'seychelles',name:'英属塞舌尔',short:'塞舌尔',_origName:'塞舌尔',_origShort:'塞舌尔',_regime:'colony',color:'#6fa8da',puppetOf:'uk',allies:true,leader:'塞舌尔总督',flag:'🇸🇨',aggression:25},
+  saintelena:{id:'saintelena',name:'英属圣赫勒拿',short:'圣赫勒拿',_origName:'圣赫勒拿',_origShort:'圣赫勒拿',_regime:'colony',color:'#7a9c86',puppetOf:'uk',allies:true,leader:'圣赫勒拿总督',flag:'🇸🇭',aggression:25},
+  aden:{id:'aden',name:'英属亚丁',short:'亚丁',_origName:'亚丁',_origShort:'亚丁',_regime:'colony',color:'#d1a980',puppetOf:'uk',allies:true,leader:'亚丁总督',flag:'🏴',aggression:25},
   // 地方叛军：战争支持率跌破40%时由内乱生成的隐藏势力（不可被选择，平时不存在）
   rebels:{id:'rebels',name:'地方叛军',short:'叛军',color:'#6b3f2a',neutral:true,leader:'叛乱首领',flag:'🏴',aggression:0,hidden:true},
-  palestine:{id:'palestine',name:'英属巴勒斯坦',short:'巴勒斯坦',puppetOf:'uk',_origName:'巴勒斯坦',_origShort:'巴勒斯坦',_regime:'colony',allies:true,color:'#c23d3d',leader:'总督府',flag:'🏴',aggression:10},
-  argentina:{id:'argentina',name:'阿根廷共和国',short:'阿根廷共和国',neutral:true,color:'#3dc264',leader:'奥古斯丁·胡斯托',flag:'🇦🇷',aggression:18},
-  chile:{id:'chile',name:'智利共和国',short:'智利共和国',neutral:true,color:'#8b3dc2',leader:'阿图罗·亚历山德里',flag:'🇨🇱',aggression:18},
-  peru:{id:'peru',name:'秘鲁共和国',short:'秘鲁共和国',neutral:true,color:'#c2b13d',leader:'奥斯卡·贝纳维德斯',flag:'🇵🇪',aggression:18},
-  colombia:{id:'colombia',name:'哥伦比亚共和国',short:'哥伦比亚共和国',neutral:true,color:'#3dacc2',leader:'阿方索·洛佩斯',flag:'🇨🇴',aggression:18},
-  venezuela:{id:'venezuela',name:'委内瑞拉合众国',short:'委内瑞拉合众国',neutral:true,color:'#c23d85',leader:'埃利亚斯·洛佩斯',flag:'🇻🇪',aggression:18},
-  bolivia:{id:'bolivia',name:'玻利维亚共和国',short:'玻利维亚共和国',neutral:true,color:'#5ec23d',leader:'何塞·特哈达',flag:'🇧🇴',aggression:18},
-  paraguay:{id:'paraguay',name:'巴拉圭共和国',short:'巴拉圭共和国',neutral:true,color:'#433dc2',leader:'拉斐尔·佛朗哥',flag:'🇵🇾',aggression:18},
-  uruguay:{id:'uruguay',name:'乌拉圭东岸共和国',short:'乌拉圭东岸共和国',neutral:true,color:'#c26a3d',leader:'加夫列尔·特拉',flag:'🇺🇾',aggression:18},
-  ecuador:{id:'ecuador',name:'厄瓜多尔共和国',short:'厄瓜多尔共和国',neutral:true,color:'#3dc290',leader:'费德里科·帕埃斯',flag:'🇪🇨',aggression:18},
-  panama:{id:'panama',name:'巴拿马共和国',short:'巴拿马共和国',neutral:true,color:'#b73dc2',leader:'胡安·德莫斯特内斯',flag:'🇵🇦',aggression:18},
-  costarica:{id:'costarica',name:'哥斯达黎加共和国',short:'哥斯达黎加共和国',neutral:true,color:'#a6c23d',leader:'莱昂·科尔特斯',flag:'🇨🇷',aggression:18},
-  nicaragua:{id:'nicaragua',name:'尼加拉瓜共和国',short:'尼加拉瓜共和国',neutral:true,color:'#3d7fc2',leader:'安纳斯塔西奥·索摩查',flag:'🇳🇮',aggression:18},
-  honduras:{id:'honduras',name:'洪都拉斯共和国',short:'洪都拉斯共和国',neutral:true,color:'#c23d59',leader:'蒂图西奥·卡里亚斯',flag:'🇭🇳',aggression:18},
-  elsalvador:{id:'elsalvador',name:'萨尔瓦多共和国',short:'萨尔瓦多共和国',neutral:true,color:'#3dc248',leader:'马克西米利亚诺·埃尔南德斯',flag:'🇸🇻',aggression:18},
-  guatemala:{id:'guatemala',name:'危地马拉共和国',short:'危地马拉共和国',neutral:true,color:'#6f3dc2',leader:'豪尔赫·乌维科',flag:'🇬🇹',aggression:18},
-  cuba:{id:'cuba',name:'古巴共和国',short:'古巴共和国',neutral:true,color:'#c2963d',leader:'富尔亨西奥·巴蒂斯塔',flag:'🇨🇺',aggression:18},
-  haiti:{id:'haiti',name:'海地共和国',short:'海地共和国',neutral:true,color:'#3dc2bd',leader:'斯塔尼奥·樊尚',flag:'🇭🇹',aggression:18},
-  domrep:{id:'domrep',name:'多米尼加共和国',short:'多米尼加共和国',neutral:true,color:'#c23da0',leader:'拉斐尔·特鲁希略',flag:'🇩🇴',aggression:18},
-  liberia:{id:'liberia',name:'利比里亚共和国',short:'利比里亚共和国',neutral:true,color:'#7ac23d',leader:'埃德温·巴克利',flag:'🇱🇷',aggression:18},
-  saudi:{id:'saudi',name:'沙特阿拉伯王国',short:'沙特阿拉伯王国',neutral:true,color:'#3d53c2',leader:'伊本·沙特',flag:'🇸🇦',aggression:18},
-  yemen:{id:'yemen',name:'也门王国',short:'也门王国',neutral:true,color:'#c24e3d',leader:'叶海亚·穆塔瓦基尔',flag:'🇾🇪',aggression:18},
-  oman:{id:'oman',name:'阿曼苏丹国',short:'阿曼苏丹国',neutral:true,color:'#3dc275',leader:'赛义德·泰穆尔',flag:'🇴🇲',aggression:18},
-  afghanistan:{id:'afghanistan',name:'阿富汗王国',short:'阿富汗王国',neutral:true,color:'#9c3dc2',leader:'穆罕默德·查希尔',flag:'🇦🇫',aggression:18},
-  nepal:{id:'nepal',name:'尼泊尔王国',short:'尼泊尔王国',neutral:true,color:'#c1c23d',leader:'鸠德拉·沙姆谢尔',flag:'🇳🇵',aggression:18},
-  luxembourg:{id:'luxembourg',name:'卢森堡大公国',short:'卢森堡大公国',neutral:true,color:'#3d9bc2',leader:'夏洛特女大公',flag:'🇱🇺',aggression:18},
-  iceland:{id:'iceland',name:'冰岛王国',short:'冰岛王国',neutral:true,color:'#c23d74',leader:'克里斯蒂安十世',flag:'🇮🇸',aggression:18},
-  formosa:{id:'formosa',name:'日属台湾',short:'台湾',puppetOf:'japan',_origName:'台湾',_origShort:'台湾',_regime:'colony',neutral:true,color:'#4dc23d',leader:'小林跻造（总督）',flag:'🏴',aggression:10},
-  korea:{id:'korea',name:'日属朝鲜',short:'朝鲜',puppetOf:'japan',_origName:'朝鲜',_origShort:'朝鲜',_regime:'colony',neutral:true,color:'#543dc2',leader:'南次郎（总督）',flag:'🏴',aggression:10},
-  algeria:{id:'algeria',name:'法属阿尔及利亚',short:'阿尔及利亚',puppetOf:'france',_origName:'阿尔及利亚',_origShort:'阿尔及利亚',_regime:'protector',allies:true,color:'#c27a3d',leader:'总督府',flag:'🏴',aggression:10},
-  morocco:{id:'morocco',name:'法属摩洛哥',short:'摩洛哥',puppetOf:'france',_origName:'摩洛哥',_origShort:'摩洛哥',_regime:'protector',allies:true,color:'#3dc2a1',leader:'总督府',flag:'🏴',aggression:10},
-  tunisia:{id:'tunisia',name:'突尼斯保护国',short:'突尼斯保护国',puppetOf:'france',_origName:'突尼斯保护国',_origShort:'突尼斯保护国',_regime:'protector',allies:true,color:'#c23dbc',leader:'总督府',flag:'🏴',aggression:10},
-  libya:{id:'libya',name:'意属利比亚',short:'利比亚',puppetOf:'italy',_origName:'利比亚',_origShort:'利比亚',_regime:'colony',axis:true,color:'#95c23d',leader:'总督府',flag:'🏴',aggression:10},
-  eritrea:{id:'eritrea',name:'意属厄立特里亚',short:'厄立特里亚',puppetOf:'italy',_origName:'厄立特里亚',_origShort:'厄立特里亚',_regime:'colony',axis:true,color:'#3d6ec2',leader:'总督府',flag:'🏴',aggression:10},
-  somalia:{id:'somalia',name:'意属索马里',short:'索马里',puppetOf:'italy',_origName:'索马里',_origShort:'索马里',_regime:'colony',axis:true,color:'#c23d48',leader:'总督府',flag:'🏴',aggression:10},
-  somaliland:{id:'somaliland',name:'英属索马里兰',short:'索马里兰',puppetOf:'uk',_origName:'索马里兰',_origShort:'索马里兰',_regime:'protector',allies:true,color:'#3dc259',leader:'总督府',flag:'🏴',aggression:10},
-  sudan:{id:'sudan',name:'英埃苏丹',short:'英埃苏丹',puppetOf:'uk',_origName:'英埃苏丹',_origShort:'英埃苏丹',_regime:'colony',allies:true,color:'#803dc2',leader:'总督府',flag:'🏴',aggression:10},
-  westsahara:{id:'westsahara',name:'西属撒哈拉',short:'撒哈拉',puppetOf:'spain',_origName:'撒哈拉',_origShort:'撒哈拉',_regime:'colony',neutral:true,color:'#c2a73d',leader:'总督府',flag:'🏴',aggression:10},
-  mali:{id:'mali',name:'法属苏丹',short:'苏丹',puppetOf:'france',_origName:'苏丹',_origShort:'苏丹',_regime:'colony',allies:true,color:'#3db6c2',leader:'总督府',flag:'🏴',aggression:10},
-  niger:{id:'niger',name:'法属尼日尔',short:'尼日尔',puppetOf:'france',_origName:'尼日尔',_origShort:'尼日尔',_regime:'colony',allies:true,color:'#c23d8f',leader:'总督府',flag:'🏴',aggression:10},
-  chad:{id:'chad',name:'法属乍得',short:'乍得',puppetOf:'france',_origName:'乍得',_origShort:'乍得',_regime:'colony',allies:true,color:'#69c23d',leader:'总督府',flag:'🏴',aggression:10},
-  senegal:{id:'senegal',name:'法属塞内加尔',short:'塞内加尔',puppetOf:'france',_origName:'塞内加尔',_origShort:'塞内加尔',_regime:'colony',allies:true,color:'#3d42c2',leader:'总督府',flag:'🏴',aggression:10},
-  guinea:{id:'guinea',name:'法属几内亚',short:'几内亚',puppetOf:'france',_origName:'几内亚',_origShort:'几内亚',_regime:'colony',allies:true,color:'#c25f3d',leader:'总督府',flag:'🏴',aggression:10},
-  ivorycoast:{id:'ivorycoast',name:'法属象牙海岸',short:'象牙海岸',puppetOf:'france',_origName:'象牙海岸',_origShort:'象牙海岸',_regime:'colony',allies:true,color:'#3dc286',leader:'总督府',flag:'🏴',aggression:10},
-  burkina:{id:'burkina',name:'法属上沃尔特',short:'上沃尔特',puppetOf:'france',_origName:'上沃尔特',_origShort:'上沃尔特',_regime:'colony',allies:true,color:'#ac3dc2',leader:'总督府',flag:'🏴',aggression:10},
-  benin:{id:'benin',name:'法属达荷美',short:'达荷美',puppetOf:'france',_origName:'达荷美',_origShort:'达荷美',_regime:'colony',allies:true,color:'#b0c23d',leader:'总督府',flag:'🏴',aggression:10},
-  togo:{id:'togo',name:'法属多哥',short:'多哥',puppetOf:'france',_origName:'多哥',_origShort:'多哥',_regime:'colony',allies:true,color:'#3d8ac2',leader:'总督府',flag:'🏴',aggression:10},
-  cameroon:{id:'cameroon',name:'法属喀麦隆',short:'喀麦隆',puppetOf:'france',_origName:'喀麦隆',_origShort:'喀麦隆',_regime:'colony',allies:true,color:'#c23d63',leader:'总督府',flag:'🏴',aggression:10},
-  gabon:{id:'gabon',name:'法属加蓬',short:'加蓬',puppetOf:'france',_origName:'加蓬',_origShort:'加蓬',_regime:'colony',allies:true,color:'#3dc23e',leader:'总督府',flag:'🏴',aggression:10},
-  congo:{id:'congo',name:'法属刚果',short:'刚果',puppetOf:'france',_origName:'刚果',_origShort:'刚果',_regime:'colony',allies:true,color:'#653dc2',leader:'总督府',flag:'🏴',aggression:10},
-  car:{id:'car',name:'法属乌班吉',short:'乌班吉',puppetOf:'france',_origName:'乌班吉',_origShort:'乌班吉',_regime:'colony',allies:true,color:'#c28b3d',leader:'总督府',flag:'🏴',aggression:10},
-  mauritania:{id:'mauritania',name:'法属毛里塔尼亚',short:'毛里塔尼亚',puppetOf:'france',_origName:'毛里塔尼亚',_origShort:'毛里塔尼亚',_regime:'colony',allies:true,color:'#3dc2b2',leader:'总督府',flag:'🏴',aggression:10},
-  madagascar:{id:'madagascar',name:'法属马达加斯加',short:'马达加斯加',puppetOf:'france',_origName:'马达加斯加',_origShort:'马达加斯加',_regime:'colony',allies:true,color:'#c23dab',leader:'总督府',flag:'🏴',aggression:10},
-  djibouti:{id:'djibouti',name:'法属索马里海岸',short:'索马里海岸',puppetOf:'france',_origName:'索马里海岸',_origShort:'索马里海岸',_regime:'colony',allies:true,color:'#84c23d',leader:'总督府',flag:'🏴',aggression:10},
-  comoros:{id:'comoros',name:'法属科摩罗',short:'科摩罗',puppetOf:'france',_origName:'科摩罗',_origShort:'科摩罗',_regime:'colony',allies:true,color:'#3d5dc2',leader:'总督府',flag:'🏴',aggression:10},
-  newcaledonia:{id:'newcaledonia',name:'法属新喀里多尼亚',short:'新喀里多尼亚',puppetOf:'france',_origName:'新喀里多尼亚',_origShort:'新喀里多尼亚',_regime:'colony',allies:true,color:'#c2443d',leader:'总督府',flag:'🏴',aggression:10},
-  lebanon:{id:'lebanon',name:'法属黎巴嫩',short:'黎巴嫩',puppetOf:'france',_origName:'黎巴嫩',_origShort:'黎巴嫩',_regime:'protector',allies:true,color:'#3dc26a',leader:'总督府',flag:'🏴',aggression:10},
-  syria:{id:'syria',name:'法属叙利亚',short:'叙利亚',puppetOf:'france',_origName:'叙利亚',_origShort:'叙利亚',_regime:'protector',allies:true,color:'#913dc2',leader:'总督府',flag:'🏴',aggression:10},
-  nigeria:{id:'nigeria',name:'英属尼日利亚',short:'尼日利亚',puppetOf:'uk',_origName:'尼日利亚',_origShort:'尼日利亚',_regime:'colony',allies:true,color:'#c2b83d',leader:'总督府',flag:'🏴',aggression:10},
-  ghana:{id:'ghana',name:'英属黄金海岸',short:'黄金海岸',puppetOf:'uk',_origName:'黄金海岸',_origShort:'黄金海岸',_regime:'colony',allies:true,color:'#3da5c2',leader:'总督府',flag:'🏴',aggression:10},
-  sierraleone:{id:'sierraleone',name:'英属塞拉利昂',short:'塞拉利昂',puppetOf:'uk',_origName:'塞拉利昂',_origShort:'塞拉利昂',_regime:'colony',allies:true,color:'#c23d7e',leader:'总督府',flag:'🏴',aggression:10},
-  gambia:{id:'gambia',name:'英属冈比亚',short:'冈比亚',puppetOf:'uk',_origName:'冈比亚',_origShort:'冈比亚',_regime:'colony',allies:true,color:'#58c23d',leader:'总督府',flag:'🏴',aggression:10},
-  kenya:{id:'kenya',name:'英属肯尼亚',short:'肯尼亚',puppetOf:'uk',_origName:'肯尼亚',_origShort:'肯尼亚',_regime:'colony',allies:true,color:'#493dc2',leader:'总督府',flag:'🏴',aggression:10},
-  uganda:{id:'uganda',name:'乌干达保护国',short:'乌干达保护国',puppetOf:'uk',_origName:'乌干达保护国',_origShort:'乌干达保护国',_regime:'protector',allies:true,color:'#c2703d',leader:'总督府',flag:'🏴',aggression:10},
-  tanganyika:{id:'tanganyika',name:'英属坦噶尼喀',short:'坦噶尼喀',puppetOf:'uk',_origName:'坦噶尼喀',_origShort:'坦噶尼喀',_regime:'colony',allies:true,color:'#3dc297',leader:'总督府',flag:'🏴',aggression:10},
-  zambia:{id:'zambia',name:'北罗得西亚',short:'北罗得西亚',puppetOf:'uk',_origName:'北罗得西亚',_origShort:'北罗得西亚',_regime:'protector',allies:true,color:'#bd3dc2',leader:'总督府',flag:'🏴',aggression:10},
-  zimbabwe:{id:'zimbabwe',name:'南罗得西亚',short:'南罗得西亚',puppetOf:'uk',_origName:'南罗得西亚',_origShort:'南罗得西亚',_regime:'colony',allies:true,color:'#9fc23d',leader:'总督府',flag:'🏴',aggression:10},
-  malawi:{id:'malawi',name:'尼亚萨兰',short:'尼亚萨兰',puppetOf:'uk',_origName:'尼亚萨兰',_origShort:'尼亚萨兰',_regime:'protector',allies:true,color:'#3d79c2',leader:'总督府',flag:'🏴',aggression:10},
-  botswana:{id:'botswana',name:'英属贝专纳',short:'贝专纳',puppetOf:'uk',_origName:'贝专纳',_origShort:'贝专纳',_regime:'protector',allies:true,color:'#c23d52',leader:'总督府',flag:'🏴',aggression:10},
-  lesotho:{id:'lesotho',name:'巴苏陀兰',short:'巴苏陀兰',puppetOf:'uk',_origName:'巴苏陀兰',_origShort:'巴苏陀兰',_regime:'protector',allies:true,color:'#3dc24f',leader:'总督府',flag:'🏴',aggression:10},
-  swaziland:{id:'swaziland',name:'英属斯威士兰',short:'斯威士兰',puppetOf:'uk',_origName:'斯威士兰',_origShort:'斯威士兰',_regime:'protector',allies:true,color:'#763dc2',leader:'总督府',flag:'🏴',aggression:10},
-  guiana:{id:'guiana',name:'英属圭亚那',short:'圭亚那',puppetOf:'uk',_origName:'圭亚那',_origShort:'圭亚那',_regime:'colony',allies:true,color:'#c29c3d',leader:'总督府',flag:'🏴',aggression:10},
-  belize:{id:'belize',name:'英属洪都拉斯',short:'洪都拉斯',puppetOf:'uk',_origName:'洪都拉斯',_origShort:'洪都拉斯',_regime:'colony',allies:true,color:'#3dc1c2',leader:'总督府',flag:'🏴',aggression:10},
-  jamaica:{id:'jamaica',name:'英属牙买加',short:'牙买加',puppetOf:'uk',_origName:'牙买加',_origShort:'牙买加',_regime:'colony',allies:true,color:'#c23d9a',leader:'总督府',flag:'🏴',aggression:10},
-  bahamas:{id:'bahamas',name:'英属巴哈马',short:'巴哈马',puppetOf:'uk',_origName:'巴哈马',_origShort:'巴哈马',_regime:'colony',allies:true,color:'#73c23d',leader:'总督府',flag:'🏴',aggression:10},
-  trinidad:{id:'trinidad',name:'英属特立尼达',short:'特立尼达',puppetOf:'uk',_origName:'特立尼达',_origShort:'特立尼达',_regime:'colony',allies:true,color:'#3d4cc2',leader:'总督府',flag:'🏴',aggression:10},
-  barbados:{id:'barbados',name:'英属巴巴多斯',short:'巴巴多斯',puppetOf:'uk',_origName:'巴巴多斯',_origShort:'巴巴多斯',_regime:'colony',allies:true,color:'#c2553d',leader:'总督府',flag:'🏴',aggression:10},
-  falkland:{id:'falkland',name:'英属福克兰',short:'福克兰',puppetOf:'uk',_origName:'福克兰',_origShort:'福克兰',_regime:'colony',allies:true,color:'#3dc27b',leader:'总督府',flag:'🏴',aggression:10},
-  cyprus:{id:'cyprus',name:'英属塞浦路斯',short:'塞浦路斯',puppetOf:'uk',_origName:'塞浦路斯',_origShort:'塞浦路斯',_regime:'colony',allies:true,color:'#a23dc2',leader:'总督府',flag:'🏴',aggression:10},
-  malta:{id:'malta',name:'英属马耳他',short:'马耳他',puppetOf:'uk',_origName:'马耳他',_origShort:'马耳他',_regime:'colony',allies:true,color:'#bbc23d',leader:'总督府',flag:'🏴',aggression:10},
-  brunei:{id:'brunei',name:'英属文莱',short:'文莱',puppetOf:'uk',_origName:'文莱',_origShort:'文莱',_regime:'protector',allies:true,color:'#3d94c2',leader:'总督府',flag:'🏴',aggression:10},
-  ceylon:{id:'ceylon',name:'英属锡兰',short:'锡兰',puppetOf:'uk',_origName:'锡兰',_origShort:'锡兰',_regime:'colony',allies:true,color:'#c23d6d',leader:'总督府',flag:'🏴',aggression:10},
-  hongkong:{id:'hongkong',name:'英属香港',short:'香港',puppetOf:'uk',_origName:'香港',_origShort:'香港',_regime:'colony',allies:true,color:'#47c23d',leader:'总督府',flag:'🏴',aggression:10},
-  fiji:{id:'fiji',name:'英属斐济',short:'斐济',puppetOf:'uk',_origName:'斐济',_origShort:'斐济',_regime:'colony',allies:true,color:'#5a3dc2',leader:'总督府',flag:'🏴',aggression:10},
-  solomon:{id:'solomon',name:'英属所罗门',short:'所罗门',puppetOf:'uk',_origName:'所罗门',_origShort:'所罗门',_regime:'colony',allies:true,color:'#c2813d',leader:'总督府',flag:'🏴',aggression:10},
-  vanuatu:{id:'vanuatu',name:'英属新赫布里底',short:'新赫布里底',puppetOf:'uk',_origName:'新赫布里底',_origShort:'新赫布里底',_regime:'colony',allies:true,color:'#3dc2a8',leader:'总督府',flag:'🏴',aggression:10},
-  mauritius:{id:'mauritius',name:'英属毛里求斯',short:'毛里求斯',puppetOf:'uk',_origName:'毛里求斯',_origShort:'毛里求斯',_regime:'colony',allies:true,color:'#c23db5',leader:'总督府',flag:'🏴',aggression:10},
-  belgcongo:{id:'belgcongo',name:'比属刚果',short:'刚果',puppetOf:'belgium',_origName:'刚果',_origShort:'刚果',_regime:'colony',neutral:true,color:'#8fc23d',leader:'总督府',flag:'🏴',aggression:10},
-  burundi:{id:'burundi',name:'比属卢安达-乌隆迪',short:'卢安达-乌隆迪',puppetOf:'belgium',_origName:'卢安达-乌隆迪',_origShort:'卢安达-乌隆迪',_regime:'colony',neutral:true,color:'#3d68c2',leader:'总督府',flag:'🏴',aggression:10},
-  angola:{id:'angola',name:'葡属安哥拉',short:'安哥拉',puppetOf:'portugal',_origName:'安哥拉',_origShort:'安哥拉',_regime:'colony',neutral:true,color:'#c23d41',leader:'总督府',flag:'🏴',aggression:10},
-  mozambique:{id:'mozambique',name:'葡属莫桑比克',short:'莫桑比克',puppetOf:'portugal',_origName:'莫桑比克',_origShort:'莫桑比克',_regime:'colony',neutral:true,color:'#3dc260',leader:'总督府',flag:'🏴',aggression:10},
-  guineabissau:{id:'guineabissau',name:'葡属几内亚',short:'几内亚',puppetOf:'portugal',_origName:'几内亚',_origShort:'几内亚',_regime:'colony',neutral:true,color:'#873dc2',leader:'总督府',flag:'🏴',aggression:10},
-  caboverde:{id:'caboverde',name:'葡属佛得角',short:'佛得角',puppetOf:'portugal',_origName:'佛得角',_origShort:'佛得角',_regime:'colony',neutral:true,color:'#c2ad3d',leader:'总督府',flag:'🏴',aggression:10},
-  saotome:{id:'saotome',name:'葡属圣多美',short:'圣多美',puppetOf:'portugal',_origName:'圣多美',_origShort:'圣多美',_regime:'colony',neutral:true,color:'#3db0c2',leader:'总督府',flag:'🏴',aggression:10},
-  timor:{id:'timor',name:'葡属帝汶',short:'帝汶',puppetOf:'portugal',_origName:'帝汶',_origShort:'帝汶',_regime:'colony',neutral:true,color:'#c23d89',leader:'总督府',flag:'🏴',aggression:10},
-  suriname:{id:'suriname',name:'荷属圭亚那',short:'圭亚那',puppetOf:'netherlands',_origName:'圭亚那',_origShort:'圭亚那',_regime:'colony',neutral:true,color:'#62c23d',leader:'总督府',flag:'🏴',aggression:10},
-  curacao:{id:'curacao',name:'荷属库拉索',short:'库拉索',puppetOf:'netherlands',_origName:'库拉索',_origShort:'库拉索',_regime:'colony',neutral:true,color:'#3f3dc2',leader:'总督府',flag:'🏴',aggression:10},
-  eqguinea:{id:'eqguinea',name:'西属几内亚',short:'几内亚',puppetOf:'spain',_origName:'几内亚',_origShort:'几内亚',_regime:'colony',neutral:true,color:'#c2663d',leader:'总督府',flag:'🏴',aggression:10},
-  guam:{id:'guam',name:'美属关岛',short:'关岛',puppetOf:'usa',_origName:'关岛',_origShort:'关岛',_regime:'colony',allies:true,color:'#3dc28c',leader:'总督府',flag:'🏴',aggression:10},
-  usvi:{id:'usvi',name:'美属维尔京',short:'维尔京',puppetOf:'usa',_origName:'维尔京',_origShort:'维尔京',_regime:'colony',allies:true,color:'#b33dc2',leader:'总督府',flag:'🏴',aggression:10},
-  micronesia:{id:'micronesia',name:'日属南洋群岛',short:'南洋群岛',puppetOf:'japan',_origName:'南洋群岛',_origShort:'南洋群岛',_regime:'colony',neutral:true,color:'#aac23d',leader:'总督府',flag:'🏴',aggression:10},
-  palau:{id:'palau',name:'日属帕劳',short:'帕劳',puppetOf:'japan',_origName:'帕劳',_origShort:'帕劳',_regime:'colony',neutral:true,color:'#3d83c2',leader:'总督府',flag:'🏴',aggression:10},
-  nmariana:{id:'nmariana',name:'日属塞班',short:'塞班',puppetOf:'japan',_origName:'塞班',_origShort:'塞班',_regime:'colony',neutral:true,color:'#c23d5d',leader:'总督府',flag:'🏴',aggression:10},
-  jordan:{id:'jordan',name:'外约旦酋长国',short:'外约旦酋长国',puppetOf:'uk',_origName:'外约旦酋长国',_origShort:'外约旦酋长国',_regime:'protector',allies:true,color:'#3dc245',leader:'总督府',flag:'🏴',aggression:10},
-  kuwait:{id:'kuwait',name:'科威特保护国',short:'科威特保护国',puppetOf:'uk',_origName:'科威特保护国',_origShort:'科威特保护国',_regime:'protector',allies:true,color:'#6b3dc2',leader:'总督府',flag:'🏴',aggression:10},
-  qatar:{id:'qatar',name:'卡塔尔保护国',short:'卡塔尔保护国',puppetOf:'uk',_origName:'卡塔尔保护国',_origShort:'卡塔尔保护国',_regime:'protector',allies:true,color:'#c2923d',leader:'总督府',flag:'🏴',aggression:10},
-  bahrain:{id:'bahrain',name:'巴林保护国',short:'巴林保护国',puppetOf:'uk',_origName:'巴林保护国',_origShort:'巴林保护国',_regime:'protector',allies:true,color:'#3dc2b9',leader:'总督府',flag:'🏴',aggression:10},
-  uae:{id:'uae',name:'特鲁西尔阿曼',short:'特鲁西尔阿曼',puppetOf:'uk',_origName:'特鲁西尔阿曼',_origShort:'特鲁西尔阿曼',_regime:'protector',allies:true,color:'#c23da4',leader:'总督府',flag:'🏴',aggression:10},
-  faeroe:{id:'faeroe',name:'丹属法罗',short:'法罗',puppetOf:'denmark',_origName:'法罗',_origShort:'法罗',_regime:'colony',neutral:true,color:'#7ec23d',leader:'总督府',flag:'🏴',aggression:10},
-  aland:{id:'aland',name:'芬属奥兰',short:'奥兰',puppetOf:'finland',_origName:'奥兰',_origShort:'奥兰',_regime:'colony',neutral:true,color:'#3d57c2',leader:'总督府',flag:'🏴',aggression:10},
+  palestine:{id:'palestine',name:'英属巴勒斯坦',short:'巴勒斯坦',puppetOf:'uk',_origName:'巴勒斯坦',_origShort:'巴勒斯坦',_regime:'colony',allies:true,color:'#9e6e3d',leader:'总督府',flag:'🏴',aggression:10},
+  argentina:{id:'argentina',name:'阿根廷共和国',short:'阿根廷共和国',neutral:true,color:'#6272da',leader:'奥古斯丁·胡斯托',flag:'🇦🇷',aggression:18},
+  chile:{id:'chile',name:'智利共和国',short:'智利共和国',neutral:true,color:'#a65a62',leader:'阿图罗·亚历山德里',flag:'🇨🇱',aggression:18},
+  peru:{id:'peru',name:'秘鲁共和国',short:'秘鲁共和国',neutral:true,color:'#8c6db0',leader:'奥斯卡·贝纳维德斯',flag:'🇵🇪',aggression:18},
+  colombia:{id:'colombia',name:'哥伦比亚共和国',short:'哥伦比亚共和国',neutral:true,color:'#dab95f',leader:'阿方索·洛佩斯',flag:'🇨🇴',aggression:18},
+  venezuela:{id:'venezuela',name:'委内瑞拉合众国',short:'委内瑞拉合众国',neutral:true,color:'#98d043',leader:'埃利亚斯·洛佩斯',flag:'🇻🇪',aggression:18},
+  bolivia:{id:'bolivia',name:'玻利维亚共和国',short:'玻利维亚共和国',neutral:true,color:'#e59e76',leader:'何塞·特哈达',flag:'🇧🇴',aggression:18},
+  paraguay:{id:'paraguay',name:'巴拉圭共和国',short:'巴拉圭共和国',neutral:true,color:'#3434ad',leader:'拉斐尔·佛朗哥',flag:'🇵🇾',aggression:18},
+  uruguay:{id:'uruguay',name:'乌拉圭东岸共和国',short:'乌拉圭东岸共和国',neutral:true,color:'#bd42ac',leader:'加夫列尔·特拉',flag:'🇺🇾',aggression:18},
+  ecuador:{id:'ecuador',name:'厄瓜多尔共和国',short:'厄瓜多尔共和国',neutral:true,color:'#d47549',leader:'费德里科·帕埃斯',flag:'🇪🇨',aggression:18},
+  panama:{id:'panama',name:'巴拿马共和国',short:'巴拿马共和国',neutral:true,color:'#6fa85c',leader:'胡安·德莫斯特内斯',flag:'🇵🇦',aggression:18},
+  costarica:{id:'costarica',name:'哥斯达黎加共和国',short:'哥斯达黎加共和国',neutral:true,color:'#a78d2f',leader:'莱昂·科尔特斯',flag:'🇨🇷',aggression:18},
+  nicaragua:{id:'nicaragua',name:'尼加拉瓜共和国',short:'尼加拉瓜共和国',neutral:true,color:'#95b9c6',leader:'安纳斯塔西奥·索摩查',flag:'🇳🇮',aggression:18},
+  honduras:{id:'honduras',name:'洪都拉斯共和国',short:'洪都拉斯共和国',neutral:true,color:'#839442',leader:'蒂图西奥·卡里亚斯',flag:'🇭🇳',aggression:18},
+  elsalvador:{id:'elsalvador',name:'萨尔瓦多共和国',short:'萨尔瓦多共和国',neutral:true,color:'#6ac86a',leader:'马克西米利亚诺·埃尔南德斯',flag:'🇸🇻',aggression:18},
+  guatemala:{id:'guatemala',name:'危地马拉共和国',short:'危地马拉共和国',neutral:true,color:'#604195',leader:'豪尔赫·乌维科',flag:'🇬🇹',aggression:18},
+  cuba:{id:'cuba',name:'古巴共和国',short:'古巴共和国',neutral:true,color:'#8c41a6',leader:'富尔亨西奥·巴蒂斯塔',flag:'🇨🇺',aggression:18},
+  haiti:{id:'haiti',name:'海地共和国',short:'海地共和国',neutral:true,color:'#905c5c',leader:'斯塔尼奥·樊尚',flag:'🇭🇹',aggression:18},
+  domrep:{id:'domrep',name:'多米尼加共和国',short:'多米尼加共和国',neutral:true,color:'#c46096',leader:'拉斐尔·特鲁希略',flag:'🇩🇴',aggression:18},
+  liberia:{id:'liberia',name:'利比里亚共和国',short:'利比里亚共和国',neutral:true,color:'#7eb24a',leader:'埃德温·巴克利',flag:'🇱🇷',aggression:18},
+  saudi:{id:'saudi',name:'沙特阿拉伯王国',short:'沙特阿拉伯王国',neutral:true,color:'#adc695',leader:'伊本·沙特',flag:'🇸🇦',aggression:18},
+  yemen:{id:'yemen',name:'也门王国',short:'也门王国',neutral:true,color:'#a8777c',leader:'叶海亚·穆塔瓦基尔',flag:'🇾🇪',aggression:18},
+  oman:{id:'oman',name:'阿曼苏丹国',short:'阿曼苏丹国',neutral:true,color:'#c0737b',leader:'赛义德·泰穆尔',flag:'🇴🇲',aggression:18},
+  afghanistan:{id:'afghanistan',name:'阿富汗王国',short:'阿富汗王国',neutral:true,color:'#40a0a7',leader:'穆罕默德·查希尔',flag:'🇦🇫',aggression:18},
+  nepal:{id:'nepal',name:'尼泊尔王国',short:'尼泊尔王国',neutral:true,color:'#6ac8af',leader:'鸠德拉·沙姆谢尔',flag:'🇳🇵',aggression:18},
+  luxembourg:{id:'luxembourg',name:'卢森堡大公国',short:'卢森堡大公国',neutral:true,color:'#41afb3',leader:'夏洛特女大公',flag:'🇱🇺',aggression:18},
+  iceland:{id:'iceland',name:'冰岛王国',short:'冰岛王国',neutral:true,color:'#647daf',leader:'克里斯蒂安十世',flag:'🇮🇸',aggression:18},
+  formosa:{id:'formosa',name:'日属台湾',short:'台湾',puppetOf:'japan',_origName:'台湾',_origShort:'台湾',_regime:'colony',neutral:true,color:'#d0be80',leader:'小林跻造（总督）',flag:'🏴',aggression:10},
+  korea:{id:'korea',name:'日属朝鲜',short:'朝鲜',puppetOf:'japan',_origName:'朝鲜',_origShort:'朝鲜',_regime:'colony',neutral:true,color:'#9a6f8e',leader:'南次郎（总督）',flag:'🏴',aggression:10},
+  algeria:{id:'algeria',name:'法属阿尔及利亚',short:'阿尔及利亚',puppetOf:'france',_origName:'阿尔及利亚',_origShort:'阿尔及利亚',_regime:'protector',allies:true,color:'#d04372',leader:'总督府',flag:'🏴',aggression:10},
+  morocco:{id:'morocco',name:'法属摩洛哥',short:'摩洛哥',puppetOf:'france',_origName:'摩洛哥',_origShort:'摩洛哥',_regime:'protector',allies:true,color:'#69d043',leader:'总督府',flag:'🏴',aggression:10},
+  tunisia:{id:'tunisia',name:'突尼斯保护国',short:'突尼斯保护国',puppetOf:'france',_origName:'突尼斯保护国',_origShort:'突尼斯保护国',_regime:'protector',allies:true,color:'#42bd73',leader:'总督府',flag:'🏴',aggression:10},
+  libya:{id:'libya',name:'意属利比亚',short:'利比亚',puppetOf:'italy',_origName:'利比亚',_origShort:'利比亚',_regime:'colony',axis:true,color:'#b0953f',leader:'总督府',flag:'🏴',aggression:10},
+  eritrea:{id:'eritrea',name:'意属厄立特里亚',short:'厄立特里亚',puppetOf:'italy',_origName:'厄立特里亚',_origShort:'厄立特里亚',_regime:'colony',axis:true,color:'#d04d43',leader:'总督府',flag:'🏴',aggression:10},
+  somalia:{id:'somalia',name:'意属索马里',short:'索马里',puppetOf:'italy',_origName:'索马里',_origShort:'索马里',_regime:'colony',axis:true,color:'#3c368c',leader:'总督府',flag:'🏴',aggression:10},
+  somaliland:{id:'somaliland',name:'英属索马里兰',short:'索马里兰',puppetOf:'uk',_origName:'索马里兰',_origShort:'索马里兰',_regime:'protector',allies:true,color:'#7dbf93',leader:'总督府',flag:'🏴',aggression:10},
+  sudan:{id:'sudan',name:'英埃苏丹',short:'英埃苏丹',puppetOf:'uk',_origName:'英埃苏丹',_origShort:'英埃苏丹',_regime:'colony',allies:true,color:'#435fd0',leader:'总督府',flag:'🏴',aggression:10},
+  westsahara:{id:'westsahara',name:'西属撒哈拉',short:'撒哈拉',puppetOf:'spain',_origName:'撒哈拉',_origShort:'撒哈拉',_regime:'colony',neutral:true,color:'#4284bd',leader:'总督府',flag:'🏴',aggression:10},
+  mali:{id:'mali',name:'法属苏丹',short:'苏丹',puppetOf:'france',_origName:'苏丹',_origShort:'苏丹',_regime:'colony',allies:true,color:'#ad5c34',leader:'总督府',flag:'🏴',aggression:10},
+  niger:{id:'niger',name:'法属尼日尔',short:'尼日尔',puppetOf:'france',_origName:'尼日尔',_origShort:'尼日尔',_regime:'colony',allies:true,color:'#8d4984',leader:'总督府',flag:'🏴',aggression:10},
+  chad:{id:'chad',name:'法属乍得',short:'乍得',puppetOf:'france',_origName:'乍得',_origShort:'乍得',_regime:'colony',allies:true,color:'#7d589d',leader:'总督府',flag:'🏴',aggression:10},
+  senegal:{id:'senegal',name:'法属塞内加尔',short:'塞内加尔',puppetOf:'france',_origName:'塞内加尔',_origShort:'塞内加尔',_regime:'colony',allies:true,color:'#4abd42',leader:'总督府',flag:'🏴',aggression:10},
+  guinea:{id:'guinea',name:'法属几内亚',short:'几内亚',puppetOf:'france',_origName:'几内亚',_origShort:'几内亚',_regime:'colony',allies:true,color:'#a143d0',leader:'总督府',flag:'🏴',aggression:10},
+  ivorycoast:{id:'ivorycoast',name:'法属象牙海岸',short:'象牙海岸',puppetOf:'france',_origName:'象牙海岸',_origShort:'象牙海岸',_regime:'colony',allies:true,color:'#6c34ad',leader:'总督府',flag:'🏴',aggression:10},
+  burkina:{id:'burkina',name:'法属上沃尔特',short:'上沃尔特',puppetOf:'france',_origName:'上沃尔特',_origShort:'上沃尔特',_regime:'colony',allies:true,color:'#bf7db2',leader:'总督府',flag:'🏴',aggression:10},
+  benin:{id:'benin',name:'法属达荷美',short:'达荷美',puppetOf:'france',_origName:'达荷美',_origShort:'达荷美',_regime:'colony',allies:true,color:'#34ad54',leader:'总督府',flag:'🏴',aggression:10},
+  togo:{id:'togo',name:'法属多哥',short:'多哥',puppetOf:'france',_origName:'多哥',_origShort:'多哥',_regime:'colony',allies:true,color:'#c45831',leader:'总督府',flag:'🏴',aggression:10},
+  cameroon:{id:'cameroon',name:'法属喀麦隆',short:'喀麦隆',puppetOf:'france',_origName:'喀麦隆',_origShort:'喀麦隆',_regime:'colony',allies:true,color:'#3f828d',leader:'总督府',flag:'🏴',aggression:10},
+  gabon:{id:'gabon',name:'法属加蓬',short:'加蓬',puppetOf:'france',_origName:'加蓬',_origShort:'加蓬',_regime:'colony',allies:true,color:'#bdd043',leader:'总督府',flag:'🏴',aggression:10},
+  congo:{id:'congo',name:'法属刚果',short:'刚果',puppetOf:'france',_origName:'刚果',_origShort:'刚果',_regime:'colony',allies:true,color:'#b5c86a',leader:'总督府',flag:'🏴',aggression:10},
+  car:{id:'car',name:'法属乌班吉',short:'乌班吉',puppetOf:'france',_origName:'乌班吉',_origShort:'乌班吉',_regime:'colony',allies:true,color:'#34ad34',leader:'总督府',flag:'🏴',aggression:10},
+  mauritania:{id:'mauritania',name:'法属毛里塔尼亚',short:'毛里塔尼亚',puppetOf:'france',_origName:'毛里塔尼亚',_origShort:'毛里塔尼亚',_regime:'colony',allies:true,color:'#43d085',leader:'总督府',flag:'🏴',aggression:10},
+  madagascar:{id:'madagascar',name:'法属马达加斯加',short:'马达加斯加',puppetOf:'france',_origName:'马达加斯加',_origShort:'马达加斯加',_regime:'colony',allies:true,color:'#43d0ab',leader:'总督府',flag:'🏴',aggression:10},
+  djibouti:{id:'djibouti',name:'法属索马里海岸',short:'索马里海岸',puppetOf:'france',_origName:'索马里海岸',_origShort:'索马里海岸',_regime:'colony',allies:true,color:'#7f9a61',leader:'总督府',flag:'🏴',aggression:10},
+  comoros:{id:'comoros',name:'法属科摩罗',short:'科摩罗',puppetOf:'france',_origName:'科摩罗',_origShort:'科摩罗',_regime:'colony',allies:true,color:'#5b68a5',leader:'总督府',flag:'🏴',aggression:10},
+  newcaledonia:{id:'newcaledonia',name:'法属新喀里多尼亚',short:'新喀里多尼亚',puppetOf:'france',_origName:'新喀里多尼亚',_origShort:'新喀里多尼亚',_regime:'colony',allies:true,color:'#d0438e',leader:'总督府',flag:'🏴',aggression:10},
+  lebanon:{id:'lebanon',name:'法属黎巴嫩',short:'黎巴嫩',puppetOf:'france',_origName:'黎巴嫩',_origShort:'黎巴嫩',_regime:'protector',allies:true,color:'#98af46',leader:'总督府',flag:'🏴',aggression:10},
+  syria:{id:'syria',name:'法属叙利亚',short:'叙利亚',puppetOf:'france',_origName:'叙利亚',_origShort:'叙利亚',_regime:'protector',allies:true,color:'#5858a3',leader:'总督府',flag:'🏴',aggression:10},
+  nigeria:{id:'nigeria',name:'英属尼日利亚',short:'尼日利亚',puppetOf:'uk',_origName:'尼日利亚',_origShort:'尼日利亚',_regime:'colony',allies:true,color:'#90c86a',leader:'总督府',flag:'🏴',aggression:10},
+  ghana:{id:'ghana',name:'英属黄金海岸',short:'黄金海岸',puppetOf:'uk',_origName:'黄金海岸',_origShort:'黄金海岸',_regime:'colony',allies:true,color:'#896ac8',leader:'总督府',flag:'🏴',aggression:10},
+  sierraleone:{id:'sierraleone',name:'英属塞拉利昂',short:'塞拉利昂',puppetOf:'uk',_origName:'塞拉利昂',_origShort:'塞拉利昂',_regime:'colony',allies:true,color:'#8c5836',leader:'总督府',flag:'🏴',aggression:10},
+  gambia:{id:'gambia',name:'英属冈比亚',short:'冈比亚',puppetOf:'uk',_origName:'冈比亚',_origShort:'冈比亚',_regime:'colony',allies:true,color:'#8c8036',leader:'总督府',flag:'🏴',aggression:10},
+  kenya:{id:'kenya',name:'英属肯尼亚',short:'肯尼亚',puppetOf:'uk',_origName:'肯尼亚',_origShort:'肯尼亚',_regime:'colony',allies:true,color:'#79cad7',leader:'总督府',flag:'🏴',aggression:10},
+  uganda:{id:'uganda',name:'乌干达保护国',short:'乌干达保护国',puppetOf:'uk',_origName:'乌干达保护国',_origShort:'乌干达保护国',_regime:'protector',allies:true,color:'#9d5894',leader:'总督府',flag:'🏴',aggression:10},
+  tanganyika:{id:'tanganyika',name:'英属坦噶尼喀',short:'坦噶尼喀',puppetOf:'uk',_origName:'坦噶尼喀',_origShort:'坦噶尼喀',_regime:'colony',allies:true,color:'#5b42bd',leader:'总督府',flag:'🏴',aggression:10},
+  zambia:{id:'zambia',name:'北罗得西亚',short:'北罗得西亚',puppetOf:'uk',_origName:'北罗得西亚',_origShort:'北罗得西亚',_regime:'protector',allies:true,color:'#7a368c',leader:'总督府',flag:'🏴',aggression:10},
+  zimbabwe:{id:'zimbabwe',name:'南罗得西亚',short:'南罗得西亚',puppetOf:'uk',_origName:'南罗得西亚',_origShort:'南罗得西亚',_regime:'colony',allies:true,color:'#344cad',leader:'总督府',flag:'🏴',aggression:10},
+  malawi:{id:'malawi',name:'尼亚萨兰',short:'尼亚萨兰',puppetOf:'uk',_origName:'尼亚萨兰',_origShort:'尼亚萨兰',_regime:'protector',allies:true,color:'#b1b851',leader:'总督府',flag:'🏴',aggression:10},
+  botswana:{id:'botswana',name:'英属贝专纳',short:'贝专纳',puppetOf:'uk',_origName:'贝专纳',_origShort:'贝专纳',_regime:'protector',allies:true,color:'#8c3675',leader:'总督府',flag:'🏴',aggression:10},
+  lesotho:{id:'lesotho',name:'巴苏陀兰',short:'巴苏陀兰',puppetOf:'uk',_origName:'巴苏陀兰',_origShort:'巴苏陀兰',_regime:'protector',allies:true,color:'#a534ad',leader:'总督府',flag:'🏴',aggression:10},
+  swaziland:{id:'swaziland',name:'英属斯威士兰',short:'斯威士兰',puppetOf:'uk',_origName:'斯威士兰',_origShort:'斯威士兰',_regime:'protector',allies:true,color:'#a96ac8',leader:'总督府',flag:'🏴',aggression:10},
+  guiana:{id:'guiana',name:'英属圭亚那',short:'圭亚那',puppetOf:'uk',_origName:'圭亚那',_origShort:'圭亚那',_regime:'colony',allies:true,color:'#a74499',leader:'总督府',flag:'🏴',aggression:10},
+  belize:{id:'belize',name:'英属洪都拉斯',short:'洪都拉斯',puppetOf:'uk',_origName:'洪都拉斯',_origShort:'洪都拉斯',_regime:'colony',allies:true,color:'#4479a7',leader:'总督府',flag:'🏴',aggression:10},
+  jamaica:{id:'jamaica',name:'英属牙买加',short:'牙买加',puppetOf:'uk',_origName:'牙买加',_origShort:'牙买加',_regime:'colony',allies:true,color:'#b766b2',leader:'总督府',flag:'🏴',aggression:10},
+  bahamas:{id:'bahamas',name:'英属巴哈马',short:'巴哈马',puppetOf:'uk',_origName:'巴哈马',_origShort:'巴哈马',_regime:'colony',allies:true,color:'#6ac883',leader:'总督府',flag:'🏴',aggression:10},
+  trinidad:{id:'trinidad',name:'英属特立尼达',short:'特立尼达',puppetOf:'uk',_origName:'特立尼达',_origShort:'特立尼达',_regime:'colony',allies:true,color:'#498d57',leader:'总督府',flag:'🏴',aggression:10},
+  barbados:{id:'barbados',name:'英属巴巴多斯',short:'巴巴多斯',puppetOf:'uk',_origName:'巴巴多斯',_origShort:'巴巴多斯',_regime:'colony',allies:true,color:'#ad346c',leader:'总督府',flag:'🏴',aggression:10},
+  falkland:{id:'falkland',name:'英属福克兰',short:'福克兰',puppetOf:'uk',_origName:'福克兰',_origShort:'福克兰',_regime:'colony',allies:true,color:'#8c3658',leader:'总督府',flag:'🏴',aggression:10},
+  cyprus:{id:'cyprus',name:'英属塞浦路斯',short:'塞浦路斯',puppetOf:'uk',_origName:'塞浦路斯',_origShort:'塞浦路斯',_regime:'colony',allies:true,color:'#c39f88',leader:'总督府',flag:'🏴',aggression:10},
+  malta:{id:'malta',name:'英属马耳他',short:'马耳他',puppetOf:'uk',_origName:'马耳他',_origShort:'马耳他',_regime:'colony',allies:true,color:'#c98a4a',leader:'总督府',flag:'🏴',aggression:10},
+  brunei:{id:'brunei',name:'英属文莱',short:'文莱',puppetOf:'uk',_origName:'文莱',_origShort:'文莱',_regime:'protector',allies:true,color:'#527f97',leader:'总督府',flag:'🏴',aggression:10},
+  ceylon:{id:'ceylon',name:'英属锡兰',short:'锡兰',puppetOf:'uk',_origName:'锡兰',_origShort:'锡兰',_regime:'colony',allies:true,color:'#b76754',leader:'总督府',flag:'🏴',aggression:10},
+  hongkong:{id:'hongkong',name:'英属香港',short:'香港',puppetOf:'uk',_origName:'香港',_origShort:'香港',_regime:'colony',allies:true,color:'#d04f56',leader:'总督府',flag:'🏴',aggression:10},
+  fiji:{id:'fiji',name:'英属斐济',short:'斐济',puppetOf:'uk',_origName:'斐济',_origShort:'斐济',_regime:'colony',allies:true,color:'#6e649c',leader:'总督府',flag:'🏴',aggression:10},
+  solomon:{id:'solomon',name:'英属所罗门',short:'所罗门',puppetOf:'uk',_origName:'所罗门',_origShort:'所罗门',_regime:'colony',allies:true,color:'#c9ab94',leader:'总督府',flag:'🏴',aggression:10},
+  vanuatu:{id:'vanuatu',name:'英属新赫布里底',short:'新赫布里底',puppetOf:'uk',_origName:'新赫布里底',_origShort:'新赫布里底',_regime:'colony',allies:true,color:'#73b3ac',leader:'总督府',flag:'🏴',aggression:10},
+  mauritius:{id:'mauritius',name:'英属毛里求斯',short:'毛里求斯',puppetOf:'uk',_origName:'毛里求斯',_origShort:'毛里求斯',_regime:'colony',allies:true,color:'#b06f9c',leader:'总督府',flag:'🏴',aggression:10},
+  belgcongo:{id:'belgcongo',name:'比属刚果',short:'刚果',puppetOf:'belgium',_origName:'刚果',_origShort:'刚果',_regime:'colony',neutral:true,color:'#589d6f',leader:'总督府',flag:'🏴',aggression:10},
+  burundi:{id:'burundi',name:'比属卢安达-乌隆迪',short:'卢安达-乌隆迪',puppetOf:'belgium',_origName:'卢安达-乌隆迪',_origShort:'卢安达-乌隆迪',_regime:'colony',neutral:true,color:'#426bbd',leader:'总督府',flag:'🏴',aggression:10},
+  angola:{id:'angola',name:'葡属安哥拉',short:'安哥拉',puppetOf:'portugal',_origName:'安哥拉',_origShort:'安哥拉',_regime:'colony',neutral:true,color:'#34ad7c',leader:'总督府',flag:'🏴',aggression:10},
+  mozambique:{id:'mozambique',name:'葡属莫桑比克',short:'莫桑比克',puppetOf:'portugal',_origName:'莫桑比克',_origShort:'莫桑比克',_regime:'colony',neutral:true,color:'#9d5878',leader:'总督府',flag:'🏴',aggression:10},
+  guineabissau:{id:'guineabissau',name:'葡属几内亚',short:'几内亚',puppetOf:'portugal',_origName:'几内亚',_origShort:'几内亚',_regime:'colony',neutral:true,color:'#c9c992',leader:'总督府',flag:'🏴',aggression:10},
+  caboverde:{id:'caboverde',name:'葡属佛得角',short:'佛得角',puppetOf:'portugal',_origName:'佛得角',_origShort:'佛得角',_regime:'colony',neutral:true,color:'#8c42bd',leader:'总督府',flag:'🏴',aggression:10},
+  saotome:{id:'saotome',name:'葡属圣多美',short:'圣多美',puppetOf:'portugal',_origName:'圣多美',_origShort:'圣多美',_regime:'colony',neutral:true,color:'#5b628f',leader:'总督府',flag:'🏴',aggression:10},
+  timor:{id:'timor',name:'葡属帝汶',short:'帝汶',puppetOf:'portugal',_origName:'帝汶',_origShort:'帝汶',_regime:'colony',neutral:true,color:'#429cbd',leader:'总督府',flag:'🏴',aggression:10},
+  suriname:{id:'suriname',name:'荷属圭亚那',short:'圭亚那',puppetOf:'netherlands',_origName:'圭亚那',_origShort:'圭亚那',_regime:'colony',neutral:true,color:'#42bd5b',leader:'总督府',flag:'🏴',aggression:10},
+  curacao:{id:'curacao',name:'荷属库拉索',short:'库拉索',puppetOf:'netherlands',_origName:'库拉索',_origShort:'库拉索',_regime:'colony',neutral:true,color:'#6a7dc8',leader:'总督府',flag:'🏴',aggression:10},
+  eqguinea:{id:'eqguinea',name:'西属几内亚',short:'几内亚',puppetOf:'spain',_origName:'几内亚',_origShort:'几内亚',_regime:'colony',neutral:true,color:'#82bf7d',leader:'总督府',flag:'🏴',aggression:10},
+  guam:{id:'guam',name:'美属关岛',short:'关岛',puppetOf:'usa',_origName:'关岛',_origShort:'关岛',_regime:'colony',allies:true,color:'#86aed8',leader:'总督府',flag:'🏴',aggression:10},
+  usvi:{id:'usvi',name:'美属维尔京',short:'维尔京',puppetOf:'usa',_origName:'维尔京',_origShort:'维尔京',_regime:'colony',allies:true,color:'#825dae',leader:'总督府',flag:'🏴',aggression:10},
+  micronesia:{id:'micronesia',name:'日属南洋群岛',short:'南洋群岛',puppetOf:'japan',_origName:'南洋群岛',_origShort:'南洋群岛',_regime:'colony',neutral:true,color:'#b4bb7e',leader:'总督府',flag:'🏴',aggression:10},
+  palau:{id:'palau',name:'日属帕劳',short:'帕劳',puppetOf:'japan',_origName:'帕劳',_origShort:'帕劳',_regime:'colony',neutral:true,color:'#5f97bf',leader:'总督府',flag:'🏴',aggression:10},
+  nmariana:{id:'nmariana',name:'日属塞班',short:'塞班',puppetOf:'japan',_origName:'塞班',_origShort:'塞班',_regime:'colony',neutral:true,color:'#ca8f9c',leader:'总督府',flag:'🏴',aggression:10},
+  jordan:{id:'jordan',name:'外约旦酋长国',short:'外约旦酋长国',puppetOf:'uk',_origName:'外约旦酋长国',_origShort:'外约旦酋长国',_regime:'protector',allies:true,color:'#8f4765',leader:'总督府',flag:'🏴',aggression:10},
+  kuwait:{id:'kuwait',name:'科威特保护国',short:'科威特保护国',puppetOf:'uk',_origName:'科威特保护国',_origShort:'科威特保护国',_regime:'protector',allies:true,color:'#988cca',leader:'总督府',flag:'🏴',aggression:10},
+  qatar:{id:'qatar',name:'卡塔尔保护国',short:'卡塔尔保护国',puppetOf:'uk',_origName:'卡塔尔保护国',_origShort:'卡塔尔保护国',_regime:'protector',allies:true,color:'#a4bf6a',leader:'总督府',flag:'🏴',aggression:10},
+  bahrain:{id:'bahrain',name:'巴林保护国',short:'巴林保护国',puppetOf:'uk',_origName:'巴林保护国',_origShort:'巴林保护国',_regime:'protector',allies:true,color:'#6abbbb',leader:'总督府',flag:'🏴',aggression:10},
+  uae:{id:'uae',name:'特鲁西尔阿曼',short:'特鲁西尔阿曼',puppetOf:'uk',_origName:'特鲁西尔阿曼',_origShort:'特鲁西尔阿曼',_regime:'protector',allies:true,color:'#a982b4',leader:'总督府',flag:'🏴',aggression:10},
+  faeroe:{id:'faeroe',name:'丹属法罗',short:'法罗',puppetOf:'denmark',_origName:'法罗',_origShort:'法罗',_regime:'colony',neutral:true,color:'#857db0',leader:'总督府',flag:'🏴',aggression:10},
+  aland:{id:'aland',name:'芬属奥兰',short:'奥兰',puppetOf:'finland',_origName:'奥兰',_origShort:'奥兰',_regime:'colony',neutral:true,color:'#9fa0d0',leader:'总督府',flag:'🏴',aggression:10},
 };
 
 // COUNTRY_DEFS 原始快照：重开局/读档时还原动态傀儡化、阵营漂移、改名等运行时改动
@@ -696,169 +696,9 @@ function applyPuppetState(pmap){
 // ==================== 国策树系统（仿钢铁雄心 HOI4） ====================
 // 每国若干分支线（branch），节点 req 为同国树内前置节点 id
 // effects: war(宣战) annex(和平吞并AI国) buff(加成) pact(互不侵犯条约) fac(直接工厂) res(资源) rel(关系)
-const FOCUS_TREES = {
-  germany:{name:'德意志的复兴',branches:[
-    {name:'欧洲扩张',nodes:[
-      {id:'ger_rhine',name:'进军莱茵兰',icon:'🚩',days:10,req:[],desc:'撕毁《凡尔赛条约》，重新军事化莱茵兰。西方列强只会抗议。',effects:{buff:{ws:10,stab:5}}},
-      {id:'ger_anschluss',name:'德奥合并',icon:'🇦🇹',days:14,req:['ger_rhine'],desc:'兵不血刃吞并奥地利，实现大德意志的第一步。',effects:{annex:'austria',buff:{ws:5}},need:{year:1938}},
-      {id:'ger_munich',name:'慕尼黑阴谋',icon:'📋',days:14,req:['ger_anschluss'],desc:'绥靖政策的顶点：接管捷克军工。',effects:{annex:'czechoslovakia',res:{steel:80,equipment:60},buff:{ws:5}},need:{year:1938}},
-      {id:'ger_danzig',go:true,name:'但泽或战争',icon:'⚔️',days:10,req:['ger_munich'],desc:'向波兰发出最后通牒：交出但泽走廊，否则战争！',effects:{war:'poland',buff:{atk:10}},need:{year:1939}},
-      {id:'ger_west',go:true,name:'施里芬计划2.0',icon:'🗺️',days:21,req:['ger_danzig'],desc:'绕过马奇诺防线，取道低地国家直捣巴黎。',effects:{war:'france',war2:'netherlands',buff:{atk:10}},need:{year:1940}},
-    ]},
-    {name:'东方路线',nodes:[
-      {id:'ger_pact',name:'苏德互不侵犯条约',icon:'📜',days:10,req:[],desc:'与斯大林秘密瓜分东欧，确保东方安全（12个月内互不开战）。',effects:{pact:'ussr',rel:{t:'ussr',d:30}}},
-      {id:'ger_barbarossa',go:true,name:'巴巴罗萨计划',icon:'🦅',days:21,req:['ger_pact'],desc:'撕毁条约，三路大军闪击苏联！攻苏+25%。',effects:{war:'ussr',buff:{atk:25,ws:10}},need:{year:1941,warFirst:'poland'}},
-      {id:'ger_ostland',name:'东方总督辖区',icon:'🏚️',days:14,req:['ger_barbarossa'],desc:'在占领区实施总督统治，压榨战争资源。',effects:{buff:{prod:20,res:{steel:100}}}},
-    ]},
-    {name:'战时经济',nodes:[
-      {id:'ger_4year',name:'四年计划',icon:'🏭',days:14,req:[],desc:'国家主导的重工业化冲刺，新增民用工厂。',effects:{fac:{civ:3}}},
-      {id:'ger_fuel',name:'合成燃料',icon:'⛽',days:14,req:['ger_4year'],desc:'煤变油！摆脱对进口石油的依赖。',effects:{res:{oil:150}}},
-      {id:'ger_totwar',name:'全面战争经济',icon:'⚒️',days:21,req:['ger_fuel'],desc:'施佩尔统筹军工生产，产能+30%。',effects:{fac:{mil:3},buff:{prod:30}}},
-    ]},
-    {name:'西线战火',nodes:[
-      {id:'ger_westwall',name:'齐格菲防线',icon:'🧱',days:14,req:['ger_rhine'],desc:'西部边境的钢筋混凝土堡垒群，防+15%。',effects:{buff:{def:15}}},
-      {id:'ger_sealion',name:'海狮计划',icon:'🦁',days:21,req:['ger_west'],desc:'登陆不列颠！征服英伦三岛。',effects:{war:'uk',buff:{atk:15,ws:10}},need:{year:1940}},
-      {id:'ger_blitz',name:'不列颠空战',icon:'✈️',days:14,req:['ger_sealion'],desc:'戈林的鹰日行动：夺取英吉利海峡制空权。',effects:{buff:{atk:15}}},
-      {id:'ger_wolf',name:'狼群战术',icon:'🐺',days:14,req:['ger_blitz'],desc:'邓尼茨的U艇绞索：封锁英国海运命脉。',effects:{buff:{prod:15},res:{steel:60}}},
-      {id:'ger_desert',name:'非洲军团',icon:'🏜️',days:14,req:['ger_west'],desc:'隆美尔驰援意大利，挺进埃及。',effects:{buff:{atk:10}}},
-    ]},
-    {name:'军工科技',nodes:[
-      {id:'ger_panzer',name:'古德里安装甲学说',icon:'⚙️',days:14,req:[],desc:'闪击战理论：装甲集群纵深突破。',effects:{buff:{atk:15}}},
-      {id:'ger_stuka',name:'斯图卡俯冲轰炸机',icon:'🎯',days:14,req:['ger_panzer'],desc:'尖啸死神支援地面攻势。',effects:{buff:{atk:10}}},
-      {id:'ger_v2',name:'V2火箭工程',icon:'🚀',days:21,req:['ger_stuka'],desc:'复仇武器：世界第一枚弹道导弹。',effects:{buff:{atk:20},res:{cash:200}}},
-      {id:'ger_jets',name:'Me-262喷气式战机',icon:'💨',days:21,req:['ger_v2'],desc:'跨越时代的空战革命。',effects:{buff:{atk:15,def:10}}},
-    ]},
-  ]},
-  ussr:{name:'钢铁洪流',branches:[
-    {name:'内部整肃',nodes:[
-      {id:'sov_purge',name:'大清洗',icon:'⚖️',days:14,req:[],desc:'肃反运动清洗军官团：稳定性下降，但权威集中攻+10%。',effects:{buff:{atk:10,stab:-10}}},
-      {id:'sov_5year',name:'五年计划',icon:'🏭',days:21,req:[],desc:'乌拉尔工业大迁徙，后方建成军工基地。',effects:{fac:{mil:3,civ:2}}},
-      {id:'sov_deep',name:'纵深防御',icon:'🛡️',days:14,req:['sov_5year'],desc:'大纵深作战理论：防+15%，人力+50。',effects:{buff:{def:15},res:{man:50}}},
-    ]},
-    {name:'外交斡旋',nodes:[
-      {id:'sov_pact',name:'苏德互不侵犯条约',icon:'📜',days:10,req:[],desc:'与德国秘密瓜分东欧，争取备战时间（12个月内互不开战）。',effects:{pact:'germany',rel:{t:'germany',d:30}}},
-      {id:'sov_neutral',name:'对日中立条约',icon:'🕊️',days:10,req:['sov_pact'],desc:'与日本签订中立条约，稳住远东（12个月）。',effects:{pact:'japan',rel:{t:'japan',d:20}}},
-      {id:'sov_baltic',name:'吞并波罗的海',icon:'🧩',days:14,req:['sov_neutral'],desc:'依据苏德秘密议定书势力范围，强行合并立陶宛、拉脱维亚、爱沙尼亚。',effects:{annex:['lithuania','latvia','estonia'],buff:{ws:5}},need:{year:1940}},
-      {id:'sov_winter',go:true,name:'冬季战争',icon:'❄️',days:14,req:['sov_baltic'],desc:'卡累利阿地峡的炮声：对芬兰宣战索取边境领土。',effects:{war:'finland',buff:{atk:5}},need:{year:1939}},
-    ]},
-    {name:'解放欧洲',nodes:[
-      {id:'sov_greatp',name:'伟大卫国战争',icon:'⭐',days:14,req:['sov_deep'],desc:'祖国母亲在召唤！遭到德国入侵后全民动员，防御+10%、攻+10%。',effects:{buff:{def:10,atk:10,ws:15}},need:{year:1940,warFirst:'germany'}},
-      {id:'sov_counter',name:'库尔斯克会战',icon:'💥',days:21,req:['sov_greatp'],desc:'史上最大坦克会战：普罗霍罗夫卡的钢铁碰撞。',effects:{buff:{atk:15,def:10}}},
-      {id:'sov_bagration',name:'巴格拉季昂行动',icon:'🔨',days:21,req:['sov_counter'],desc:'粉碎德军中央集团军群，收复白俄罗斯。',effects:{buff:{atk:20},res:{man:60}}},
-      {id:'sov_berlin',name:'攻占柏林',icon:'🏰',days:21,req:['sov_bagration'],desc:'红旗插上国会大厦，解放全欧洲。',effects:{buff:{atk:20,ws:10}}},
-    ]},
-    {name:'红军改革',nodes:[
-      {id:'sov_tankograd',name:'坦克服厂',icon:'⚙️',days:14,req:['sov_5year'],desc:'乌拉尔的T-34生产线昼夜不停。',effects:{fac:{mil:2},buff:{prod:10}}},
-      {id:'sov_t34',name:'T-34中型坦克',icon:'🚜',days:14,req:['sov_tankograd'],desc:'倾斜装甲+76炮：性价比之王。',effects:{buff:{atk:15}}},
-      {id:'sov_katuysha',name:'喀秋莎火箭炮',icon:'🎵',days:14,req:['sov_t34'],desc:'斯大林风琴的怒吼覆盖敌军阵地。',effects:{buff:{atk:10}}},
-      {id:'sov_guard',name:'近卫军制度',icon:'🎖️',days:14,req:['sov_katuysha'],desc:'近卫部队荣誉称号：精锐中的精锐。',effects:{buff:{atk:10,ws:10}}},
-    ]},
-  ]},
-  japan:{name:'八纮一宇',branches:[
-    {name:'中国事变',nodes:[
-      {id:'jap_marco',go:true,name:'卢沟桥事变',icon:'🌉',days:10,req:[],desc:'宛平城外的枪声，全面侵华战争爆发。',effects:{war:'china',buff:{atk:10}},need:{year:1937}},
-      {id:'jap_three',name:'以战养战',icon:'💸',days:14,req:['jap_marco'],desc:'在占领区疯狂掠夺资源。',effects:{buff:{prod:15},res:{steel:100,oil:50}}},
-      {id:'jap_spear',name:'刺刀突击',icon:'🗡️',days:14,req:['jap_three'],desc:'白刃战精神注入部队。',effects:{buff:{atk:15,ws:10}}},
-    ]},
-    {name:'南进政策',nodes:[
-      {id:'jap_nomonhan',name:'诺门罕停战',icon:'🐫',days:10,req:[],desc:'对苏联保持中立，全力南进。',effects:{pact:'ussr',rel:{t:'ussr',d:20}}},
-      {id:'jap_south',name:'南进政策',icon:'🌴',days:21,req:['jap_nomonhan'],desc:'夺取东南亚的资源地带：对美英宣战！',effects:{war:'usa',war2:'uk',buff:{atk:10}},need:{year:1941}},
-      {id:'jap_zuharu',name:'偷袭珍珠港',icon:'✈️',days:14,req:['jap_south'],desc:'虎！虎！虎！重创美国太平洋舰队。',effects:{buff:{atk:20,ws:10}}},
-    ]},
-    {name:'海军扩建',nodes:[
-      {id:'jap_fleet',name:'八八舰队',icon:'⚓',days:14,req:[],desc:'建造世界第三大海军。',effects:{res:{steel:80}}},
-      {id:'jap_carrier',name:'航母机动部队',icon:'🛩️',days:21,req:['jap_fleet'],desc:'南云忠一的航母打击群成型。',effects:{buff:{prod:15}}},
-      {id:'jap_yamato',name:'大和号战列舰',icon:'🚢',days:21,req:['jap_carrier'],desc:'史上最大战列舰下水。',effects:{res:{steel:120},buff:{def:10}}},
-      {id:'jap_zero',name:'零式战斗机',icon:'✈️',days:14,req:['jap_carrier'],desc:'机动性冠绝太平洋的舰载机。',effects:{buff:{atk:15}}},
-      {id:'jap_kamikaze',name:'神风特攻',icon:'💥',days:14,req:['jap_zuharu'],desc:'一机换一舰的绝望突击。',effects:{buff:{atk:20,ws:-5}}},
-    ]},
-    {name:'轴心协调',nodes:[
-      {id:'jap_axis',name:'加入轴心国',icon:'⚫',days:10,req:['jap_marco'],desc:'与德意结成三国同盟，关系+40。',effects:{rel:{t:'germany',d:40},buff:{stab:5}}},
-      {id:'jap_nanking',name:'伪政府扶植',icon:'🎭',days:14,req:['jap_three'],desc:'以华制华：在占领区扶植傀儡政权。',effects:{buff:{prod:15}}},
-    ]},
-  ]},
-  italy:{name:'新罗马帝国',branches:[
-    {name:'复兴罗马',nodes:[
-      {id:'ita_ethiopia',go:true,name:'侵略埃塞俄比亚',icon:'🛡️',days:10,req:[],desc:'为洗刷阿杜瓦之耻，出兵东非。战争支持率+10。',effects:{war:'ethiopia',buff:{atk:10,ws:10}}},
-      {id:'ita_spain',name:'武装干涉西班牙',icon:'🇪🇸',days:14,req:['ita_ethiopia'],desc:'派遣志愿军援助佛朗哥。',effects:{buff:{atk:5,ws:5}}},
-      {id:'ita_albania',go:true,name:'吞并阿尔巴尼亚',icon:'🗺️',days:10,req:['ita_spain'],desc:'控制亚得里亚海东岸，和平吞并阿尔巴尼亚。',effects:{annex:'albania',res:{steel:40}},need:{year:1939}},
-      {id:'ita_greece',go:true,name:'进攻希腊',icon:'⚔️',days:14,req:['ita_albania'],desc:'墨索里尼的"平行战争"：向希腊宣战。',effects:{war:'greece',buff:{atk:10}},need:{year:1940}},
-    ]},
-    {name:'殖民帝国',nodes:[
-      {id:'ita_littorio',name:'利托里奥级战列舰',icon:'⚓',days:14,req:[],desc:'地中海是我们的海！',effects:{res:{steel:80},buff:{prod:10}}},
-      {id:'ita_mare',name:'我们的海',icon:'🌊',days:21,req:['ita_littorio'],desc:'制霸地中海，恢复罗马荣光。',effects:{buff:{atk:10,def:10}}},
-    ]},
-    {name:'轴心之路',nodes:[
-      {id:'ita_axis',name:'罗马-柏林轴心',icon:'⚫',days:10,req:[],desc:'墨索里尼与希特勒结盟：与德关系+50。',effects:{rel:{t:'germany',d:50},buff:{stab:5}}},
-      {id:'ita_pactsteel',name:'钢铁条约',icon:'🤝',days:10,req:['ita_axis'],desc:'德意军事同盟正式化，产能+10%。',effects:{buff:{prod:10,ws:5}}},
-      {id:'ita_war',name:'对法宣战',icon:'⚔️',days:14,req:['ita_pactsteel'],desc:'趁法国崩溃之际分一杯羹。',effects:{war:'france',buff:{atk:10}},need:{year:1940}},
-    ]},
-  ]},
-  france:{name:'共和国的抉择',branches:[
-    {name:'防御准备',nodes:[
-      {id:'fra_maginot',name:'马奇诺防线',icon:'🏰',days:14,req:[],desc:'铜墙铁壁！边境省份要塞升级。',effects:{buff:{def:20}}},
-      {id:'fra_mobilize',name:'总动员',icon:'📢',days:14,req:['fra_maginot'],desc:'全民皆兵，扩充后备役。',effects:{res:{man:50},buff:{def:10}}},
-    ]},
-    {name:'政治抉择',nodes:[
-      {id:'fra_appease',name:'绥靖政策',icon:'🤝',days:10,req:[],desc:'张伯伦式妥协：与德国关系+30，换取虚假和平。',effects:{rel:{t:'germany',d:30},buff:{stab:5}}},
-      {id:'fra_resist',name:'宁死不降',icon:'🇫🇷',days:14,req:[],desc:'一战老兵的血性：遭德国入侵后全民抗战，防御+15%、战支+10。',effects:{buff:{def:15,ws:10}},need:{warFirst:'germany'}},
-    ]},
-    {name:'自由法国',nodes:[
-      {id:'fra_dunkirk',name:'敦刻尔克大撤退',icon:'🚢',days:10,req:['fra_resist'],desc:'发电机行动：33万军队撤往英国。',effects:{buff:{def:10}}},
-      {id:'fra_resistance',name:'抵抗运动',icon:'✊',days:14,req:['fra_dunkirk'],desc:'地下游击网络骚扰占领军。',effects:{buff:{def:10,prod:10}}},
-      {id:'fra_normandy',name:'跟随霸王行动',icon:'🌊',days:21,req:['fra_resistance'],desc:'自由法国随盟军重返欧陆。',effects:{buff:{atk:15,ws:10}}},
-    ]},
-  ]},
-  uk:{name:'日不落的黄昏',branches:[
-    {name:'至暗时刻',nodes:[
-      {id:'uk_appease',name:'绥靖政策',icon:'☂️',days:10,req:[],desc:'一代人的和平？与德国周旋。',effects:{rel:{t:'germany',d:20},buff:{stab:5}}},
-      {id:'uk_churchill',name:'丘吉尔上台',icon:'🎩',days:10,req:[],desc:'我们将战斗到底！战争支持率+20。',effects:{buff:{ws:20,stab:5}}},
-      {id:'uk_dunkirk',name:'敦刻尔克精神',icon:'🚢',days:14,req:['uk_churchill'],desc:'撤退不是失败：防御+15%。',effects:{buff:{def:15}}},
-      {id:'uk_overlord',go:true,name:'霸王行动',icon:'🌊',days:21,req:['uk_dunkirk'],desc:'反攻欧陆！对德宣战，攻击+20%。',effects:{war:'germany',buff:{atk:20}},need:{year:1944}},
-    ]},
-    {name:'帝国空军',nodes:[
-      {id:'uk_radar',name:'本土链雷达',icon:'📡',days:10,req:[],desc:'道丁系统预警网络。',effects:{buff:{def:10}}},
-      {id:'uk_spitfire',name:'喷火战斗机',icon:'✈️',days:14,req:['uk_radar'],desc:'不列颠空战的利爪。',effects:{buff:{prod:15}}},
-      {id:'uk_battle',name:'不列颠空战胜利',icon:'🛡️',days:14,req:['uk_spitfire'],desc:'从未有如此多的人，从如此少的人那里得到如此多。',effects:{buff:{def:15,ws:10}}},
-      {id:'uk_bomber',name:'战略轰炸机司令部',icon:'💥',days:21,req:['uk_battle'],desc:'千机轰炸德意志腹地。',effects:{buff:{atk:15}}},
-    ]},
-    {name:'全球战场',nodes:[
-      {id:'uk_guarantee',name:'对波安全保证',icon:'🛡️',days:10,req:[],desc:'1939年3月：波兰独立受到英国保护（德国进攻波兰时自动参战）。',effects:{buff:{stab:5}}},
-      {id:'uk_desert',name:'北非战役',icon:'🏜️',days:14,req:['uk_guarantee'],desc:'韦维尔和蒙哥马利鏖战利比亚。',effects:{buff:{atk:10}}},
-      {id:'uk_elalamein',name:'阿拉曼战役',icon:'⚡',days:14,req:['uk_desert'],desc:'蒙哥马利的大捷：德意联军被逐出埃及。',effects:{buff:{atk:15,ws:10}}},
-      {id:'uk_burma',name:'缅甸远征军',icon:'🌿',days:14,req:['uk_desert'],desc:'与日军在丛林战场周旋。',effects:{buff:{atk:10},res:{man:40}}},
-    ]},
-  ]},
-  usa:{name:'民主兵工厂',branches:[
-    {name:'孤立与参战',nodes:[
-      {id:'us_isolation',name:'孤立主义',icon:'🛋️',days:10,req:[],desc:'远离欧洲的战争：稳定+10，战支-10。',effects:{buff:{stab:10,ws:-10}}},
-      {id:'us_lendlease',name:'租借法案',icon:'📦',days:14,req:['us_isolation'],desc:'民主兵工厂开动：产能+25%。',effects:{buff:{prod:25}}},
-      {id:'us_day',go:true,name:'国耻日',icon:'🔥',days:14,req:['us_lendlease'],desc:'珍珠港的浓烟唤醒巨人：对日宣战！战支+30。',effects:{war:'japan',buff:{ws:30,atk:15}},need:{year:1941}},
-      {id:'us_normandy',go:true,name:'诺曼底登陆',icon:'🚢',days:21,req:['us_day'],desc:'霸王行动：对德宣战，攻击+20%。',effects:{war:'germany',buff:{atk:20}},need:{year:1944}},
-    ]},
-    {name:'工业巨人',nodes:[
-      {id:'us_industry',name:'工业巨人觉醒',icon:'🏭',days:14,req:[],desc:'自由企业的战争动员。',effects:{fac:{civ:3,mil:2}}},
-      {id:'us_manhattan',name:'曼哈顿计划',icon:'☢️',days:30,req:['us_industry'],desc:'绝密的核武器工程。',effects:{buff:{atk:10},res:{cash:300}}},
-      {id:'us_nuke',name:'三位一体核试验',icon:'💥',days:21,req:['us_manhattan'],desc:'"我现在成了死神，世界的毁灭者。"解锁核武器生产力。',effects:{buff:{atk:20},res:{cash:200}}},
-      {id:'us_liberty',name:'自由轮下饺子',icon:'🚢',days:14,req:['us_industry'],desc:'霍夫曼的预制件流水线：一天一艘船。',effects:{buff:{prod:20}}},
-    ]},
-    {name:'太平洋战争',nodes:[
-      {id:'us_midway',name:'中途岛海战',icon:'🌀',days:14,req:['us_day'],desc:'AF的伏击：击沉四艘日本航母。',effects:{buff:{atk:15}}},
-      {id:'us_island',name:'跳岛战术',icon:'🏝️',days:14,req:['us_midway'],desc:'越过一个岛，轰炸下一个岛。',effects:{buff:{atk:10,prod:10}}},
-      {id:'us_iam',name:'重返菲律宾',icon:'🎖️',days:21,req:['us_island'],desc:'"我回来了！"麦克阿瑟涉水上岸。',effects:{buff:{atk:15,ws:10}}},
-    ]},
-  ]},
-  poland:{name:'波兰永不亡',branches:[
-    {name:'求存图强',nodes:[
-      {id:'pol_alliance',name:'英波同盟',icon:'🤝',days:10,req:[],desc:'获得英国的安全保证。',effects:{rel:{t:'uk',d:40},buff:{stab:10}}},
-      {id:'pol_mobilize',name:'总动员令',icon:'📢',days:10,req:['pol_alliance'],desc:'一切为了保卫共和国！',effects:{res:{man:40},buff:{def:15,ws:10}}},
-      {id:'pol_bear',name:'熊之准备',icon:'🐻',days:14,req:['pol_mobilize'],desc:'预判德国的进攻计划：防御+10%。',effects:{buff:{def:10}}},
-      {id:'pol_uprising',name:'华沙起义',icon:'✊',days:14,req:['pol_bear'],desc:'华沙军民的悲壮抵抗。',effects:{buff:{def:15,ws:10}}},
-      {id:'pol_exile',name:'流亡政府',icon:'🛫',days:10,req:['pol_uprising'],desc:'政府流亡伦敦，永不承认灭亡。',effects:{buff:{stab:10,def:10}}},
-    ]},
-  ]},
-};
-// 无专属树的国家使用通用树
+// v2.5.0：按《钢铁雄心4》官方国策名与分支重建；已削减本作无对应机制的政治点数/民族精神/学说/科研槽/经验值等内容。
+const FOCUS_TREES = {germany:{name:'德国国策树 · 第三帝国的崛起（钢铁雄心4）',branches:[{name:'政治与对外政策',nodes:[{id:'ger_rhine',name:'重新军事化莱茵兰',icon:'🚩',days:10,req:[],desc:'撕毁《凡尔赛条约》与《洛迦诺公约》，德军开进莱茵兰非军事区。西方列强只提出了口头抗议。（HOI4：Remilitarize the Rhineland）',effects:{buff:{ws:10,stab:5}}},{id:'ger_anschluss',name:'德奥合并',icon:'🇦🇹',days:14,req:['ger_rhine'],desc:'兵不血刃合并奥地利，迈出建立大德意志的第一步。（HOI4：Anschluss）',effects:{annex:'austria',buff:{ws:5}},need:{year:1938}},{id:'ger_munich',name:'索取苏台德区 · 慕尼黑协定',icon:'📋',days:14,req:['ger_anschluss'],desc:'以苏台德问题为借口，在慕尼黑会议上迫使其余国家让步，吞并捷克斯洛伐克。（HOI4：Demand Sudetenland / Fate of Czechoslovakia）',effects:{annex:'czechoslovakia',buff:{ws:5},res:{steel:80,equipment:60}},need:{year:1938}},{id:'ger_axis',name:'建立罗马—柏林轴心',icon:'⚫',days:14,req:['ger_munich'],desc:'与意大利结成轴心同盟，欧洲两大法西斯政权走到一起。（HOI4：Form the Rome-Berlin Axis）',effects:{rel:{t:'italy',d:40}}},{id:'ger_anti_comintern',name:'反共产国际协定',icon:'🤝',days:14,req:['ger_axis'],desc:'与日本签署反共产国际协定，为三国同盟铺路。（HOI4：Anti-Comintern Pact）',effects:{rel:{t:'japan',d:30}}},{id:'ger_danzig',name:'但泽或战争',icon:'⚔️',days:10,req:['ger_munich'],desc:'向波兰发出最后通牒：交出但泽与走廊，否则开战。（HOI4：Danzig or War）',effects:{war:'poland',buff:{atk:10}},need:{year:1939},go:true},{id:'ger_west',name:'西线攻势 · 绕过马奇诺',icon:'🗺️',days:21,req:['ger_danzig'],desc:'取道低地国家绕过马奇诺防线，闪击法国与荷兰。（HOI4：Around Maginot / War with France）',effects:{war:'france',war2:'netherlands',buff:{atk:10}},need:{year:1940},go:true},{id:'ger_pact',name:'苏德互不侵犯条约',icon:'📜',days:10,req:[],desc:'与斯大林签署互不侵犯条约，秘密划分东欧势力范围，确保东方暂时安全。（HOI4：Molotov-Ribbentrop Pact）',effects:{pact:'ussr',rel:{t:'ussr',d:30}}},{id:'ger_barbarossa',name:'巴巴罗萨行动',icon:'🦅',days:21,req:['ger_pact'],desc:'撕毁条约，三路大军闪击苏联！这是决定欧洲命运的攻势。（HOI4：War with the USSR / Operation Barbarossa）',effects:{war:'ussr',buff:{atk:25,ws:10}},need:{year:1941,warFirst:'poland'},go:true},{id:'ger_ostland',name:'东方总督辖区',icon:'🏚️',days:14,req:['ger_barbarossa'],desc:'在占领区实施总督统治，系统性榨取东方的战争资源。（HOI4：Reichskommissariat）',effects:{buff:{prod:20},res:{steel:100}}}]},{name:'工业与经济',nodes:[{id:'ger_4year',name:'四年计划',icon:'🏭',days:14,req:[],desc:'戈林主导的重工业化冲刺，以自给自足为目标扩建民用工厂。（HOI4：The Four-Year Plan）',effects:{fac:{civ:3}}},{id:'ger_autarky',name:'自给自足运动',icon:'⛏️',days:14,req:['ger_4year'],desc:'减少对外国原料的依赖，扩建合成材料产能。（HOI4：Autarky Efforts）',effects:{res:{steel:80}}},{id:'ger_fuel',name:'煤炭液化 · 合成燃料',icon:'⛽',days:14,req:['ger_autarky'],desc:'煤变油！摆脱对进口石油的依赖，为机械化战争供血。（HOI4：Coal Liquefaction）',effects:{res:{oil:150}}},{id:'ger_rearm',name:'加速重整军备',icon:'🔧',days:14,req:['ger_4year'],desc:'全面加速军备生产，扩建军工厂。（HOI4：Accelerate the Rearmament Program）',effects:{fac:{mil:2}}},{id:'ger_totwar',name:'总体战',icon:'⚒️',days:21,req:['ger_fuel','ger_rearm'],desc:'施佩尔统筹战时经济，产能全面动员。（HOI4：Totaler Krieg）',effects:{buff:{prod:30},fac:{mil:3}}}]},{name:'陆军建设',nodes:[{id:'ger_panzer',name:'采纳新装甲学说',icon:'⚙️',days:14,req:[],desc:'古德里安的闪击战理论：以装甲集群实施纵深突破。（HOI4：Adopt New Panzer Doctrine）',effects:{buff:{atk:15}}},{id:'ger_instill',name:'灌输任务式战术',icon:'📡',days:14,req:['ger_panzer'],desc:'Auftragstaktik：下级指挥官独立决断，体现在灵活进攻上。（HOI4：Instill Auftragstaktik）',effects:{buff:{atk:10}}},{id:'ger_afrikakorps',name:'组建非洲军团',icon:'🏜️',days:14,req:['ger_instill'],desc:'隆美尔远征北非，组建机动的非洲军团。（HOI4：Establish the Afrikakorps）',effects:{buff:{atk:10}}},{id:'ger_panzergrenadier',name:'装甲掷弹兵',icon:'🛡️',days:14,req:['ger_instill'],desc:'机械化步兵协同坦克突击，组建精锐装甲掷弹兵师。（HOI4：Panzergrenadier）',effects:{buff:{atk:10},fac:{mil:1}}},{id:'ger_westwall',name:'齐格菲防线 · 保卫祖国',icon:'🧱',days:14,req:['ger_rhine'],desc:'西部边境的钢筋混凝土堡垒群，加固防守。（HOI4：Fortify the Vaterland / Westwall）',effects:{buff:{def:15}}},{id:'ger_desert',name:'沙漠战争经验',icon:'🌵',days:14,req:['ger_west'],desc:'北非沙漠作战积累了宝贵经验，进一步磨炼战术。（HOI4：Desert Warfare）',effects:{buff:{atk:10}}}]},{name:'空军建设',nodes:[{id:'ger_sealion',name:'海狮计划',icon:'🦁',days:21,req:['ger_west'],desc:'横渡英吉利海峡登陆不列颠，夺取西线最后的桥头堡。（HOI4：Operation Sea Lion）',effects:{war:'uk',buff:{atk:15,ws:10}},need:{year:1940}},{id:'ger_blitz',name:'不列颠空战',icon:'✈️',days:14,req:['ger_sealion'],desc:'戈林的鹰日行动：以大规模空袭夺取制空权。（HOI4：Battle of Britain）',effects:{buff:{atk:15}}},{id:'ger_stuka',name:'斯图卡俯冲轰炸机',icon:'🎯',days:14,req:['ger_blitz'],desc:'斯图卡尖啸着俯冲，为地面部队提供精确支援。（HOI4：Dive Bombers）',effects:{buff:{atk:10}}},{id:'ger_v2',name:'V2火箭工程',icon:'🚀',days:21,req:['ger_stuka'],desc:'复仇武器：世界第一枚远程弹道导弹投入实战。（HOI4：Rocketry Innovations）',effects:{buff:{atk:20},res:{cash:200}}},{id:'ger_jets',name:'Me-262喷气式战机',icon:'💨',days:21,req:['ger_v2'],desc:'跨越时代的喷气式空战革命。（HOI4：Jet Propulsion）',effects:{buff:{atk:15,def:10}}}]},{name:'海军建设',nodes:[{id:'ger_trade',name:'海上破交战',icon:'🌊',days:14,req:[],desc:'以袭击盟国商船航线为核心的海军战略。（HOI4：Trade Interdiction）',effects:{buff:{prod:10}}},{id:'ger_wolf',name:'狼群战术',icon:'🐺',days:14,req:['ger_trade'],desc:'邓尼茨的U艇绞索：集群潜艇封锁英国海运命脉。（HOI4：Wolfpack Tactics）',effects:{buff:{prod:15},res:{steel:60}}},{id:'ger_uboat',name:'U艇部队扩建',icon:'🚢',days:14,req:['ger_wolf'],desc:'大规模建造潜艇，扩大狼群规模。（HOI4：U-Boat Efforts）',effects:{fac:{mil:2}}}]}]},ussr:{name:'苏联国策树 · 社会主义的钢铁洪流（钢铁雄心4）',branches:[{name:'政治与统治',nodes:[{id:'sov_purge',name:'大清洗',icon:'⚖️',days:14,req:[],desc:'肃反运动清洗军官团与旧反对派：权威集中带来进攻锐气，但稳定下降。（HOI4：The Great Purge）',effects:{buff:{atk:10,stab:-10}}},{id:'sov_constitution',name:'斯大林宪法',icon:'📜',days:14,req:['sov_purge'],desc:'颁布新宪法，巩固社会主义体制的合法性。（HOI4：The Stalin Constitution）',effects:{buff:{stab:10}}},{id:'sov_cult',name:'个人崇拜',icon:'⭐',days:14,req:['sov_constitution'],desc:'树立领袖权威，凝聚全民意志。（HOI4：Stalin\'s Cult of Personality）',effects:{buff:{stab:10,ws:5}}},{id:'sov_centralization',name:'集中化与纪律',icon:'🏛️',days:14,req:['sov_purge'],desc:'加强中央计划与党纪，夯实工业动员的制度基础。（HOI4：Centralization and Discipline）',effects:{fac:{civ:2}}}]},{name:'工业建设',nodes:[{id:'sov_5year',name:'五年计划',icon:'🏭',days:21,req:[],desc:'乌拉尔工业大迁徙，在纵深建成完整的军工基地。（HOI4：Finish the Five Year Plan）',effects:{fac:{mil:3,civ:2}}},{id:'sov_heavy',name:'重工业化',icon:'⚙️',days:14,req:['sov_5year'],desc:'优先发展钢铁与机械，奠定重工业骨架。（HOI4：Heavy Industry）',effects:{fac:{mil:2}}},{id:'sov_ural',name:'开发乌拉尔',icon:'⛏️',days:14,req:['sov_5year'],desc:'把工业东撤到乌拉尔山脉后方，远离前线。（HOI4：Develop the Urals）',effects:{res:{steel:100}}},{id:'sov_shift',name:'转向军备生产',icon:'🔧',days:14,req:['sov_heavy'],desc:'工厂全面转产军备，为大战积累装备。（HOI4：Shift to Armaments Production）',effects:{fac:{mil:2}}},{id:'sov_oil',name:'石油工业',icon:'⛽',days:14,req:['sov_ural'],desc:'开发伏尔加—乌拉尔油田，保障机械化战争燃料。（HOI4：Oil Production）',effects:{res:{oil:150}}}]},{name:'外交与扩张',nodes:[{id:'sov_pact',name:'苏德互不侵犯条约',icon:'📜',days:10,req:[],desc:'与德国签署互不侵犯条约，争取宝贵的备战时间。（HOI4：Molotov-Ribbentrop Pact）',effects:{pact:'germany',rel:{t:'germany',d:30}}},{id:'sov_neutral',name:'苏日中立条约',icon:'🕊️',days:10,req:['sov_pact'],desc:'与日本签订中立条约，稳住远东。（HOI4：Soviet-Japanese Neutrality Pact）',effects:{pact:'japan',rel:{t:'japan',d:20}}},{id:'sov_baltic',name:'收复波罗的海',icon:'🧩',days:14,req:['sov_neutral'],desc:'依据秘密议定书，合并立陶宛、拉脱维亚与爱沙尼亚。（HOI4：Secure the Baltics）',effects:{annex:['lithuania','latvia','estonia'],buff:{ws:5}},need:{year:1940}},{id:'sov_winter',name:'冬季战争',icon:'❄️',days:14,req:['sov_baltic'],desc:'卡累利阿地峡的炮声：对芬兰宣战，索取边境领土。（HOI4：Secure Finland / Winter War）',effects:{war:'finland',buff:{atk:5}},need:{year:1939},go:true},{id:'sov_bessarabia',name:'收复比萨拉比亚',icon:'🌾',days:14,req:['sov_baltic'],desc:'向罗马尼亚提出领土要求，夺回比萨拉比亚。（HOI4：Claim on Bessarabia）',effects:{war:'romania',buff:{atk:5}},need:{year:1940}}]},{name:'红军建设',nodes:[{id:'sov_deep',name:'大纵深作战理论',icon:'🛡️',days:14,req:['sov_5year'],desc:'大纵深防御与进攻理论，配合广袤国土实施弹性防御。（HOI4：Deep Battle）',effects:{buff:{def:15},res:{man:50}}},{id:'sov_greatp',name:'伟大卫国战争',icon:'⭐',days:14,req:['sov_deep'],desc:'遭到德国入侵后全民动员，祖国母亲在召唤！（HOI4：The Fatherland Calls）',effects:{buff:{def:10,atk:10,ws:15}},need:{year:1940,warFirst:'germany'}},{id:'sov_counter',name:'库尔斯克会战',icon:'💥',days:21,req:['sov_greatp'],desc:'史上最大坦克会战：普罗霍罗夫卡的钢铁碰撞。（HOI4：Kursk）',effects:{buff:{atk:15,def:10}}},{id:'sov_bagration',name:'巴格拉季昂行动',icon:'🔨',days:21,req:['sov_counter'],desc:'粉碎德军中央集团军群，收复白俄罗斯。（HOI4：Bagration）',effects:{buff:{atk:20},res:{man:60}}},{id:'sov_berlin',name:'攻克柏林',icon:'🏰',days:21,req:['sov_bagration'],desc:'红旗插上国会大厦，把战争推向终点。（HOI4：Fall of Berlin）',effects:{buff:{atk:20,ws:10}}}]},{name:'装甲与空军',nodes:[{id:'sov_tankograd',name:'坦克服厂',icon:'⚙️',days:14,req:['sov_5year'],desc:'乌拉尔的坦克生产线昼夜不停。（HOI4：Tankograd）',effects:{buff:{prod:10},fac:{mil:2}}},{id:'sov_t34',name:'T-34中型坦克',icon:'🚜',days:14,req:['sov_tankograd'],desc:'倾斜装甲加76炮：性价比之王，卫国战争的支柱。（HOI4：T-34）',effects:{buff:{atk:15}}},{id:'sov_katuysha',name:'喀秋莎火箭炮',icon:'🎵',days:14,req:['sov_t34'],desc:'斯大林风琴的怒吼覆盖敌军阵地。（HOI4：Katyusha）',effects:{buff:{atk:10}}},{id:'sov_guard',name:'近卫军制度',icon:'🎖️',days:14,req:['sov_katuysha'],desc:'授予精锐部队近卫荣誉称号，士气如虹。（HOI4：Guards）',effects:{buff:{atk:10,ws:10}}},{id:'sov_air',name:'空军扩建',icon:'✈️',days:14,req:['sov_5year'],desc:'扩建航空工业与空军部队，争夺制空权。（HOI4：Expand the Aircraft Industry）',effects:{buff:{atk:10}}}]}]},japan:{name:'日本国策树 · 八纮一宇（钢铁雄心4）',branches:[{name:'中国事变',nodes:[{id:'jap_marco',name:'卢沟桥事变',icon:'🌉',days:10,req:[],desc:'宛平城外的枪声，全面侵华战争爆发。（HOI4：China Incident / Marco Polo Bridge）',effects:{war:'china',buff:{atk:10}},need:{year:1937},go:true},{id:'jap_three',name:'以战养战',icon:'💸',days:14,req:['jap_marco'],desc:'在占领区疯狂掠夺资源，让战争自我造血。（HOI4：Exploit the Occupied Territories）',effects:{buff:{prod:15},res:{steel:100,oil:50}}},{id:'jap_nanking',name:'以华制华 · 汪伪政府',icon:'🎭',days:14,req:['jap_three'],desc:'扶植南京伪国民政府，以华制华。（HOI4：Reorganized National Government）',effects:{buff:{prod:15}}},{id:'jap_spear',name:'刺刀突击',icon:'🗡️',days:14,req:['jap_three'],desc:'白刃战与精神注入，强化步兵突击。（HOI4：Infantry Offensives）',effects:{buff:{atk:15,ws:10}}},{id:'jap_manchukuo',name:'满洲国五年计划',icon:'🏭',days:14,req:['jap_marco'],desc:'在满洲国推行工业五年计划，建设帝国经济圈。（HOI4：Manchuria Five Year Plan）',effects:{res:{steel:80},fac:{mil:1}}}]},{name:'政治与军部',nodes:[{id:'jap_purge',name:'肃清皇道派',icon:'🗡️',days:14,req:[],desc:'二二六事件后清洗皇道派，统制派掌握军部。（HOI4：Purge the Kodoha Faction）',effects:{buff:{stab:10}}},{id:'jap_military',name:'军部大臣现役武官制',icon:'🎩',days:14,req:['jap_purge'],desc:'恢复现役武官制，军部得以左右内阁。（HOI4：Military Ministers\' System）',effects:{buff:{atk:5,stab:5}}},{id:'jap_neworder',name:'新秩序运动',icon:'📯',days:14,req:['jap_military'],desc:'推进国内总动员体制，为总体战奠基。（HOI4：New Order Movement）',effects:{buff:{stab:10}}},{id:'jap_axis',name:'三国同盟条约',icon:'⚫',days:10,req:['jap_marco'],desc:'与德意缔结三国同盟，轴心国阵营正式成型。（HOI4：Tripartite Pact）',effects:{rel:{t:'germany',d:40},buff:{stab:5}}}]},{name:'南进政策',nodes:[{id:'jap_nomonhan',name:'诺门罕停战',icon:'🐫',days:10,req:[],desc:'对苏联保持中立，集中全力南进。（HOI4：Soviet-Japanese Neutrality Pact）',effects:{pact:'ussr',rel:{t:'ussr',d:20}}},{id:'jap_indochina',name:'进驻印度支那',icon:'🌴',days:14,req:['jap_nomonhan'],desc:'进驻法属印度支那，攫取东南亚资源。（HOI4：Occupy Indochina）',effects:{res:{oil:100,steel:60}}},{id:'jap_south',name:'南进政策 · 南方作战',icon:'🗺️',days:21,req:['jap_indochina'],desc:'夺取东南亚资源地带，对美英开战！（HOI4：Strike the Southern Road）',effects:{war:'usa',war2:'uk',buff:{atk:10}},need:{year:1941}},{id:'jap_zuharu',name:'偷袭珍珠港',icon:'✈️',days:14,req:['jap_south'],desc:'虎！虎！虎！重创美国太平洋舰队。（HOI4：Pearl Harbor）',effects:{buff:{atk:20,ws:10}}},{id:'jap_malaya',name:'马来亚登陆',icon:'🌏',days:14,req:['jap_zuharu'],desc:'沿马来半岛快速南下，直取新加坡。（HOI4：Malaya）',effects:{buff:{atk:10}}}]},{name:'联合舰队',nodes:[{id:'jap_fleet',name:'八八舰队',icon:'⚓',days:14,req:[],desc:'建造世界第三强大的海军舰队。（HOI4：Fleet Expansion）',effects:{res:{steel:80}}},{id:'jap_carrier',name:'航母机动部队',icon:'🛩️',days:21,req:['jap_fleet'],desc:'南云忠一的航母打击群成型，舰载机称雄太平洋。（HOI4：Kido Butai）',effects:{buff:{prod:15}}},{id:'jap_yamato',name:'大和号战列舰',icon:'🚢',days:21,req:['jap_carrier'],desc:'史上最大战列舰下水，巨舰大炮主义的巅峰。（HOI4：Yamato Class）',effects:{buff:{def:10},res:{steel:120}}},{id:'jap_zero',name:'零式战斗机',icon:'✈️',days:14,req:['jap_carrier'],desc:'机动性冠绝太平洋的舰载机。（HOI4：Zero）',effects:{buff:{atk:15}}},{id:'jap_kamikaze',name:'神风特攻',icon:'💥',days:14,req:['jap_zuharu'],desc:'一机换一舰的绝望突击，战支虽损但攻击凌厉。（HOI4：Kamikaze）',effects:{buff:{atk:20,ws:-5}}}]},{name:'北进论',nodes:[{id:'jap_kantokuen',name:'关特演 · 窥视西伯利亚',icon:'🐻',days:14,req:['jap_nomonhan'],desc:'关东军特别演习，为可能的对苏作战做准备。（HOI4：Kantokuen）',effects:{buff:{atk:10},res:{man:40}}},{id:'jap_siberia',name:'北进攻苏',icon:'❄️',days:21,req:['jap_kantokuen'],desc:'放弃南下，转而北进取西伯利亚。（HOI4：Pre-emptive War / Hokushin-ron）',effects:{war:'ussr',buff:{atk:10}},need:{year:1941}}]}]},italy:{name:'意大利国策树 · 新罗马帝国（钢铁雄心4）',branches:[{name:'复兴罗马',nodes:[{id:'ita_ethiopia',name:'侵略埃塞俄比亚',icon:'🛡️',days:10,req:[],desc:'为洗刷阿杜瓦之耻，出兵东非，战争支持高涨。（HOI4：Ethiopia）',effects:{war:'ethiopia',buff:{atk:10,ws:10}},go:true},{id:'ita_spain',name:'武装干涉西班牙',icon:'🇪🇸',days:14,req:['ita_ethiopia'],desc:'派遣军团援助佛朗哥，在西班牙内战中锻炼部队。（HOI4：Spanish Civil War）',effects:{buff:{atk:5,ws:5}}},{id:'ita_albania',name:'吞并阿尔巴尼亚',icon:'🗺️',days:10,req:['ita_spain'],desc:'控制亚得里亚海东岸，和平吞并阿尔巴尼亚。（HOI4：Albanian Occupation）',effects:{annex:'albania',res:{steel:40}},need:{year:1939},go:true},{id:'ita_greece',name:'进攻希腊',icon:'⚔️',days:14,req:['ita_albania'],desc:'墨索里尼的"平行战争"：向希腊宣战。（HOI4：War with Greece）',effects:{war:'greece',buff:{atk:10}},need:{year:1940},go:true},{id:'ita_egypt',name:'北非攻势',icon:'🏜️',days:14,req:['ita_greece'],desc:'从利比亚向东推进，争夺苏伊士与北非。（HOI4：North Africa）',effects:{war:'egypt',buff:{atk:10}},need:{year:1940}}]},{name:'法西斯体制',nodes:[{id:'ita_march',name:'向罗马进军',icon:'⚫',days:14,req:[],desc:'黑衫军进军罗马，法西斯党夺取政权。（HOI4：March on Rome）',effects:{buff:{stab:10}}},{id:'ita_blackshirt',name:'巩固黑衫军',icon:'🎖️',days:14,req:['ita_march'],desc:'整编黑衫军，强化党内纪律与动员力。（HOI4：Blackshirt Loyalty）',effects:{buff:{atk:5,stab:5}}},{id:'ita_axis',name:'罗马—柏林轴心',icon:'🤝',days:10,req:[],desc:'墨索里尼与希特勒结盟，与德国关系大幅改善。（HOI4：Rome-Berlin Axis）',effects:{rel:{t:'germany',d:50},buff:{stab:5}}},{id:'ita_pactsteel',name:'钢铁条约',icon:'⚙️',days:10,req:['ita_axis'],desc:'德意军事同盟正式化，产能与战争支持提升。（HOI4：Pact of Steel）',effects:{buff:{prod:10,ws:5}}}]},{name:'罗马海军',nodes:[{id:'ita_littorio',name:'利托里奥级战列舰',icon:'⚓',days:14,req:[],desc:'建造现代化的利托里奥级战列舰。（HOI4：Littorio Class）',effects:{buff:{prod:10},res:{steel:80}}},{id:'ita_mare',name:'我们的海 · Mare Nostrum',icon:'🌊',days:21,req:['ita_littorio'],desc:'制霸地中海，恢复罗马帝国的荣光。（HOI4：Mare Nostrum）',effects:{buff:{atk:10,def:10}}},{id:'ita_regia',name:'皇家海军扩建',icon:'🚢',days:14,req:['ita_littorio'],desc:'扩建意大利皇家海军舰队。（HOI4：Naval Expansion）',effects:{fac:{mil:2}}}]},{name:'世界大战',nodes:[{id:'ita_war',name:'对法宣战',icon:'⚔️',days:14,req:['ita_pactsteel'],desc:'趁法国崩溃之际参战，分一杯羹。（HOI4：War with France）',effects:{war:'france',buff:{atk:10}},need:{year:1940}},{id:'ita_uk',name:'对英宣战',icon:'🇬🇧',days:14,req:['ita_war'],desc:'跟随德国对英国开战。（HOI4：War with the UK）',effects:{war:'uk',buff:{atk:10}},need:{year:1940}},{id:'ita_ussr',name:'反斯大林主义远征',icon:'❄️',days:21,req:['ita_pactsteel'],desc:'向东线派兵，参与对苏联的战争。（HOI4：The Fight Against Stalinism）',effects:{war:'ussr',buff:{atk:10}},need:{year:1941}}]}]},france:{name:'法国国策树 · 共和国的抉择（钢铁雄心4）',branches:[{name:'国防建设',nodes:[{id:'fra_maginot',name:'马奇诺防线',icon:'🏰',days:14,req:[],desc:'沿东部边境修筑铜墙铁壁般的防御工事。（HOI4：Maginot Line）',effects:{buff:{def:20}}},{id:'fra_mobilize',name:'总动员',icon:'📢',days:14,req:['fra_maginot'],desc:'全民皆兵，扩充后备役兵力。（HOI4：National Mobilization）',effects:{buff:{def:10},res:{man:50}}},{id:'fra_rearm',name:'重整军备',icon:'🔧',days:14,req:['fra_maginot'],desc:'加快军队现代化与装备更新。（HOI4：Begin Rearmament）',effects:{fac:{mil:2},buff:{atk:5}}},{id:'fra_air',name:'航空工业改组',icon:'✈️',days:14,req:['fra_rearm'],desc:'重组航空工业，追赶列强的空军差距。（HOI4：Reorganize the Aviation Industry）',effects:{buff:{atk:10}}}]},{name:'政治抉择',nodes:[{id:'fra_appease',name:'绥靖政策',icon:'🤝',days:10,req:[],desc:'对德妥协退让，换取虚假的和平。（HOI4：Appeasement）',effects:{rel:{t:'germany',d:30},buff:{stab:5}}},{id:'fra_front',name:'人民阵线',icon:'✊',days:14,req:[],desc:'左翼联合执政，推动社会改革与劳工权益。（HOI4：Popular Front）',effects:{buff:{stab:10,prod:5}}},{id:'fra_resist',name:'宁死不降',icon:'🇫🇷',days:14,req:[],desc:'一战老兵的血性：一旦遭到入侵就全民抵抗，绝不屈服。（HOI4：No Further Humiliations）',effects:{buff:{def:15,ws:10}},need:{warFirst:'germany'}},{id:'fra_british',name:'英法协约',icon:'🤝',days:14,req:['fra_appease'],desc:'拉近与英国的关系，构建共同防线。（HOI4：Entente with Britain）',effects:{rel:{t:'uk',d:30}}}]},{name:'帝国与殖民',nodes:[{id:'fra_colonies',name:'开发殖民地',icon:'🌍',days:14,req:[],desc:'开发广阔的海外殖民地，动员其人力与资源。（HOI4：Develop the Colonies）',effects:{res:{steel:100,oil:50}}},{id:'fra_empire',name:'帝国整合',icon:'🏭',days:14,req:['fra_colonies'],desc:'整合帝国经济，提升整体产能。（HOI4：Global Integration）',effects:{fac:{civ:2},buff:{prod:10}}},{id:'fra_suez',name:'拓展苏伊士',icon:'🚢',days:14,req:['fra_empire'],desc:'巩固在中东与苏伊士运河的影响力，保障东方航路。（HOI4：Expand to the Suez）',effects:{buff:{prod:10},res:{oil:100}},need:{year:1939}}]},{name:'自由法国',nodes:[{id:'fra_dunkirk',name:'敦刻尔克大撤退',icon:'🚢',days:10,req:['fra_resist'],desc:'发电机行动：数十万军队撤往英国，保存有生力量。（HOI4：Dunkirk）',effects:{buff:{def:10}}},{id:'fra_resistance',name:'抵抗运动',icon:'✊',days:14,req:['fra_dunkirk'],desc:'地下游击网络骚扰占领军。（HOI4：Resistance）',effects:{buff:{def:10,prod:10}}},{id:'fra_normandy',name:'跟随霸王行动',icon:'🌊',days:21,req:['fra_resistance'],desc:'自由法国随盟军重返欧陆，解放祖国。（HOI4：Overlord）',effects:{buff:{atk:15,ws:10}},need:{year:1944}}]}]},uk:{name:'英国国策树 · 日不落的黄昏（钢铁雄心4）',branches:[{name:'至暗时刻',nodes:[{id:'uk_appease',name:'绥靖政策',icon:'☂️',days:10,req:[],desc:'"一代人的和平"：与德国周旋，争取备战时间。（HOI4：Appeasement）',effects:{rel:{t:'germany',d:20},buff:{stab:5}}},{id:'uk_churchill',name:'丘吉尔上台',icon:'🎩',days:10,req:[],desc:'"我们将战斗到底！"战争支持大幅高涨。（HOI4：Churchill）',effects:{buff:{ws:20,stab:5}}},{id:'uk_dunkirk',name:'敦刻尔克精神',icon:'🚢',days:14,req:['uk_churchill'],desc:'撤退不是失败：保全的军队成为反攻的火种。（HOI4：Dunkirk）',effects:{buff:{def:15}}},{id:'uk_home',name:'本土防御',icon:'🛡️',days:14,req:['uk_churchill'],desc:'完善本土防御体系，准备抵御入侵。（HOI4：Home Defence）',effects:{buff:{def:10}}},{id:'uk_gasmask',name:'发放防毒面具',icon:'😷',days:14,req:['uk_home'],desc:'为平民与军队配发防毒面具。（HOI4：Issue Gasmasks）',effects:{res:{man:40}}},{id:'uk_overlord',name:'霸王行动',icon:'🌊',days:21,req:['uk_dunkirk'],desc:'诺曼底登陆，反攻欧陆！（HOI4：Operation Overlord）',effects:{war:'germany',buff:{atk:20}},need:{year:1944},go:true}]},{name:'皇家空军',nodes:[{id:'uk_radar',name:'本土链雷达',icon:'📡',days:10,req:[],desc:'道丁系统预警网络，构成不列颠的空防神经。（HOI4：Chain Home Radar）',effects:{buff:{def:10}}},{id:'uk_spitfire',name:'喷火战斗机',icon:'✈️',days:14,req:['uk_radar'],desc:'喷火与飓风，是不列颠空战的利爪。（HOI4：Spitfire）',effects:{buff:{prod:15}}},{id:'uk_battle',name:'不列颠空战',icon:'🛡️',days:14,req:['uk_spitfire'],desc:'"从未有如此多的人，从如此少的人那里得到如此多。"（HOI4：Battle of Britain）',effects:{buff:{def:15,ws:10}}},{id:'uk_bomber',name:'战略轰炸司令部',icon:'💥',days:21,req:['uk_battle'],desc:'千机轰炸德意志腹地，打击其工业与士气。（HOI4：Bomber Command）',effects:{buff:{atk:15}}}]},{name:'帝国与全球战场',nodes:[{id:'uk_guarantee',name:'对波兰安全保证',icon:'🛡️',days:10,req:[],desc:'1939年：承诺保护波兰独立，德国进攻时自动参战。（HOI4：Guarantee Poland）',effects:{buff:{stab:5}}},{id:'uk_desert',name:'北非战役',icon:'🏜️',days:14,req:['uk_guarantee'],desc:'韦维尔与蒙哥马利鏖战利比亚沙漠。（HOI4：Desert War）',effects:{buff:{atk:10}}},{id:'uk_elalamein',name:'阿拉曼战役',icon:'⚡',days:14,req:['uk_desert'],desc:'蒙哥马利的大捷，把德意联军逐出埃及。（HOI4：El Alamein）',effects:{buff:{atk:15,ws:10}}},{id:'uk_burma',name:'缅甸远征军',icon:'🌿',days:14,req:['uk_desert'],desc:'与日军在丛林战场周旋，保卫印度。（HOI4：Burma）',effects:{buff:{atk:10},res:{man:40}}},{id:'uk_empire',name:'强化帝国',icon:'🌍',days:14,req:[],desc:'动员帝国的资源与人力，巩固全球殖民体系。（HOI4：Reinforce the Empire）',effects:{fac:{civ:2},res:{steel:80}}},{id:'uk_rearm',name:'全面重整军备',icon:'🔧',days:14,req:['uk_empire'],desc:'扩充三军军备，为长期战争做准备。（HOI4：General Rearmament）',effects:{fac:{mil:2}}},{id:'uk_atlantic',name:'大西洋海战',icon:'🌊',days:14,req:['uk_rearm'],desc:'保卫跨洋补给线，对抗德国潜艇绞索。（HOI4：Battle of the Atlantic）',effects:{buff:{def:10},res:{steel:60}}}]}]},usa:{name:'美国国策树 · 民主兵工厂（钢铁雄心4）',branches:[{name:'孤立与参战',nodes:[{id:'us_isolation',name:'孤立主义',icon:'🛋️',days:10,req:[],desc:'远离欧洲战争：稳定上升，但战争支持低迷。（HOI4：America First / Neutrality Act）',effects:{buff:{stab:10,ws:-10}}},{id:'us_lendlease',name:'租借法案',icon:'📦',days:14,req:['us_isolation'],desc:'民主兵工厂开动，向盟国输送海量物资。（HOI4：Lend-Lease Act）',effects:{buff:{prod:25}}},{id:'us_arsenal',name:'民主兵工厂',icon:'🏭',days:14,req:['us_lendlease'],desc:'全面动员工业产能，成为盟国的兵工厂。（HOI4：Arsenal of Democracy）',effects:{fac:{mil:2},buff:{prod:15}}},{id:'us_day',name:'国耻日 · 珍珠港',icon:'🔥',days:14,req:['us_lendlease'],desc:'珍珠港的浓烟唤醒巨人：对日宣战！（HOI4：Day of Infamy / Pearl Harbor）',effects:{war:'japan',buff:{ws:30,atk:15}},need:{year:1941},go:true},{id:'us_normandy',name:'诺曼底登陆',icon:'🚢',days:21,req:['us_day'],desc:'霸王行动：开辟欧洲第二战场，对德宣战。（HOI4：Operation Overlord）',effects:{war:'germany',buff:{atk:20}},need:{year:1944},go:true}]},{name:'工业巨人',nodes:[{id:'us_industry',name:'工业巨人觉醒',icon:'🏭',days:14,req:[],desc:'自由企业的战争动员，工厂遍地开花。（HOI4：Industrial Mobilization）',effects:{fac:{civ:3,mil:2}}},{id:'us_liberty',name:'自由轮下饺子',icon:'🚢',days:14,req:['us_industry'],desc:'霍夫曼的预制件流水线：一天一艘船。（HOI4：Liberty Ships）',effects:{buff:{prod:20}}},{id:'us_manhattan',name:'曼哈顿计划',icon:'☢️',days:30,req:['us_industry'],desc:'绝密的核武器工程。（HOI4：Manhattan Project）',effects:{buff:{atk:10},res:{cash:300}}},{id:'us_nuke',name:'三位一体核试验',icon:'💥',days:21,req:['us_manhattan'],desc:'"我现在成了死神，世界的毁灭者。"（HOI4：Trinity）',effects:{buff:{atk:20},res:{cash:200}}}]},{name:'太平洋战争',nodes:[{id:'us_midway',name:'中途岛海战',icon:'🌀',days:14,req:['us_day'],desc:'AF的伏击：击沉日本四艘主力航母。（HOI4：Midway）',effects:{buff:{atk:15}}},{id:'us_island',name:'跳岛战术',icon:'🏝️',days:14,req:['us_midway'],desc:'越过一个岛，轰炸下一个岛，逐步推进。（HOI4：Island Hopping）',effects:{buff:{atk:10,prod:10}}},{id:'us_iam',name:'重返菲律宾',icon:'🎖️',days:21,req:['us_island'],desc:'"我回来了！"麦克阿瑟涉水上岸。（HOI4：I Shall Return）',effects:{buff:{atk:15,ws:10}}},{id:'us_navyact',name:'两洋海军法案',icon:'⚓',days:14,req:['us_arsenal'],desc:'同时建设大西洋与太平洋舰队，打造双洋海军。（HOI4：Two Ocean Navy Act）',effects:{fac:{mil:2},res:{steel:100}}}]}]},poland:{name:'波兰国策树 · 波兰永不亡（钢铁雄心4）',branches:[{name:'求存图强',nodes:[{id:'pol_alliance',name:'英波同盟',icon:'🤝',days:10,req:[],desc:'获得英国的安全保证，为独立寻求靠山。（HOI4：Alliance with Britain）',effects:{rel:{t:'uk',d:40},buff:{stab:10}}},{id:'pol_mobilize',name:'总动员令',icon:'📢',days:10,req:['pol_alliance'],desc:'一切为了保卫共和国！扩充兵力与战备。（HOI4：Mobilization）',effects:{buff:{def:15,ws:10},res:{man:40}}},{id:'pol_bear',name:'熊之准备',icon:'🐻',days:14,req:['pol_mobilize'],desc:'预判德国的进攻计划，加强边境防御。（HOI4：Preparation）',effects:{buff:{def:10}}},{id:'pol_uprising',name:'华沙起义',icon:'✊',days:14,req:['pol_bear'],desc:'华沙军民悲壮的抵抗，宁死不屈。（HOI4：Warsaw Uprising）',effects:{buff:{def:15,ws:10}}},{id:'pol_exile',name:'流亡政府',icon:'🛫',days:10,req:['pol_uprising'],desc:'政府流亡伦敦，永不承认国家的灭亡。（HOI4：Government in Exile）',effects:{buff:{stab:10,def:10}}}]},{name:'外交纵横',nodes:[{id:'pol_guarantee',name:'波罗的海安全',icon:'🛡️',days:14,req:['pol_alliance'],desc:'联合波罗的海国家，构建东部安全屏障。（HOI4：Baltic Security）',effects:{rel:{t:'lithuania',d:30},buff:{stab:5}}},{id:'pol_czech',name:'保护捷克斯洛伐克',icon:'🤝',days:14,req:['pol_guarantee'],desc:'与捷克斯洛伐克结盟，共同抵制侵略。（HOI4：Protect Czechoslovakia）',effects:{rel:{t:'czechoslovakia',d:30}}},{id:'pol_romania',name:'邀请罗马尼亚',icon:'📜',days:14,req:['pol_guarantee'],desc:'拉拢罗马尼亚加入地区同盟。（HOI4：Morges Pact）',effects:{rel:{t:'romania',d:30}}}]},{name:'军工建设',nodes:[{id:'pol_industry',name:'工业化',icon:'🏭',days:14,req:[],desc:'在国家东部建设新的工业基地。（HOI4：Industrialization）',effects:{fac:{civ:2}}},{id:'pol_army',name:'军队现代化',icon:'🎖️',days:14,req:['pol_industry'],desc:'更新装备与编制，提升军队战斗力。（HOI4：Modernize the Army）',effects:{fac:{mil:2},buff:{atk:10}}},{id:'pol_cavalry',name:'骑兵传统',icon:'🐎',days:14,req:['pol_army'],desc:'发扬波兰骑兵（乌兰）传统，打造精锐机动部队。（HOI4：Uhlans）',effects:{buff:{atk:10}}}]}]}};
+
 const FOCUS_GENERIC = {name:'国家发展',branches:[
   {name:'国防建设',nodes:[
     {id:'gen_defense',name:'国防现代化',icon:'🎖️',days:10,req:[],desc:'更新军队装备。',effects:{buff:{atk:5,def:5}}},
@@ -8025,6 +7865,17 @@ function declareWar(attacker, defender){
   game.relations[defender][attacker] = Math.min(-80, game.relations[defender][attacker]-40);
   addLog('⚔️','💥 '+COUNTRY_DEFS[attacker].short+' 对 '+COUNTRY_DEFS[defender].short+' 宣战！');
   SFX.war();
+  // 🪖 盟友 / 友好中立国遭到进攻时，提示玩家可以派志愿军支援（HOI4 式「不参战也能支援」）
+  // 只在「被打的不是我、打人的也不是我、我们没在交战」时提示，避免刷屏
+  if(game.player && attacker!==game.player && defender!==game.player){
+    let pd = COUNTRY_DEFS[defender], pc = countries[defender];
+    if(pd && pc && !pc.eliminated && !areAtWar(game.player, defender)){
+      let pr = (game.relations[game.player] && game.relations[game.player][defender]) || 0;
+      if(areAllies(game.player, defender) || pr >= 20){
+        addLog('🪖', pd.short + ' 遭到进攻 —— 可在「🤝外交」面板派志愿军支援它作战（无需对它宣战）');
+      }
+    }
+  }
   
   // 攻击方的傀儡也自动参战
   joinPuppetsToWar(attacker, defender);
@@ -9617,15 +9468,16 @@ function aiSendVolunteers(){
     if(myUnits.length < 5) continue;
     if(Math.random() > 0.3) continue;           // 每周约 30% 概率尝试，避免全球志愿军泛滥
     if(volunteersSentBy(cid).length >= 2) continue;
-    // 找一个盟友/关系好的交战目标（不是自己）
+    // 找一个「盟友 / 好友 / 被侵略的中立国」作为受援对象
     for(let tid in countries){
       if(tid===cid || countries[tid].eliminated) continue;
       let rel = (game.relations[cid] && game.relations[cid][tid]) || 0;
-      if(rel < 50 && !areAllies(cid, tid)) continue;
       if(areAtWar(cid, tid)) continue;
       if(volunteersIn(tid) >= VOLUNTEER_MAX_PER_TARGET) continue;
       let tidAtWar = game.wars.some(w=>w.attacker===tid || w.defender===tid);
-      if(!tidAtWar) continue;
+      if(!tidAtWar) continue;                       // 只支援真的在打仗的国家
+      // 盟友无条件支援；中立国/普通国家被侵略时，关系 ≥25 也愿意伸援手
+      if(!areAllies(cid, tid) && rel < 25) continue;
       let hostPid = volunteerHostProvince(tid);
       if(hostPid===null) continue;
       let u = myUnits[0];
@@ -11405,8 +11257,14 @@ function renderActiveTab(){
           if(sentHere > 0){
             extra += ` <span style="font-size:9px;color:#7ee787">🪖 你在此有 ${sentHere} 支志愿军</span>`;
           }
+          // 该国正在打仗（被侵略 / 侵略别人）→ 标出来，让「不参战也能支援」这件事可见
+          let underAttack = game.wars.some(w=>(w.attacker===r.cid || w.defender===r.cid));
+          if(underAttack && sentHere===0){
+            extra += ` <span style="font-size:9px;color:#ffa657">⚔️正在交战</span>`;
+          }
           if(canSendVolunteers(r.cid).ok){
-            extra += ` <button class="btn-sm" style="font-size:10px;background:#1a4a3a;color:#7ee787" onclick="openVolunteerDialog('${r.cid}')">🪖 派遣志愿军</button>`;
+            let vLabel = underAttack ? '🪖 派志愿军支援' : '🪖 派遣志愿军';
+            extra += ` <button class="btn-sm" style="font-size:10px;background:#1a4a3a;color:#7ee787" onclick="openVolunteerDialog('${r.cid}')">${vLabel}</button>`;
           }
           if(hasPact(game.player, r.cid)){
             let pactLeft = Math.max(0, Math.ceil(((countries[game.player].pacts||{})[r.cid]||0) - game.tick));
@@ -14264,8 +14122,20 @@ setSpeed = function(s){
 // ---- 版本与更新日志 ----
 // 每次发布新版本：改 GAME_VERSION，并在 UPDATE_HISTORY 顶部加一条。
 // 玩家打开线上版时若版本号与 localStorage 记录不同，就弹「本次版本更新了以下内容」弹窗。
-const GAME_VERSION = 'v2.3.0';
+const GAME_VERSION = 'v2.5.0';
 const UPDATE_HISTORY = [
+  { ver:'v2.5.0', date:'2026-12-11', items:[
+    '🌳 **国策树全面对齐《钢铁雄心4》（8 大国重写）**：德国、苏联、日本、意大利、法国、英国、美国、波兰的国策树全部按 HOI4 官方国策名称与分支结构重建 —— 德意志的「重新军事化莱茵兰→德奥合并→索取苏台德→但泽或战争→西线攻势→巴巴罗萨」、苏联「大清洗→五年计划→收复波罗的海→冬季战争→卫国战争→巴格拉季昂」、日本「卢沟桥事变→以战养战→南进政策→偷袭珍珠港→神风特攻」等历史主线原汁原味，每条国策都标注了对应的 HOI4 原名，分支按政治/外交/工业/陆军/空军/海军重新归类',
+    '✂️ **只保留本作有的机制**：HOI4 里的政治点数、世界紧张度、政体转换、军事学说、科研槽、将领军衔、陆海空经验值等本游戏根本没有的系统，对应的国策效果全部砍掉，不再出现"点了没反应"的假国策；每个节点的效果都是本作真实生效的宣战/吞并/加成/工厂/资源/外交关系',
+    '➕ **国策数量大幅扩充**：8 国国策从合计 92 条增加到 144 条，新增海量 HOI4 标志性国策（反共产国际协定、总体战、V2火箭、Me-262、大纵深理论、T-34、喀秋莎、三国同盟、满洲国五年计划、曼哈顿计划、两洋海军法案、马奇诺防线、人民阵线等），AI 推行国策的路线更丰富',
+    '🗂️ **存档与进度完全兼容**：所有旧国策节点 id、天数、前置与效果原样保留，老存档读入后照常继续推行，不会因国策树改版而中断',
+  ]},
+  { ver:'v2.4.0', date:'2026-12-10', items:[
+    '🎨 **全球配色重修（183 国）**：所有国家颜色按钢铁雄心4 官方国家色为基准重新校准，并针对本作较暗的地图底提亮——原来小国扎堆撞色（安道尔/西班牙同黄、摩纳哥/瑞士同红、圣马力诺/芬兰同色等 18 组重复）已全部消除，现在 **183 国 183 色、零重复**，相邻国家最小色差也做了约束，欧洲小国、中东、非洲、东南亚一眼就能分清',
+    '🪖 **志愿军支援升级**：除了盟友/友邦，**中立国被别人打的时候也能主动派兵支援**——外交面板上正在交战的国家会标出「⚔️正在交战」，按钮变成「🪖 派志愿军支援」。志愿军会**替受援国作战**（它打下的省份归受援国，不归你），无需对它宣战。有友好国家遭进攻时会弹日志提醒',
+    '🤝 AI 也懂唇亡齿寒：从「只帮盟友或关系≥50」放宽到 **关系≥25 的中立国被侵略时也会派志愿军**，不再只有铁杆盟友才有人管',
+    '⚙️ 修复：外交面板原先只在「未交战」国家显示派遣按钮的写法保留正确语义，并补上交战状态标记与支援按钮文案',
+  ]},
   { ver:'v2.3.0', date:'2026-12-10', items:[
     '🪖 **志愿军派遣（全新）**：在外交面板点任意国家（未交战）的「🪖 派遣志愿军」，即可从你现役部队里**自愿抽调**几支开进对方境内参战。派遣时可选两种指挥权 —— 🎖️**仍由你指挥**（国籍不变、你还能调动，但会按受援国的敌我关系作战、帮它打下的省会算它的）或 🎭**交给对方指挥**（部队并入该国军队，由它调度）。单个受援国最多 5 支、你在外总数最多 10 支，外交面板顶部可看总览并一键「🚩 全部撤回」。AI 也会向盟友/友邦派志愿军',
     '📜 **互不侵犯条约（玩家可主动签）**：外交面板上，与某国**关系 ≥30 或互为盟友**时（中立国只要关系够好同样能签）可花 150💰 签 1 年条约。条约期内双方无法互相宣战（国策宣战会先撕毁）；面板显示「剩 N 天」，也可「💔 撕毁」（关系 -25、稳定 -5）。AI 之间也会主动互签，你关系好的邻居可能突然主动找你签',
