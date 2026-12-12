@@ -9181,7 +9181,9 @@ function aiAskAccessFromPlayer(){
     if(!cd || cd.hidden || cd.puppetOf) continue;
     if(areAtWar(game.player, cid)) continue;
     if(hasMilitaryAccess(cid, game.player)) continue;   // 已有
-    if(areAllies(game.player, cid)) continue;           // 盟友本就能通行
+    if(areAllies(game.player, cid)) continue;           // 盟友/傀儡/宗主本就能通行
+    // v2.6.0：只向「地理上够得着」玩家的国家请求通行——杜绝远隔重洋的无理请求
+    if(!areGeographicallyClose(cid, game.player)) continue;
     let sharesEnemy = Object.keys(COUNTRY_DEFS).some(k=>areAtWar(cid, k) && areAtWar(game.player, k));
     let rel = (game.relations[cid] && game.relations[cid][game.player]) || 0;
     if(!sharesEnemy && rel < 20) continue;
@@ -9495,6 +9497,29 @@ function aiSendVolunteers(){
   }
 }
 
+// ==================== 地理接近判定（v2.6.0）====================
+// 用途：约束「AI 主动签互不侵犯条约」「AI 请求玩家开放国境」，避免出现
+//   德国和日本、英国和澳大利亚这种横跨半个地球的国家互相签条约/要通行证的荒诞外交。
+// 依据：两国现有省份坐标的最小欧氏距离；阈值允许隔一条窄海（英吉利海峡/地中海/台湾海峡），
+//   但排除跨洲远国。玩家主动签约/申请通行不受此限制（玩家自由意志）。
+const GEO_CLOSE_DIST = 150;
+function areGeographicallyClose(a, b){
+  if(!a || !b || a === b) return false;
+  let pa = provinces.filter(p=>p.controller === a && p.x !== undefined && p.y !== undefined);
+  let pb = provinces.filter(p=>p.controller === b && p.x !== undefined && p.y !== undefined);
+  if(!pa.length || !pb.length) return false;
+  let best = Infinity;
+  for(let i=0;i<pa.length;i++){
+    for(let j=0;j<pb.length;j++){
+      let dx = pa[i].x - pb[j].x, dy = pa[i].y - pb[j].y;
+      let d2 = dx*dx + dy*dy;
+      if(d2 < best) best = d2;
+      if(best === 0) return true;
+    }
+  }
+  return best <= GEO_CLOSE_DIST * GEO_CLOSE_DIST;
+}
+
 // ==================== 互不侵犯条约（玩家主动签约）v2.3.0 ====================
 // 用户需求：「所有国家都可以签，前提是和这个国家的关系较好」——关系 >29 或盟友即可；
 // 中立国只要关系够好同样能签（neutral 标志不参与判定）。引擎已有 hasPact/declareWar 拦截，
@@ -9510,10 +9535,11 @@ function canSignPact(cid){
   if(!ec || ec.eliminated || !cd) return {ok:false, why:'目标国已灭亡'};
   if(areAtWar(game.player, cid)) return {ok:false, why:'交战国不能签约'};
   if(hasPact(game.player, cid)) return {ok:false, why:'已有互不侵犯条约'};
+  // v2.6.0：盟友/傀儡/宗主本来就互相不能宣战，再签条约毫无意义——直接排除
+  if(areAllies(game.player, cid)) return {ok:false, why:'盟友/傀儡之间本就互不侵犯，无需签约'};
   let rel = (game.relations[game.player] && game.relations[game.player][cid]) || 0;
-  let allied = areAllies(game.player, cid);
-  if(!allied && rel < PACT_REL_MIN) return {ok:false, why:'关系需 ≥'+PACT_REL_MIN+'（当前 '+rel+'）'};
-  return {ok:true, allied};
+  if(rel < PACT_REL_MIN) return {ok:false, why:'关系需 ≥'+PACT_REL_MIN+'（当前 '+rel+'）'};
+  return {ok:true, allied:false};
 }
 function signPact(cid){
   let chk = canSignPact(cid);
@@ -9553,13 +9579,15 @@ function aiSignPacts(){
     if(COUNTRY_DEFS[cid] && COUNTRY_DEFS[cid].puppetOf) continue;
     let myUnits = units.filter(u=>u.country===cid);
     if(!myUnits.length) continue;
-    if(Math.random() > 0.12) continue;          // 每周约 12% 概率尝试
+    if(Math.random() > 0.05) continue;          // v2.6.0：每周约 5% 概率尝试（原 12%，签约收敛）
     for(let tid in countries){
       if(tid===cid || countries[tid].eliminated) continue;
-      if(areAtWar(cid, tid) || areAllies(cid, tid)) continue;
+      if(areAtWar(cid, tid) || areAllies(cid, tid)) continue;   // 盟友/傀儡/宗主本就互不侵犯
       if(hasPact(cid, tid)) continue;
+      // v2.6.0：只和「地理上够得着」的国家签——杜绝德日、英澳这种横跨地球的条约
+      if(!areGeographicallyClose(cid, tid)) continue;
       let rel = (game.relations[cid] && game.relations[cid][tid]) || 0;
-      if(rel < 45) continue;
+      if(rel < 50) continue;
       let until = game.tick + PACT_DAYS;
       if(!c.pacts) c.pacts = {};
       if(!countries[tid].pacts) countries[tid].pacts = {};
@@ -12083,6 +12111,72 @@ const GUIDE_STEPS = [
     preAction:()=>{ try{ resetView(); }catch(e){} setSpeed(0); updateUI(); }
   },
 
+  // ==================== 第六篇：外交工具（v2.6.0 新增，补齐 4 项新功能） ====================
+  {
+    id:'prov-info-card',
+    phase:'strategy',
+    title:'查看省份信息卡',
+    desc:'<strong>点击任意一个省份</strong>（比如柏林），左上角会弹出一张固定的<strong>省份信息卡</strong>。<br><br>'
+      + '<span class="g-tip">📋 卡片里能看到这个省的一切：地形、工厂、驻军明细，还有<br>'
+      + '• 💰 <b>税收</b>：民用工厂 ×3 + 军事工厂 ×2（每天进账）<br>'
+      + '• 🏰 <b>要塞等级</b>：攻城时会大幅拖慢敌军<br>'
+      + '• ⚑ <b>占领来源</b>：如果是打下来的，会标出法理归属国（含一战前后、侵华战争等历史来源）<br><br>'
+      + '再点一下空白海域就能关掉卡片。悬停高亮保留，但只有点击才会固定显示。</span>',
+    check:()=>game.pinnedProvince!==null && game.pinnedProvince!==undefined,
+    highlight:null,
+    uiHighlight:null,
+    preAction:()=>{ setSpeed(0); updateUI(); }
+  },
+  {
+    id:'military-access',
+    phase:'strategy',
+    title:'申请军队通行证',
+    desc:'切到<strong>🤝 外交</strong>面板，找一个关系不错的邻国或中立国，点绿色按钮<strong>「🎫 军队通行(100💰)」</strong>。<br><br>'
+      + '<span class="g-tip">🎫 <b>军队通行证</b>让你可以把部队开进对方领土<strong>驻停或借道</strong>，去打第三国——'
+      + '不会和它交战，等于「借路」。盟友同样需要正式通行权，申请不一定成功（看关系与对方好战度）。<br>'
+      + '• 只有<b>够得着</b>的国家才会向你申请通行，远隔重洋的国家不会提这种要求；<br>'
+      + '• 和<b>宣战</b>的区别：宣战是打它、占它；通行证是借它的路、不伤它。</span>',
+    check:()=>{
+      // 玩家持有任意一国有效通行证即可完成
+      let held = game.militaryAccess && game.militaryAccess[game.player];
+      return !!(held && Object.keys(held).some(g=>hasMilitaryAccess(game.player, g)));
+    },
+    highlight:null,
+    uiHighlight:'.tab-btn:nth-child(4)',
+    preAction:()=>{ switchTab('dip'); setSpeed(0); updateUI(); }
+  },
+  {
+    id:'non-aggression-pact',
+    phase:'strategy',
+    title:'签订互不侵犯条约',
+    desc:'还是在<strong>🤝 外交</strong>面板，找一个<strong>关系 ≥30 的邻国</strong>（非盟友、非交战），点黄色按钮<strong>「📜 互不侵犯(150💰)」</strong>。<br><br>'
+      + '<span class="g-tip">📜 <b>互不侵犯条约</b>有效期 1 年，期内双方不能互相宣战——是避免<b>多线作战</b>的好工具，'
+      + '比如先稳住苏联再打西线。撕毁条约会掉关系 -25、稳定 -5。<br>'
+      + '• 敌人不会跟你签；<b>盟友和傀儡</b>本来就互不侵犯，无需也无权再签；<br>'
+      + '• AI 之间也会签，但现在只跟<b>地理上够得着且关系够好</b>的国家签，不会再出现德日签约这种闹剧。</span>',
+    check:()=>{
+      let p = countries[game.player];
+      return !!(p && p.pacts && Object.keys(p.pacts).length>0 && Object.values(p.pacts).some(t=>t>game.tick));
+    },
+    highlight:null,
+    uiHighlight:'.tab-btn:nth-child(4)',
+    preAction:()=>{ switchTab('dip'); setSpeed(0); updateUI(); }
+  },
+  {
+    id:'send-volunteers',
+    phase:'strategy',
+    title:'派遣志愿军',
+    desc:'在<strong>🤝 外交</strong>面板，找一个<strong>正在交战</strong>的国家（会标「⚔️正在交战」），点<strong>「🪖 派志愿军支援」</strong>。<br><br>'
+      + '<span class="g-tip">🪖 <b>志愿军</b>让你<strong>不宣战也能支援</strong>别国——哪怕它是中立国。<br>'
+      + '• 抽调你的陆军官兵开进对方境内，帮它打仗，它打下的地算<b>它的</b>；<br>'
+      + '• 两种指挥权：🎖️<b>仍由你指挥</b>（你还能调动）或 🎭<b>交给对方指挥</b>（并入它的军队）；<br>'
+      + '• 单国最多 5 支、在外总数最多 10 支，可随时一键「🚩全部撤回」。</span>',
+    check:()=>volunteersSentBy(game.player).length>0,
+    highlight:null,
+    uiHighlight:'.tab-btn:nth-child(4)',
+    preAction:()=>{ switchTab('dip'); setSpeed(0); updateUI(); }
+  },
+
   // ==================== 第四篇：收尾 ====================
   {
     id:'save-game',
@@ -14122,8 +14216,14 @@ setSpeed = function(s){
 // ---- 版本与更新日志 ----
 // 每次发布新版本：改 GAME_VERSION，并在 UPDATE_HISTORY 顶部加一条。
 // 玩家打开线上版时若版本号与 localStorage 记录不同，就弹「本次版本更新了以下内容」弹窗。
-const GAME_VERSION = 'v2.5.0';
+const GAME_VERSION = 'v2.6.0';
 const UPDATE_HISTORY = [
+  { ver:'v2.6.0', date:'2026-12-12', items:[
+    '🌍 **外交不再「全球乱签」**：AI 签互不侵犯条约、请求军队通行证现在都加了**地理约束**——只有「地理上够得着」的国家才会互相签约/要借道，彻底杜绝德国和日本、英国和澳大利亚这种横跨半个地球的荒诞条约；同时把 AI 签约频率下调（每周尝试概率 12%→5%），世界局势更合理',
+    '🎭 **盟友/傀儡自动互不侵犯**：同阵营盟友、宗主与傀儡国本来就互相不能宣战，现在也**不再出现多余的互不侵犯条约**——签约面板会直接提示「本就互不侵犯，无需签约」。宣战层对盟友/傀儡的拦截保持原样',
+    '📖 **引导关卡补齐 4 项新功能**：在战略篇新增「查看省份信息卡」「申请军队通行证」「签订互不侵犯条约」「派遣志愿军」四步手把手教学——点省份看税收/要塞/占领来源、向邻国借道、用条约避免多线作战、不宣战也能派兵支援交战国（两种指挥权都讲到了），每步都能「跳过本步」',
+    '🎯 **志愿军派遣入口不变**：仍在外交面板点目标国的「🪖 派志愿军支援」，弹窗里选数量与指挥权（仍由你指挥 / 交给对方指挥）',
+  ]},
   { ver:'v2.5.0', date:'2026-12-11', items:[
     '🌳 **国策树全面对齐《钢铁雄心4》（8 大国重写）**：德国、苏联、日本、意大利、法国、英国、美国、波兰的国策树全部按 HOI4 官方国策名称与分支结构重建 —— 德意志的「重新军事化莱茵兰→德奥合并→索取苏台德→但泽或战争→西线攻势→巴巴罗萨」、苏联「大清洗→五年计划→收复波罗的海→冬季战争→卫国战争→巴格拉季昂」、日本「卢沟桥事变→以战养战→南进政策→偷袭珍珠港→神风特攻」等历史主线原汁原味，每条国策都标注了对应的 HOI4 原名，分支按政治/外交/工业/陆军/空军/海军重新归类',
     '✂️ **只保留本作有的机制**：HOI4 里的政治点数、世界紧张度、政体转换、军事学说、科研槽、将领军衔、陆海空经验值等本游戏根本没有的系统，对应的国策效果全部砍掉，不再出现"点了没反应"的假国策；每个节点的效果都是本作真实生效的宣战/吞并/加成/工厂/资源/外交关系',
