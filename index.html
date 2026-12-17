@@ -2603,6 +2603,17 @@ const HIST_OCCUPATION = {
   240:'denmark',                           // 美属维尔京（1917 美国向丹麦购得）
 };
 
+// ==================== 油井（v2.7.0）====================
+// 玩家可在自己的省份建造油井，逐级升级到 3 级。每级每天额外产油（作为燃料储备）。
+const OIL_WELL_MAX_LVL = 3;                       // 油井最高等级
+const OIL_WELL_COSTS   = [300, 400, 500];         // 升到 Lv1/Lv2/Lv3 的现金成本
+const OIL_WELL_YIELD   = 6;                       // 每级省份石油当量（结算时 ×0.5 → 每天 +3🛢）
+// 当前油井再升一级的成本；已满级返回 null
+function oilWellNextCost(p){
+  let lv = p.oilWellLevel || 0;
+  return lv >= OIL_WELL_MAX_LVL ? null : OIL_WELL_COSTS[lv];
+}
+
 function initProvince(pDef){
   let [id, cid, name, x, y, terrain, cap, civs, mils, steel, oil, mp] = pDef;
   return {
@@ -2615,7 +2626,8 @@ function initProvince(pDef){
     // v2.1.0：地方军政势力辖区（始终是中国领土，只是税收兵员暂不上缴中央）
     warlord: warlordKeyOfProvince({ name }),
     fortLevel:0,
-    buildQueue:[], // [{type:'civ'|'mil', progress:0, total:150}]
+    oilWellLevel:0, // v2.7.0 油井等级 0~3（每天产油 = 等级 × OIL_WELL_YIELD × 0.5）
+    buildQueue:[], // [{type:'civ'|'mil'|'fort'|'oilwell', progress:0, total:cost}]
     unitIds:[]
   };
 }
@@ -3250,6 +3262,35 @@ function puppetRegimeLabel(cid){
 function getMaster(cid){
   let def = COUNTRY_DEFS[cid];
   return def && def.puppetOf ? def.puppetOf : null;
+}
+
+// ==================== 宗主收取附属国上缴（v2.8.0）====================
+// 用户确认：上缴制（总量守恒）、全部附属国（colony/protector/domestic 都算）。
+// 宗主收取每个存活附属国「工厂力量的 80%」和「人力产出的 50%」；附属国自己只剩 20%/50%。
+// 工厂力量 = 民用工厂 + 军用工厂（两者都按同一比例上缴），用于装备生产/现金/核武产能。
+const PUPPET_FACTORY_TRIBUTE = 0.8;   // 工厂上缴比例
+const PUPPET_MANPOWER_TRIBUTE = 0.5;  // 人力上缴比例
+// 返回某宗主从所有存活附属国收取的上缴量 {civ, mil, man}（已按比例折算）
+// provByCtrl: 按 controller 缓存的省份表（可选，内部自己构建以保安全）
+function puppetTributeOf(masterCid, provByCtrl){
+  let byCtrl = provByCtrl;
+  if(!byCtrl){
+    byCtrl = {};
+    provinces.forEach(p=>{ (byCtrl[p.controller] = byCtrl[p.controller] || []).push(p); });
+  }
+  let t = {civ:0, mil:0, man:0};
+  for(let pid in countries){
+    if(pid === masterCid) continue;
+    let def = COUNTRY_DEFS[pid];
+    if(!def || !def.puppetOf || def.puppetOf !== masterCid) continue;   // 只算master的附属国
+    let pcountry = countries[pid];
+    if(!pcountry || pcountry.eliminated) continue;                      // 已灭亡不再上缴
+    let pprovs = byCtrl[pid] || [];
+    t.civ += wsumProv(pprovs, 'civFactories') * PUPPET_FACTORY_TRIBUTE;
+    t.mil += wsumProv(pprovs, 'milFactories') * PUPPET_FACTORY_TRIBUTE;
+    t.man += wsumProv(pprovs, 'manpower') * PUPPET_MANPOWER_TRIBUTE;
+  }
+  return t;
 }
 
 function factionName(cid){
@@ -6812,6 +6853,9 @@ function renderProvPanel(){
   else if(isMud()) seasonTip = ' 🌧️泥泞: 进攻-15% 移速-30%';
   if(seasonTip) html += `<div class="t-info" style="color:#8fb8e8">${season.emoji} ${season.name}${seasonTip}</div>`;
   html += `<div class="t-info">🏭 民用${p.civFactories} 军用${p.milFactories} | ⚒${p.steel} 🛢${p.oil} 👥${p.manpower}</div>`;
+  if((p.oilWellLevel||0)>0){
+    html += `<div class="t-info" style="color:#e3b341">🛢 油井 Lv${p.oilWellLevel} · +${p.oilWellLevel*3}🛢/天（含在国家石油产出中）</div>`;
+  }
   // v2.1.0：地方军政势力辖区（领土仍是中国，只是产出不上缴中央）
   if(p.warlord && p.owner === 'china' && WARLORDS[p.warlord]){
     let wd = WARLORDS[p.warlord], wst = warlordSt(p.warlord);
@@ -6881,7 +6925,7 @@ function renderProvPanel(){
   }
 
   if(p.buildQueue.length>0){
-    html += `<div class="t-info" style="color:#f0c040">建造中: ${p.buildQueue[0].type==='civ'?'民用工厂':p.buildQueue[0].type==='mil'?'军用工厂':'要塞'} ${Math.floor(p.buildQueue[0].progress/p.buildQueue[0].total*100)}%</div>`;
+    html += `<div class="t-info" style="color:#f0c040">建造中: ${p.buildQueue[0].type==='civ'?'民用工厂':p.buildQueue[0].type==='mil'?'军用工厂':p.buildQueue[0].type==='oilwell'?('油井→Lv'+((p.oilWellLevel||0)+1)):'要塞'} ${Math.floor(p.buildQueue[0].progress/p.buildQueue[0].total*100)}%</div>`;
   }
 
   // _lastHtml 短路：内容没变就不动 DOM（面板每个 tick 都会刷新）
@@ -6993,11 +7037,20 @@ function gameTick(){
     let c = countries[cid];
     if(c.eliminated) continue;
     let myProvs = provByCtrl[cid] || [];
+
+    // v2.8.0 宗主上缴：本国有存活宗主 → 工厂/人力按自留系数结算，差额上缴宗主；
+    // 宗主则收取所有存活附属国的上缴量。总量守恒。
+    let myMaster = getMaster(cid);
+    let isSubject = myMaster && countries[myMaster] && !countries[myMaster].eliminated;
+    let selfFacFactor = isSubject ? (1 - PUPPET_FACTORY_TRIBUTE) : 1;    // 附属国自留 20% 工厂
+    let selfManFactor = isSubject ? (1 - PUPPET_MANPOWER_TRIBUTE) : 1;   // 附属国自留 50% 人力
+    let trib = isSubject ? {civ:0,mil:0,man:0} : puppetTributeOf(cid, provByCtrl); // 宗主收取上缴
     
     // Production
     // v2.1.0：山西/广西/云南/山东/新疆/西藏/青海 的地方军政势力未整编前只按「协饷」上缴，
     // 所以这里一律走 wsumProv 加权求和（正常省权重 1，未整编辖区 WARLORD_TITHE）
-    let milFactories = wsumProv(myProvs, 'milFactories');
+    let milFactories = wsumProv(myProvs, 'milFactories') * selfFacFactor + trib.mil;
+    let civFactoriesForIncome = wsumProv(myProvs, 'civFactories') * selfFacFactor + trib.civ; // v2.8.0
     let prodBonus = 1 + (cid===game.player ? getSkillBonus(1) : getAIBonus(cid,1))/100;
     if(c.techLevels&&c.techLevels[7]) prodBonus += 0.3;
     // National doctrine: USA industrial supremacy — production bonus
@@ -7071,7 +7124,11 @@ function gameTick(){
     let oilIncome = wsumProv(myProvs, 'oil');
     let resBonus = 1 + (c.techLevels&&c.techLevels[8]?0.2:0);
     c.steel += steelIncome * 0.1 * resBonus;
-    c.oil += oilIncome * 0.5 * resBonus; // 石油产出（作为燃料储备）
+    // v2.7.0 油井产出：每级 OIL_WELL_YIELD，与省份石油同样走地方截留权重
+    let oilWellIncome = 0;
+    myProvs.forEach(p=>{ oilWellIncome += (p.oilWellLevel||0) * OIL_WELL_YIELD * provYieldWeight(p); });
+    c._oilWellIncome = oilWellIncome * 0.5 * resBonus; // 每天油井产油（供面板显示）
+    c.oil += oilIncome * 0.5 * resBonus + c._oilWellIncome; // 石油产出（作为燃料储备）
     
     // ==== 燃料消耗系统（v1.9.6：按"使用"计费，养兵不烧油）====
     // 只有出动中的机械化/海军/空军才扣油：行军、转场、交战。
@@ -7108,7 +7165,7 @@ function gameTick(){
     } else if(cid!==game.player){
       c._aiFuelSaver = 0;
     }
-    c.cash += milFactories * 2 + wsumProv(myProvs, 'civFactories')*3;
+    c.cash += milFactories * 2 + civFactoriesForIncome*3; // v2.8.0 工厂收入含上缴
     
     // Manpower — apply bonus for all, not just player
     let mpBonus = 1 + (cid===game.player ? getSkillBonus(7) : getAIBonus(cid,7))/100;
@@ -7116,8 +7173,10 @@ function gameTick(){
     if(cid!==game.player && c.techLevels && c.techLevels[7]) mpBonus += 0.2;
     // National doctrine: USSR deep battle — manpower recovery bonus
     mpBonus += getDoctrineBonus(cid,'manpowerRecovery');
-    c.manpowerPool += wsumProv(myProvs, 'manpower') * 0.05 * mpBonus;
-    let maxMP = wsumProv(myProvs, 'manpower') * 8 * mpBonus;
+    // v2.8.0 人力：附属国只恢复自留部分，宗主加上缴的人力（总量守恒）
+    let manForPool = wsumProv(myProvs, 'manpower') * selfManFactor + trib.man;
+    c.manpowerPool += manForPool * 0.05 * mpBonus;
+    let maxMP = manForPool * 8 * mpBonus;
     if(c.manpowerPool > maxMP) c.manpowerPool = maxMP;
     // 🥚 彩蛋（LRY）：无限人力/金钱/石油 —— 每周结算补满，AI 不受影响
     if(cid===game.player && game._lryCheat){
@@ -7140,9 +7199,10 @@ function gameTick(){
           if(q.type==='civ') p.civFactories++;
           else if(q.type==='mil') p.milFactories++;
           else if(q.type==='fort') p.fortLevel++;
+          else if(q.type==='oilwell') p.oilWellLevel = Math.min(OIL_WELL_MAX_LVL, (p.oilWellLevel||0)+1);
           p.buildQueue.shift();
           if(cid===game.player){
-            addLog('✅',p.name+' 的'+(q.type==='civ'?'民用':q.type==='fort'?'要塞':'军用')+'建造完成');
+            addLog('✅',p.name+' 的'+(q.type==='civ'?'民用':q.type==='fort'?'要塞':q.type==='oilwell'?('油井 Lv'+p.oilWellLevel):'军用')+'建造完成');
             updateUI(); // Refresh UI immediately
           }
         }
@@ -11047,9 +11107,27 @@ function renderActiveTab(){
       content.innerHTML = '<div class="panel"><h3>🏗 建造工厂</h3>';
       content.innerHTML += '<p style="font-size:11px;color:#8b949e">点击省份后再建造</p>';
       content.innerHTML += '<p style="font-size:11px;color:#484f58">💰资金: '+Math.floor(c.cash)+'</p>';
+      // v2.8.0：显示从附属国收取的上缴（宗主视角）
+      let _playerTrib = puppetTributeOf(game.player);
+      if(_playerTrib.civ + _playerTrib.mil + _playerTrib.man > 0){
+        let _subjects = Object.keys(COUNTRY_DEFS).filter(k=>COUNTRY_DEFS[k].puppetOf===game.player && countries[k] && !countries[k].eliminated).length;
+        content.innerHTML += `<p style="font-size:11px;color:#e3b341">🎭 ${_subjects}个附属国上缴: 🏭+${_playerTrib.civ.toFixed(1)}/🔧+${_playerTrib.mil.toFixed(1)} 工厂 · 👥+${_playerTrib.man.toFixed(1)} 人力/天</p>`;
+      }
       content.innerHTML += '<button class="btn-sm build" style="width:100%;margin:3px 0" onclick="buildInSelected(\'civ\')">🏭 民用工厂 (200💰) 加速建造</button>';
       content.innerHTML += '<button class="btn-sm build" style="width:100%;margin:3px 0" onclick="buildInSelected(\'mil\')">🔧 军用工厂 (250💰) 生产装备</button>';
       content.innerHTML += '<button class="btn-sm" style="width:100%;margin:3px 0" onclick="buildInSelected(\'fort\')">🏰 要塞 (300💰) +20%防御</button>';
+      // v2.7.0 油井：选中省份的油井等级与升级成本
+      if(game.selectedProvince!==null){
+        let sp = provinces[game.selectedProvince];
+        if(sp && sp.controller===game.player){
+          let ol = sp.oilWellLevel||0;
+          let owCost = oilWellNextCost(sp);
+          let owLabel = ol>=OIL_WELL_MAX_LVL
+            ? '🛢 油井 Lv'+ol+' 已满级 (+'+(ol*3)+'🛢/天)'
+            : '🛢 油井 Lv'+ol+'→'+(ol+1)+' ('+owCost+'💰, +3🛢/天/级)';
+          content.innerHTML += `<button class="btn-sm" style="width:100%;margin:3px 0;background:#3a2a12;border-color:#8b6b22" onclick="buildInSelected('oilwell')"${owCost===null?' disabled':''}>${owLabel}</button>`;
+        }
+      }
       content.innerHTML += '<button class="btn-sm" style="width:100%;margin:3px 0;background:#5c1a1a;border-color:#8b2222" onclick="buildFortsAll()">🏰⚡ 批量建造要塞 (💰300/省)</button>';
       // Nuclear weapons
       let hasNukes = c.nukes > 0 || (c.techLevels && c.techLevels[14]);
@@ -11076,7 +11154,7 @@ function renderActiveTab(){
         content.innerHTML += '<div style="margin-top:8px"><h3 style="font-size:11px;color:#f0c040">建造中</h3>';
         building.forEach(p=>{
           let q = p.buildQueue[0];
-          content.innerHTML += `<div style="font-size:11px;color:#8b949e;margin:4px 0">${p.name}: ${q.type==='civ'?'民用工厂':q.type==='mil'?'军用工厂':'要塞'} ${Math.floor(q.progress/q.total*100)}%<div class="progress-bar"><div class="progress-fill" style="width:${q.progress/q.total*100}%"></div></div></div>`;
+          content.innerHTML += `<div style="font-size:11px;color:#8b949e;margin:4px 0">${p.name}: ${q.type==='civ'?'民用工厂':q.type==='mil'?'军用工厂':q.type==='oilwell'?('油井→Lv'+((p.oilWellLevel||0)+1)):'要塞'} ${Math.floor(q.progress/q.total*100)}%<div class="progress-bar"><div class="progress-fill" style="width:${q.progress/q.total*100}%"></div></div></div>`;
         });
         content.innerHTML += '</div>';
       }
@@ -11583,7 +11661,11 @@ function buildInSelected(type){
   }
   let p = provinces[game.selectedProvince];
   let c = countries[game.player];
-  let cost = type==='civ'?200:(type==='mil'?250:300);
+  let cost = type==='civ'?200:(type==='mil'?250:(type==='oilwell'?oilWellNextCost(p):300));
+  if(type==='oilwell' && cost===null){
+    addLog('⚠️',p.name+' 的油井已达最高等级 Lv'+OIL_WELL_MAX_LVL);
+    return;
+  }
   if(p.controller!==game.player){
     addLog('⚠️','只能在自己的领土上建造');
     return;
@@ -11604,6 +11686,14 @@ function buildInSelected(type){
     p.buildQueue.push({type:'fort',progress:0,total:cost});
     c.cash -= cost;
     addLog('🏰','开始在 '+p.name+' 建造要塞 (当前Lv'+p.fortLevel+')');
+  } else if(type==='oilwell'){
+    if(p.buildQueue.some(q=>q.type==='oilwell')){
+      addLog('⚠️',p.name+' 的油井正在升级中');
+      return;
+    }
+    p.buildQueue.push({type:'oilwell',progress:0,total:cost});
+    c.cash -= cost;
+    addLog('🛢','开始在 '+p.name+' 建造油井 → Lv'+((p.oilWellLevel||0)+1)+' ('+cost+'💰，建成后 +'+(OIL_WELL_YIELD*0.5)+'🛢/天)');
   } else {
     p.buildQueue.push({type,progress:0,total:cost});
     c.cash -= cost;
@@ -12764,6 +12854,7 @@ function doLoadFromSlot(slot){
       p.civFactories = sp.civFactories;
       p.milFactories = sp.milFactories;
       p.fortLevel = sp.fortLevel || 0;
+      p.oilWellLevel = sp.oilWellLevel || 0; // v2.7.0 油井等级（旧存档无则为 0）
       p.radiation = sp.radiation || 0;
       // 恢复建造队列（联机快照+新存档都有；旧存档无此字段则清空重建）
       if(sp.buildQueue){
@@ -12894,6 +12985,7 @@ function buildSaveData(){
     provinces: provinces.map(p=>({
       id: p.id, controller: p.controller, civFactories: p.civFactories,
       milFactories: p.milFactories, fortLevel: p.fortLevel || 0,
+      oilWellLevel: p.oilWellLevel || 0, // v2.7.0 油井等级
       radiation: p.radiation || 0,
       buildQueue: (p.buildQueue||[]).map(q=>({type:q.type, progress:Math.round(q.progress*10)/10, total:q.total}))
     })),
@@ -13028,6 +13120,7 @@ function dropNuke(targetProvinceId){
     bp.civFactories -= civDestroyed;
     bp.milFactories -= milDestroyed;
     bp.fortLevel = Math.max(0, bp.fortLevel-2);
+    bp.oilWellLevel = Math.max(0, (bp.oilWellLevel||0)-1); // v2.7.0 核打击摧毁油井 1 级
     // Province becomes player controlled (nuclear occupation)
     if(pid === targetProvinceId){
       bp.controller = game.player;
@@ -13132,6 +13225,7 @@ function dropNukeAI(cid, targetProvinceId, targetCtrl){
     bp.civFactories -= civDestroyed;
     bp.milFactories -= milDestroyed;
     bp.fortLevel = Math.max(0, bp.fortLevel-2);
+    bp.oilWellLevel = Math.max(0, (bp.oilWellLevel||0)-1); // v2.7.0 核打击摧毁油井 1 级
     // Radiation
     bp.radiation = (bp.radiation||0) + 60;
     if(pid === targetProvinceId) bp.controller = cid;
@@ -13937,6 +14031,7 @@ function mpApplySnapshot(save){
       p.civFactories = sp.civFactories;
       p.milFactories = sp.milFactories;
       p.fortLevel = sp.fortLevel || 0;
+      p.oilWellLevel = sp.oilWellLevel || 0; // v2.7.0 油井等级
       p.radiation = sp.radiation || 0;
       // 建造队列可见（新字段；旧主机发的快照没有则清空）
       if(sp.buildQueue){
@@ -14216,8 +14311,15 @@ setSpeed = function(s){
 // ---- 版本与更新日志 ----
 // 每次发布新版本：改 GAME_VERSION，并在 UPDATE_HISTORY 顶部加一条。
 // 玩家打开线上版时若版本号与 localStorage 记录不同，就弹「本次版本更新了以下内容」弹窗。
-const GAME_VERSION = 'v2.6.0';
+const GAME_VERSION = 'v2.8.0';
 const UPDATE_HISTORY = [
+  { ver:'v2.8.0', date:'2026-12-17', items:[
+    '🎭 **宗主国可收取附属国上缴**：宗主国每天从每个存活的附属国（殖民地/保护国/傀儡国都算）收取 **80% 的工厂力量 + 50% 的人力**——收取的部分直接并入宗主的装备生产/现金/人力恢复，附属国自己只剩 20% 工厂 / 50% 人力。总量守恒，不是凭空多造；灭亡的附属国不再上缴。建造面板会显示你收了多少',
+    '🛢 **新增可建造建筑「油井」**：在自己的省份建造油井，逐级升级，最高 **Lv3**。每级每天额外产油 **+3🛢**（作为燃料储备，直接计入国家石油产出与燃料评估），等级越高产能越强',
+    '💰 **油井升级成本递增**：Lv0→1 花 300💰、Lv2→3 花 500💰（[300/400/500]），建造耗时会随省份民用工厂加速；满级后按钮自动禁用，升级中不能重复排队',
+    '📊 **油井接入全局结算**：油井产油和省份石油一样受地方军政势力截留权重影响，产出记入国家石油储备；省份信息卡与建造面板都会显示油井等级和日产量',
+    '☢️ **核打击会摧毁油井**：遭核打击的省份油井降 1 级；油井等级随存档保存（旧存档自动按 0 级处理）',
+  ]},
   { ver:'v2.6.0', date:'2026-12-12', items:[
     '🌍 **外交不再「全球乱签」**：AI 签互不侵犯条约、请求军队通行证现在都加了**地理约束**——只有「地理上够得着」的国家才会互相签约/要借道，彻底杜绝德国和日本、英国和澳大利亚这种横跨半个地球的荒诞条约；同时把 AI 签约频率下调（每周尝试概率 12%→5%），世界局势更合理',
     '🎭 **盟友/傀儡自动互不侵犯**：同阵营盟友、宗主与傀儡国本来就互相不能宣战，现在也**不再出现多余的互不侵犯条约**——签约面板会直接提示「本就互不侵犯，无需签约」。宣战层对盟友/傀儡的拦截保持原样',
