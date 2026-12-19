@@ -697,8 +697,7 @@ function applyPuppetState(pmap){
 // 每国若干分支线（branch），节点 req 为同国树内前置节点 id
 // effects: war(宣战) annex(和平吞并AI国) buff(加成) pact(互不侵犯条约) fac(直接工厂) res(资源) rel(关系)
 // v2.5.0：按《钢铁雄心4》官方国策名与分支重建；已削减本作无对应机制的政治点数/民族精神/学说/科研槽/经验值等内容。
-const FOCUS_TREES = {germany:{name:'德国国策树 · 第三帝国的崛起（钢铁雄心4）',branches:[{name:'政治与对外政策',nodes:[{id:'ger_rhine',name:'重新军事化莱茵兰',icon:'🚩',days:10,req:[],desc:'撕毁《凡尔赛条约》与《洛迦诺公约》，德军开进莱茵兰非军事区。西方列强只提出了口头抗议。（HOI4：Remilitarize the Rhineland）',effects:{buff:{ws:10,stab:5}}},{id:'ger_anschluss',name:'德奥合并',icon:'🇦🇹',days:14,req:['ger_rhine'],desc:'兵不血刃合并奥地利，迈出建立大德意志的第一步。（HOI4：Anschluss）',effects:{annex:'austria',buff:{ws:5}},need:{year:1938}},{id:'ger_munich',name:'索取苏台德区 · 慕尼黑协定',icon:'📋',days:14,req:['ger_anschluss'],desc:'以苏台德问题为借口，在慕尼黑会议上迫使其余国家让步，吞并捷克斯洛伐克。（HOI4：Demand Sudetenland / Fate of Czechoslovakia）',effects:{annex:'czechoslovakia',buff:{ws:5},res:{steel:80,equipment:60}},need:{year:1938}},{id:'ger_axis',name:'建立罗马—柏林轴心',icon:'⚫',days:14,req:['ger_munich'],desc:'与意大利结成轴心同盟，欧洲两大法西斯政权走到一起。（HOI4：Form the Rome-Berlin Axis）',effects:{rel:{t:'italy',d:40}}},{id:'ger_anti_comintern',name:'反共产国际协定',icon:'🤝',days:14,req:['ger_axis'],desc:'与日本签署反共产国际协定，为三国同盟铺路。（HOI4：Anti-Comintern Pact）',effects:{rel:{t:'japan',d:30}}},{id:'ger_danzig',name:'但泽或战争',icon:'⚔️',days:10,req:['ger_munich'],desc:'向波兰发出最后通牒：交出但泽与走廊，否则开战。（HOI4：Danzig or War）',effects:{war:'poland',buff:{atk:10}},need:{year:1939},go:true},{id:'ger_west',name:'西线攻势 · 绕过马奇诺',icon:'🗺️',days:21,req:['ger_danzig'],desc:'取道低地国家绕过马奇诺防线，闪击法国与荷兰。（HOI4：Around Maginot / War with France）',effects:{war:'france',war2:'netherlands',buff:{atk:10}},need:{year:1940},go:true},{id:'ger_pact',name:'苏德互不侵犯条约',icon:'📜',days:10,req:[],desc:'与斯大林签署互不侵犯条约，秘密划分东欧势力范围，确保东方暂时安全。（HOI4：Molotov-Ribbentrop Pact）',effects:{pact:'ussr',rel:{t:'ussr',d:30}}},{id:'ger_barbarossa',name:'巴巴罗萨行动',icon:'🦅',days:21,req:['ger_pact'],desc:'撕毁条约，三路大军闪击苏联！这是决定欧洲命运的攻势。（HOI4：War with the USSR / Operation Barbarossa）',effects:{war:'ussr',buff:{atk:25,ws:10}},need:{year:1941,warFirst:'poland'},go:true},{id:'ger_ostland',name:'东方总督辖区',icon:'🏚️',days:14,req:['ger_barbarossa'],desc:'在占领区实施总督统治，系统性榨取东方的战争资源。（HOI4：Reichskommissariat）',effects:{buff:{prod:20},res:{steel:100}}}]},{name:'工业与经济',nodes:[{id:'ger_4year',name:'四年计划',icon:'🏭',days:14,req:[],desc:'戈林主导的重工业化冲刺，以自给自足为目标扩建民用工厂。（HOI4：The Four-Year Plan）',effects:{fac:{civ:3}}},{id:'ger_autarky',name:'自给自足运动',icon:'⛏️',days:14,req:['ger_4year'],desc:'减少对外国原料的依赖，扩建合成材料产能。（HOI4：Autarky Efforts）',effects:{res:{steel:80}}},{id:'ger_fuel',name:'煤炭液化 · 合成燃料',icon:'⛽',days:14,req:['ger_autarky'],desc:'煤变油！摆脱对进口石油的依赖，为机械化战争供血。（HOI4：Coal Liquefaction）',effects:{res:{oil:150}}},{id:'ger_rearm',name:'加速重整军备',icon:'🔧',days:14,req:['ger_4year'],desc:'全面加速军备生产，扩建军工厂。（HOI4：Accelerate the Rearmament Program）',effects:{fac:{mil:2}}},{id:'ger_totwar',name:'总体战',icon:'⚒️',days:21,req:['ger_fuel','ger_rearm'],desc:'施佩尔统筹战时经济，产能全面动员。（HOI4：Totaler Krieg）',effects:{buff:{prod:30},fac:{mil:3}}}]},{name:'陆军建设',nodes:[{id:'ger_panzer',name:'采纳新装甲学说',icon:'⚙️',days:14,req:[],desc:'古德里安的闪击战理论：以装甲集群实施纵深突破。（HOI4：Adopt New Panzer Doctrine）',effects:{buff:{atk:15}}},{id:'ger_instill',name:'灌输任务式战术',icon:'📡',days:14,req:['ger_panzer'],desc:'Auftragstaktik：下级指挥官独立决断，体现在灵活进攻上。（HOI4：Instill Auftragstaktik）',effects:{buff:{atk:10}}},{id:'ger_afrikakorps',name:'组建非洲军团',icon:'🏜️',days:14,req:['ger_instill'],desc:'隆美尔远征北非，组建机动的非洲军团。（HOI4：Establish the Afrikakorps）',effects:{buff:{atk:10}}},{id:'ger_panzergrenadier',name:'装甲掷弹兵',icon:'🛡️',days:14,req:['ger_instill'],desc:'机械化步兵协同坦克突击，组建精锐装甲掷弹兵师。（HOI4：Panzergrenadier）',effects:{buff:{atk:10},fac:{mil:1}}},{id:'ger_westwall',name:'齐格菲防线 · 保卫祖国',icon:'🧱',days:14,req:['ger_rhine'],desc:'西部边境的钢筋混凝土堡垒群，加固防守。（HOI4：Fortify the Vaterland / Westwall）',effects:{buff:{def:15}}},{id:'ger_desert',name:'沙漠战争经验',icon:'🌵',days:14,req:['ger_west'],desc:'北非沙漠作战积累了宝贵经验，进一步磨炼战术。（HOI4：Desert Warfare）',effects:{buff:{atk:10}}}]},{name:'空军建设',nodes:[{id:'ger_sealion',name:'海狮计划',icon:'🦁',days:21,req:['ger_west'],desc:'横渡英吉利海峡登陆不列颠，夺取西线最后的桥头堡。（HOI4：Operation Sea Lion）',effects:{war:'uk',buff:{atk:15,ws:10}},need:{year:1940}},{id:'ger_blitz',name:'不列颠空战',icon:'✈️',days:14,req:['ger_sealion'],desc:'戈林的鹰日行动：以大规模空袭夺取制空权。（HOI4：Battle of Britain）',effects:{buff:{atk:15}}},{id:'ger_stuka',name:'斯图卡俯冲轰炸机',icon:'🎯',days:14,req:['ger_blitz'],desc:'斯图卡尖啸着俯冲，为地面部队提供精确支援。（HOI4：Dive Bombers）',effects:{buff:{atk:10}}},{id:'ger_v2',name:'V2火箭工程',icon:'🚀',days:21,req:['ger_stuka'],desc:'复仇武器：世界第一枚远程弹道导弹投入实战。（HOI4：Rocketry Innovations）',effects:{buff:{atk:20},res:{cash:200}}},{id:'ger_jets',name:'Me-262喷气式战机',icon:'💨',days:21,req:['ger_v2'],desc:'跨越时代的喷气式空战革命。（HOI4：Jet Propulsion）',effects:{buff:{atk:15,def:10}}}]},{name:'海军建设',nodes:[{id:'ger_trade',name:'海上破交战',icon:'🌊',days:14,req:[],desc:'以袭击盟国商船航线为核心的海军战略。（HOI4：Trade Interdiction）',effects:{buff:{prod:10}}},{id:'ger_wolf',name:'狼群战术',icon:'🐺',days:14,req:['ger_trade'],desc:'邓尼茨的U艇绞索：集群潜艇封锁英国海运命脉。（HOI4：Wolfpack Tactics）',effects:{buff:{prod:15},res:{steel:60}}},{id:'ger_uboat',name:'U艇部队扩建',icon:'🚢',days:14,req:['ger_wolf'],desc:'大规模建造潜艇，扩大狼群规模。（HOI4：U-Boat Efforts）',effects:{fac:{mil:2}}}]}]},ussr:{name:'苏联国策树 · 社会主义的钢铁洪流（钢铁雄心4）',branches:[{name:'政治与统治',nodes:[{id:'sov_purge',name:'大清洗',icon:'⚖️',days:14,req:[],desc:'肃反运动清洗军官团与旧反对派：权威集中带来进攻锐气，但稳定下降。（HOI4：The Great Purge）',effects:{buff:{atk:10,stab:-10}}},{id:'sov_constitution',name:'斯大林宪法',icon:'📜',days:14,req:['sov_purge'],desc:'颁布新宪法，巩固社会主义体制的合法性。（HOI4：The Stalin Constitution）',effects:{buff:{stab:10}}},{id:'sov_cult',name:'个人崇拜',icon:'⭐',days:14,req:['sov_constitution'],desc:'树立领袖权威，凝聚全民意志。（HOI4：Stalin\'s Cult of Personality）',effects:{buff:{stab:10,ws:5}}},{id:'sov_centralization',name:'集中化与纪律',icon:'🏛️',days:14,req:['sov_purge'],desc:'加强中央计划与党纪，夯实工业动员的制度基础。（HOI4：Centralization and Discipline）',effects:{fac:{civ:2}}}]},{name:'工业建设',nodes:[{id:'sov_5year',name:'五年计划',icon:'🏭',days:21,req:[],desc:'乌拉尔工业大迁徙，在纵深建成完整的军工基地。（HOI4：Finish the Five Year Plan）',effects:{fac:{mil:3,civ:2}}},{id:'sov_heavy',name:'重工业化',icon:'⚙️',days:14,req:['sov_5year'],desc:'优先发展钢铁与机械，奠定重工业骨架。（HOI4：Heavy Industry）',effects:{fac:{mil:2}}},{id:'sov_ural',name:'开发乌拉尔',icon:'⛏️',days:14,req:['sov_5year'],desc:'把工业东撤到乌拉尔山脉后方，远离前线。（HOI4：Develop the Urals）',effects:{res:{steel:100}}},{id:'sov_shift',name:'转向军备生产',icon:'🔧',days:14,req:['sov_heavy'],desc:'工厂全面转产军备，为大战积累装备。（HOI4：Shift to Armaments Production）',effects:{fac:{mil:2}}},{id:'sov_oil',name:'石油工业',icon:'⛽',days:14,req:['sov_ural'],desc:'开发伏尔加—乌拉尔油田，保障机械化战争燃料。（HOI4：Oil Production）',effects:{res:{oil:150}}}]},{name:'外交与扩张',nodes:[{id:'sov_pact',name:'苏德互不侵犯条约',icon:'📜',days:10,req:[],desc:'与德国签署互不侵犯条约，争取宝贵的备战时间。（HOI4：Molotov-Ribbentrop Pact）',effects:{pact:'germany',rel:{t:'germany',d:30}}},{id:'sov_neutral',name:'苏日中立条约',icon:'🕊️',days:10,req:['sov_pact'],desc:'与日本签订中立条约，稳住远东。（HOI4：Soviet-Japanese Neutrality Pact）',effects:{pact:'japan',rel:{t:'japan',d:20}}},{id:'sov_baltic',name:'收复波罗的海',icon:'🧩',days:14,req:['sov_neutral'],desc:'依据秘密议定书，合并立陶宛、拉脱维亚与爱沙尼亚。（HOI4：Secure the Baltics）',effects:{annex:['lithuania','latvia','estonia'],buff:{ws:5}},need:{year:1940}},{id:'sov_winter',name:'冬季战争',icon:'❄️',days:14,req:['sov_baltic'],desc:'卡累利阿地峡的炮声：对芬兰宣战，索取边境领土。（HOI4：Secure Finland / Winter War）',effects:{war:'finland',buff:{atk:5}},need:{year:1939},go:true},{id:'sov_bessarabia',name:'收复比萨拉比亚',icon:'🌾',days:14,req:['sov_baltic'],desc:'向罗马尼亚提出领土要求，夺回比萨拉比亚。（HOI4：Claim on Bessarabia）',effects:{war:'romania',buff:{atk:5}},need:{year:1940}}]},{name:'红军建设',nodes:[{id:'sov_deep',name:'大纵深作战理论',icon:'🛡️',days:14,req:['sov_5year'],desc:'大纵深防御与进攻理论，配合广袤国土实施弹性防御。（HOI4：Deep Battle）',effects:{buff:{def:15},res:{man:50}}},{id:'sov_greatp',name:'伟大卫国战争',icon:'⭐',days:14,req:['sov_deep'],desc:'遭到德国入侵后全民动员，祖国母亲在召唤！（HOI4：The Fatherland Calls）',effects:{buff:{def:10,atk:10,ws:15}},need:{year:1940,warFirst:'germany'}},{id:'sov_counter',name:'库尔斯克会战',icon:'💥',days:21,req:['sov_greatp'],desc:'史上最大坦克会战：普罗霍罗夫卡的钢铁碰撞。（HOI4：Kursk）',effects:{buff:{atk:15,def:10}}},{id:'sov_bagration',name:'巴格拉季昂行动',icon:'🔨',days:21,req:['sov_counter'],desc:'粉碎德军中央集团军群，收复白俄罗斯。（HOI4：Bagration）',effects:{buff:{atk:20},res:{man:60}}},{id:'sov_berlin',name:'攻克柏林',icon:'🏰',days:21,req:['sov_bagration'],desc:'红旗插上国会大厦，把战争推向终点。（HOI4：Fall of Berlin）',effects:{buff:{atk:20,ws:10}}}]},{name:'装甲与空军',nodes:[{id:'sov_tankograd',name:'坦克服厂',icon:'⚙️',days:14,req:['sov_5year'],desc:'乌拉尔的坦克生产线昼夜不停。（HOI4：Tankograd）',effects:{buff:{prod:10},fac:{mil:2}}},{id:'sov_t34',name:'T-34中型坦克',icon:'🚜',days:14,req:['sov_tankograd'],desc:'倾斜装甲加76炮：性价比之王，卫国战争的支柱。（HOI4：T-34）',effects:{buff:{atk:15}}},{id:'sov_katuysha',name:'喀秋莎火箭炮',icon:'🎵',days:14,req:['sov_t34'],desc:'斯大林风琴的怒吼覆盖敌军阵地。（HOI4：Katyusha）',effects:{buff:{atk:10}}},{id:'sov_guard',name:'近卫军制度',icon:'🎖️',days:14,req:['sov_katuysha'],desc:'授予精锐部队近卫荣誉称号，士气如虹。（HOI4：Guards）',effects:{buff:{atk:10,ws:10}}},{id:'sov_air',name:'空军扩建',icon:'✈️',days:14,req:['sov_5year'],desc:'扩建航空工业与空军部队，争夺制空权。（HOI4：Expand the Aircraft Industry）',effects:{buff:{atk:10}}}]}]},japan:{name:'日本国策树 · 八纮一宇（钢铁雄心4）',branches:[{name:'中国事变',nodes:[{id:'jap_marco',name:'卢沟桥事变',icon:'🌉',days:10,req:[],desc:'宛平城外的枪声，全面侵华战争爆发。（HOI4：China Incident / Marco Polo Bridge）',effects:{war:'china',buff:{atk:10}},need:{year:1937},go:true},{id:'jap_three',name:'以战养战',icon:'💸',days:14,req:['jap_marco'],desc:'在占领区疯狂掠夺资源，让战争自我造血。（HOI4：Exploit the Occupied Territories）',effects:{buff:{prod:15},res:{steel:100,oil:50}}},{id:'jap_nanking',name:'以华制华 · 汪伪政府',icon:'🎭',days:14,req:['jap_three'],desc:'扶植南京伪国民政府，以华制华。（HOI4：Reorganized National Government）',effects:{buff:{prod:15}}},{id:'jap_spear',name:'刺刀突击',icon:'🗡️',days:14,req:['jap_three'],desc:'白刃战与精神注入，强化步兵突击。（HOI4：Infantry Offensives）',effects:{buff:{atk:15,ws:10}}},{id:'jap_manchukuo',name:'满洲国五年计划',icon:'🏭',days:14,req:['jap_marco'],desc:'在满洲国推行工业五年计划，建设帝国经济圈。（HOI4：Manchuria Five Year Plan）',effects:{res:{steel:80},fac:{mil:1}}}]},{name:'政治与军部',nodes:[{id:'jap_purge',name:'肃清皇道派',icon:'🗡️',days:14,req:[],desc:'二二六事件后清洗皇道派，统制派掌握军部。（HOI4：Purge the Kodoha Faction）',effects:{buff:{stab:10}}},{id:'jap_military',name:'军部大臣现役武官制',icon:'🎩',days:14,req:['jap_purge'],desc:'恢复现役武官制，军部得以左右内阁。（HOI4：Military Ministers\' System）',effects:{buff:{atk:5,stab:5}}},{id:'jap_neworder',name:'新秩序运动',icon:'📯',days:14,req:['jap_military'],desc:'推进国内总动员体制，为总体战奠基。（HOI4：New Order Movement）',effects:{buff:{stab:10}}},{id:'jap_axis',name:'三国同盟条约',icon:'⚫',days:10,req:['jap_marco'],desc:'与德意缔结三国同盟，轴心国阵营正式成型。（HOI4：Tripartite Pact）',effects:{rel:{t:'germany',d:40},buff:{stab:5}}}]},{name:'南进政策',nodes:[{id:'jap_nomonhan',name:'诺门罕停战',icon:'🐫',days:10,req:[],desc:'对苏联保持中立，集中全力南进。（HOI4：Soviet-Japanese Neutrality Pact）',effects:{pact:'ussr',rel:{t:'ussr',d:20}}},{id:'jap_indochina',name:'进驻印度支那',icon:'🌴',days:14,req:['jap_nomonhan'],desc:'进驻法属印度支那，攫取东南亚资源。（HOI4：Occupy Indochina）',effects:{res:{oil:100,steel:60}}},{id:'jap_south',name:'南进政策 · 南方作战',icon:'🗺️',days:21,req:['jap_indochina'],desc:'夺取东南亚资源地带，对美英开战！（HOI4：Strike the Southern Road）',effects:{war:'usa',war2:'uk',buff:{atk:10}},need:{year:1941}},{id:'jap_zuharu',name:'偷袭珍珠港',icon:'✈️',days:14,req:['jap_south'],desc:'虎！虎！虎！重创美国太平洋舰队。（HOI4：Pearl Harbor）',effects:{buff:{atk:20,ws:10}}},{id:'jap_malaya',name:'马来亚登陆',icon:'🌏',days:14,req:['jap_zuharu'],desc:'沿马来半岛快速南下，直取新加坡。（HOI4：Malaya）',effects:{buff:{atk:10}}}]},{name:'联合舰队',nodes:[{id:'jap_fleet',name:'八八舰队',icon:'⚓',days:14,req:[],desc:'建造世界第三强大的海军舰队。（HOI4：Fleet Expansion）',effects:{res:{steel:80}}},{id:'jap_carrier',name:'航母机动部队',icon:'🛩️',days:21,req:['jap_fleet'],desc:'南云忠一的航母打击群成型，舰载机称雄太平洋。（HOI4：Kido Butai）',effects:{buff:{prod:15}}},{id:'jap_yamato',name:'大和号战列舰',icon:'🚢',days:21,req:['jap_carrier'],desc:'史上最大战列舰下水，巨舰大炮主义的巅峰。（HOI4：Yamato Class）',effects:{buff:{def:10},res:{steel:120}}},{id:'jap_zero',name:'零式战斗机',icon:'✈️',days:14,req:['jap_carrier'],desc:'机动性冠绝太平洋的舰载机。（HOI4：Zero）',effects:{buff:{atk:15}}},{id:'jap_kamikaze',name:'神风特攻',icon:'💥',days:14,req:['jap_zuharu'],desc:'一机换一舰的绝望突击，战支虽损但攻击凌厉。（HOI4：Kamikaze）',effects:{buff:{atk:20,ws:-5}}}]},{name:'北进论',nodes:[{id:'jap_kantokuen',name:'关特演 · 窥视西伯利亚',icon:'🐻',days:14,req:['jap_nomonhan'],desc:'关东军特别演习，为可能的对苏作战做准备。（HOI4：Kantokuen）',effects:{buff:{atk:10},res:{man:40}}},{id:'jap_siberia',name:'北进攻苏',icon:'❄️',days:21,req:['jap_kantokuen'],desc:'放弃南下，转而北进取西伯利亚。（HOI4：Pre-emptive War / Hokushin-ron）',effects:{war:'ussr',buff:{atk:10}},need:{year:1941}}]}]},italy:{name:'意大利国策树 · 新罗马帝国（钢铁雄心4）',branches:[{name:'复兴罗马',nodes:[{id:'ita_ethiopia',name:'侵略埃塞俄比亚',icon:'🛡️',days:10,req:[],desc:'为洗刷阿杜瓦之耻，出兵东非，战争支持高涨。（HOI4：Ethiopia）',effects:{war:'ethiopia',buff:{atk:10,ws:10}},go:true},{id:'ita_spain',name:'武装干涉西班牙',icon:'🇪🇸',days:14,req:['ita_ethiopia'],desc:'派遣军团援助佛朗哥，在西班牙内战中锻炼部队。（HOI4：Spanish Civil War）',effects:{buff:{atk:5,ws:5}}},{id:'ita_albania',name:'吞并阿尔巴尼亚',icon:'🗺️',days:10,req:['ita_spain'],desc:'控制亚得里亚海东岸，和平吞并阿尔巴尼亚。（HOI4：Albanian Occupation）',effects:{annex:'albania',res:{steel:40}},need:{year:1939},go:true},{id:'ita_greece',name:'进攻希腊',icon:'⚔️',days:14,req:['ita_albania'],desc:'墨索里尼的"平行战争"：向希腊宣战。（HOI4：War with Greece）',effects:{war:'greece',buff:{atk:10}},need:{year:1940},go:true},{id:'ita_egypt',name:'北非攻势',icon:'🏜️',days:14,req:['ita_greece'],desc:'从利比亚向东推进，争夺苏伊士与北非。（HOI4：North Africa）',effects:{war:'egypt',buff:{atk:10}},need:{year:1940}}]},{name:'法西斯体制',nodes:[{id:'ita_march',name:'向罗马进军',icon:'⚫',days:14,req:[],desc:'黑衫军进军罗马，法西斯党夺取政权。（HOI4：March on Rome）',effects:{buff:{stab:10}}},{id:'ita_blackshirt',name:'巩固黑衫军',icon:'🎖️',days:14,req:['ita_march'],desc:'整编黑衫军，强化党内纪律与动员力。（HOI4：Blackshirt Loyalty）',effects:{buff:{atk:5,stab:5}}},{id:'ita_axis',name:'罗马—柏林轴心',icon:'🤝',days:10,req:[],desc:'墨索里尼与希特勒结盟，与德国关系大幅改善。（HOI4：Rome-Berlin Axis）',effects:{rel:{t:'germany',d:50},buff:{stab:5}}},{id:'ita_pactsteel',name:'钢铁条约',icon:'⚙️',days:10,req:['ita_axis'],desc:'德意军事同盟正式化，产能与战争支持提升。（HOI4：Pact of Steel）',effects:{buff:{prod:10,ws:5}}}]},{name:'罗马海军',nodes:[{id:'ita_littorio',name:'利托里奥级战列舰',icon:'⚓',days:14,req:[],desc:'建造现代化的利托里奥级战列舰。（HOI4：Littorio Class）',effects:{buff:{prod:10},res:{steel:80}}},{id:'ita_mare',name:'我们的海 · Mare Nostrum',icon:'🌊',days:21,req:['ita_littorio'],desc:'制霸地中海，恢复罗马帝国的荣光。（HOI4：Mare Nostrum）',effects:{buff:{atk:10,def:10}}},{id:'ita_regia',name:'皇家海军扩建',icon:'🚢',days:14,req:['ita_littorio'],desc:'扩建意大利皇家海军舰队。（HOI4：Naval Expansion）',effects:{fac:{mil:2}}}]},{name:'世界大战',nodes:[{id:'ita_war',name:'对法宣战',icon:'⚔️',days:14,req:['ita_pactsteel'],desc:'趁法国崩溃之际参战，分一杯羹。（HOI4：War with France）',effects:{war:'france',buff:{atk:10}},need:{year:1940}},{id:'ita_uk',name:'对英宣战',icon:'🇬🇧',days:14,req:['ita_war'],desc:'跟随德国对英国开战。（HOI4：War with the UK）',effects:{war:'uk',buff:{atk:10}},need:{year:1940}},{id:'ita_ussr',name:'反斯大林主义远征',icon:'❄️',days:21,req:['ita_pactsteel'],desc:'向东线派兵，参与对苏联的战争。（HOI4：The Fight Against Stalinism）',effects:{war:'ussr',buff:{atk:10}},need:{year:1941}}]}]},france:{name:'法国国策树 · 共和国的抉择（钢铁雄心4）',branches:[{name:'国防建设',nodes:[{id:'fra_maginot',name:'马奇诺防线',icon:'🏰',days:14,req:[],desc:'沿东部边境修筑铜墙铁壁般的防御工事。（HOI4：Maginot Line）',effects:{buff:{def:20}}},{id:'fra_mobilize',name:'总动员',icon:'📢',days:14,req:['fra_maginot'],desc:'全民皆兵，扩充后备役兵力。（HOI4：National Mobilization）',effects:{buff:{def:10},res:{man:50}}},{id:'fra_rearm',name:'重整军备',icon:'🔧',days:14,req:['fra_maginot'],desc:'加快军队现代化与装备更新。（HOI4：Begin Rearmament）',effects:{fac:{mil:2},buff:{atk:5}}},{id:'fra_air',name:'航空工业改组',icon:'✈️',days:14,req:['fra_rearm'],desc:'重组航空工业，追赶列强的空军差距。（HOI4：Reorganize the Aviation Industry）',effects:{buff:{atk:10}}}]},{name:'政治抉择',nodes:[{id:'fra_appease',name:'绥靖政策',icon:'🤝',days:10,req:[],desc:'对德妥协退让，换取虚假的和平。（HOI4：Appeasement）',effects:{rel:{t:'germany',d:30},buff:{stab:5}}},{id:'fra_front',name:'人民阵线',icon:'✊',days:14,req:[],desc:'左翼联合执政，推动社会改革与劳工权益。（HOI4：Popular Front）',effects:{buff:{stab:10,prod:5}}},{id:'fra_resist',name:'宁死不降',icon:'🇫🇷',days:14,req:[],desc:'一战老兵的血性：一旦遭到入侵就全民抵抗，绝不屈服。（HOI4：No Further Humiliations）',effects:{buff:{def:15,ws:10}},need:{warFirst:'germany'}},{id:'fra_british',name:'英法协约',icon:'🤝',days:14,req:['fra_appease'],desc:'拉近与英国的关系，构建共同防线。（HOI4：Entente with Britain）',effects:{rel:{t:'uk',d:30}}}]},{name:'帝国与殖民',nodes:[{id:'fra_colonies',name:'开发殖民地',icon:'🌍',days:14,req:[],desc:'开发广阔的海外殖民地，动员其人力与资源。（HOI4：Develop the Colonies）',effects:{res:{steel:100,oil:50}}},{id:'fra_empire',name:'帝国整合',icon:'🏭',days:14,req:['fra_colonies'],desc:'整合帝国经济，提升整体产能。（HOI4：Global Integration）',effects:{fac:{civ:2},buff:{prod:10}}},{id:'fra_suez',name:'拓展苏伊士',icon:'🚢',days:14,req:['fra_empire'],desc:'巩固在中东与苏伊士运河的影响力，保障东方航路。（HOI4：Expand to the Suez）',effects:{buff:{prod:10},res:{oil:100}},need:{year:1939}}]},{name:'自由法国',nodes:[{id:'fra_dunkirk',name:'敦刻尔克大撤退',icon:'🚢',days:10,req:['fra_resist'],desc:'发电机行动：数十万军队撤往英国，保存有生力量。（HOI4：Dunkirk）',effects:{buff:{def:10}}},{id:'fra_resistance',name:'抵抗运动',icon:'✊',days:14,req:['fra_dunkirk'],desc:'地下游击网络骚扰占领军。（HOI4：Resistance）',effects:{buff:{def:10,prod:10}}},{id:'fra_normandy',name:'跟随霸王行动',icon:'🌊',days:21,req:['fra_resistance'],desc:'自由法国随盟军重返欧陆，解放祖国。（HOI4：Overlord）',effects:{buff:{atk:15,ws:10}},need:{year:1944}}]}]},uk:{name:'英国国策树 · 日不落的黄昏（钢铁雄心4）',branches:[{name:'至暗时刻',nodes:[{id:'uk_appease',name:'绥靖政策',icon:'☂️',days:10,req:[],desc:'"一代人的和平"：与德国周旋，争取备战时间。（HOI4：Appeasement）',effects:{rel:{t:'germany',d:20},buff:{stab:5}}},{id:'uk_churchill',name:'丘吉尔上台',icon:'🎩',days:10,req:[],desc:'"我们将战斗到底！"战争支持大幅高涨。（HOI4：Churchill）',effects:{buff:{ws:20,stab:5}}},{id:'uk_dunkirk',name:'敦刻尔克精神',icon:'🚢',days:14,req:['uk_churchill'],desc:'撤退不是失败：保全的军队成为反攻的火种。（HOI4：Dunkirk）',effects:{buff:{def:15}}},{id:'uk_home',name:'本土防御',icon:'🛡️',days:14,req:['uk_churchill'],desc:'完善本土防御体系，准备抵御入侵。（HOI4：Home Defence）',effects:{buff:{def:10}}},{id:'uk_gasmask',name:'发放防毒面具',icon:'😷',days:14,req:['uk_home'],desc:'为平民与军队配发防毒面具。（HOI4：Issue Gasmasks）',effects:{res:{man:40}}},{id:'uk_overlord',name:'霸王行动',icon:'🌊',days:21,req:['uk_dunkirk'],desc:'诺曼底登陆，反攻欧陆！（HOI4：Operation Overlord）',effects:{war:'germany',buff:{atk:20}},need:{year:1944},go:true}]},{name:'皇家空军',nodes:[{id:'uk_radar',name:'本土链雷达',icon:'📡',days:10,req:[],desc:'道丁系统预警网络，构成不列颠的空防神经。（HOI4：Chain Home Radar）',effects:{buff:{def:10}}},{id:'uk_spitfire',name:'喷火战斗机',icon:'✈️',days:14,req:['uk_radar'],desc:'喷火与飓风，是不列颠空战的利爪。（HOI4：Spitfire）',effects:{buff:{prod:15}}},{id:'uk_battle',name:'不列颠空战',icon:'🛡️',days:14,req:['uk_spitfire'],desc:'"从未有如此多的人，从如此少的人那里得到如此多。"（HOI4：Battle of Britain）',effects:{buff:{def:15,ws:10}}},{id:'uk_bomber',name:'战略轰炸司令部',icon:'💥',days:21,req:['uk_battle'],desc:'千机轰炸德意志腹地，打击其工业与士气。（HOI4：Bomber Command）',effects:{buff:{atk:15}}}]},{name:'帝国与全球战场',nodes:[{id:'uk_guarantee',name:'对波兰安全保证',icon:'🛡️',days:10,req:[],desc:'1939年：承诺保护波兰独立，德国进攻时自动参战。（HOI4：Guarantee Poland）',effects:{buff:{stab:5}}},{id:'uk_desert',name:'北非战役',icon:'🏜️',days:14,req:['uk_guarantee'],desc:'韦维尔与蒙哥马利鏖战利比亚沙漠。（HOI4：Desert War）',effects:{buff:{atk:10}}},{id:'uk_elalamein',name:'阿拉曼战役',icon:'⚡',days:14,req:['uk_desert'],desc:'蒙哥马利的大捷，把德意联军逐出埃及。（HOI4：El Alamein）',effects:{buff:{atk:15,ws:10}}},{id:'uk_burma',name:'缅甸远征军',icon:'🌿',days:14,req:['uk_desert'],desc:'与日军在丛林战场周旋，保卫印度。（HOI4：Burma）',effects:{buff:{atk:10},res:{man:40}}},{id:'uk_empire',name:'强化帝国',icon:'🌍',days:14,req:[],desc:'动员帝国的资源与人力，巩固全球殖民体系。（HOI4：Reinforce the Empire）',effects:{fac:{civ:2},res:{steel:80}}},{id:'uk_rearm',name:'全面重整军备',icon:'🔧',days:14,req:['uk_empire'],desc:'扩充三军军备，为长期战争做准备。（HOI4：General Rearmament）',effects:{fac:{mil:2}}},{id:'uk_atlantic',name:'大西洋海战',icon:'🌊',days:14,req:['uk_rearm'],desc:'保卫跨洋补给线，对抗德国潜艇绞索。（HOI4：Battle of the Atlantic）',effects:{buff:{def:10},res:{steel:60}}}]}]},usa:{name:'美国国策树 · 民主兵工厂（钢铁雄心4）',branches:[{name:'孤立与参战',nodes:[{id:'us_isolation',name:'孤立主义',icon:'🛋️',days:10,req:[],desc:'远离欧洲战争：稳定上升，但战争支持低迷。（HOI4：America First / Neutrality Act）',effects:{buff:{stab:10,ws:-10}}},{id:'us_lendlease',name:'租借法案',icon:'📦',days:14,req:['us_isolation'],desc:'民主兵工厂开动，向盟国输送海量物资。（HOI4：Lend-Lease Act）',effects:{buff:{prod:25}}},{id:'us_arsenal',name:'民主兵工厂',icon:'🏭',days:14,req:['us_lendlease'],desc:'全面动员工业产能，成为盟国的兵工厂。（HOI4：Arsenal of Democracy）',effects:{fac:{mil:2},buff:{prod:15}}},{id:'us_day',name:'国耻日 · 珍珠港',icon:'🔥',days:14,req:['us_lendlease'],desc:'珍珠港的浓烟唤醒巨人：对日宣战！（HOI4：Day of Infamy / Pearl Harbor）',effects:{war:'japan',buff:{ws:30,atk:15}},need:{year:1941},go:true},{id:'us_normandy',name:'诺曼底登陆',icon:'🚢',days:21,req:['us_day'],desc:'霸王行动：开辟欧洲第二战场，对德宣战。（HOI4：Operation Overlord）',effects:{war:'germany',buff:{atk:20}},need:{year:1944},go:true}]},{name:'工业巨人',nodes:[{id:'us_industry',name:'工业巨人觉醒',icon:'🏭',days:14,req:[],desc:'自由企业的战争动员，工厂遍地开花。（HOI4：Industrial Mobilization）',effects:{fac:{civ:3,mil:2}}},{id:'us_liberty',name:'自由轮下饺子',icon:'🚢',days:14,req:['us_industry'],desc:'霍夫曼的预制件流水线：一天一艘船。（HOI4：Liberty Ships）',effects:{buff:{prod:20}}},{id:'us_manhattan',name:'曼哈顿计划',icon:'☢️',days:30,req:['us_industry'],desc:'绝密的核武器工程。（HOI4：Manhattan Project）',effects:{buff:{atk:10},res:{cash:300}}},{id:'us_nuke',name:'三位一体核试验',icon:'💥',days:21,req:['us_manhattan'],desc:'"我现在成了死神，世界的毁灭者。"（HOI4：Trinity）',effects:{buff:{atk:20},res:{cash:200}}}]},{name:'太平洋战争',nodes:[{id:'us_midway',name:'中途岛海战',icon:'🌀',days:14,req:['us_day'],desc:'AF的伏击：击沉日本四艘主力航母。（HOI4：Midway）',effects:{buff:{atk:15}}},{id:'us_island',name:'跳岛战术',icon:'🏝️',days:14,req:['us_midway'],desc:'越过一个岛，轰炸下一个岛，逐步推进。（HOI4：Island Hopping）',effects:{buff:{atk:10,prod:10}}},{id:'us_iam',name:'重返菲律宾',icon:'🎖️',days:21,req:['us_island'],desc:'"我回来了！"麦克阿瑟涉水上岸。（HOI4：I Shall Return）',effects:{buff:{atk:15,ws:10}}},{id:'us_navyact',name:'两洋海军法案',icon:'⚓',days:14,req:['us_arsenal'],desc:'同时建设大西洋与太平洋舰队，打造双洋海军。（HOI4：Two Ocean Navy Act）',effects:{fac:{mil:2},res:{steel:100}}}]}]},poland:{name:'波兰国策树 · 波兰永不亡（钢铁雄心4）',branches:[{name:'求存图强',nodes:[{id:'pol_alliance',name:'英波同盟',icon:'🤝',days:10,req:[],desc:'获得英国的安全保证，为独立寻求靠山。（HOI4：Alliance with Britain）',effects:{rel:{t:'uk',d:40},buff:{stab:10}}},{id:'pol_mobilize',name:'总动员令',icon:'📢',days:10,req:['pol_alliance'],desc:'一切为了保卫共和国！扩充兵力与战备。（HOI4：Mobilization）',effects:{buff:{def:15,ws:10},res:{man:40}}},{id:'pol_bear',name:'熊之准备',icon:'🐻',days:14,req:['pol_mobilize'],desc:'预判德国的进攻计划，加强边境防御。（HOI4：Preparation）',effects:{buff:{def:10}}},{id:'pol_uprising',name:'华沙起义',icon:'✊',days:14,req:['pol_bear'],desc:'华沙军民悲壮的抵抗，宁死不屈。（HOI4：Warsaw Uprising）',effects:{buff:{def:15,ws:10}}},{id:'pol_exile',name:'流亡政府',icon:'🛫',days:10,req:['pol_uprising'],desc:'政府流亡伦敦，永不承认国家的灭亡。（HOI4：Government in Exile）',effects:{buff:{stab:10,def:10}}}]},{name:'外交纵横',nodes:[{id:'pol_guarantee',name:'波罗的海安全',icon:'🛡️',days:14,req:['pol_alliance'],desc:'联合波罗的海国家，构建东部安全屏障。（HOI4：Baltic Security）',effects:{rel:{t:'lithuania',d:30},buff:{stab:5}}},{id:'pol_czech',name:'保护捷克斯洛伐克',icon:'🤝',days:14,req:['pol_guarantee'],desc:'与捷克斯洛伐克结盟，共同抵制侵略。（HOI4：Protect Czechoslovakia）',effects:{rel:{t:'czechoslovakia',d:30}}},{id:'pol_romania',name:'邀请罗马尼亚',icon:'📜',days:14,req:['pol_guarantee'],desc:'拉拢罗马尼亚加入地区同盟。（HOI4：Morges Pact）',effects:{rel:{t:'romania',d:30}}}]},{name:'军工建设',nodes:[{id:'pol_industry',name:'工业化',icon:'🏭',days:14,req:[],desc:'在国家东部建设新的工业基地。（HOI4：Industrialization）',effects:{fac:{civ:2}}},{id:'pol_army',name:'军队现代化',icon:'🎖️',days:14,req:['pol_industry'],desc:'更新装备与编制，提升军队战斗力。（HOI4：Modernize the Army）',effects:{fac:{mil:2},buff:{atk:10}}},{id:'pol_cavalry',name:'骑兵传统',icon:'🐎',days:14,req:['pol_army'],desc:'发扬波兰骑兵（乌兰）传统，打造精锐机动部队。（HOI4：Uhlans）',effects:{buff:{atk:10}}}]}]}};
-
+const FOCUS_TREES = {germany:{name:'德国国策树 · 第三帝国的崛起（钢铁雄心4）',branches:[{name:'政治与对外政策',nodes:[{id:'ger_rhine',name:'重新军事化莱茵兰',icon:'🚩',days:10,req:[],desc:'撕毁《凡尔赛条约》与《洛迦诺公约》，德军开进莱茵兰非军事区。西方列强只提出了口头抗议。（HOI4：Remilitarize the Rhineland）',effects:{buff:{ws:10,stab:5}}},{id:'ger_anschluss',name:'德奥合并',icon:'🇦🇹',days:14,req:['ger_rhine'],desc:'兵不血刃合并奥地利，迈出建立大德意志的第一步。（HOI4：Anschluss）',effects:{annex:'austria',buff:{ws:5}},need:{year:1938}},{id:'ger_munich',name:'索取苏台德区 · 慕尼黑协定',icon:'📋',days:14,req:['ger_anschluss'],desc:'以苏台德问题为借口，在慕尼黑会议上迫使其余国家让步，吞并捷克斯洛伐克。（HOI4：Demand Sudetenland / Fate of Czechoslovakia）',effects:{annex:'czechoslovakia',buff:{ws:5},res:{steel:80,equipment:60}},need:{year:1938}},{id:'ger_axis',name:'建立罗马—柏林轴心',icon:'⚫',days:14,req:['ger_munich'],desc:'与意大利结成轴心同盟，欧洲两大法西斯政权走到一起。（HOI4：Form the Rome-Berlin Axis）',effects:{rel:{t:'italy',d:40}}},{id:'ger_anti_comintern',name:'反共产国际协定',icon:'🤝',days:14,req:['ger_axis'],desc:'与日本签署反共产国际协定，为三国同盟铺路。（HOI4：Anti-Comintern Pact）',effects:{rel:{t:'japan',d:30}}},{id:'ger_danzig',name:'但泽或战争',icon:'⚔️',days:10,req:['ger_munich'],desc:'向波兰发出最后通牒：交出但泽与走廊，否则开战。（HOI4：Danzig or War）',effects:{war:'poland',buff:{atk:10}},need:{year:1939},go:true},{id:'ger_west',name:'西线攻势 · 绕过马奇诺',icon:'🗺️',days:21,req:['ger_danzig'],desc:'取道低地国家绕过马奇诺防线，闪击法国与荷兰。（HOI4：Around Maginot / War with France）',effects:{war:'france',war2:'netherlands',buff:{atk:10}},need:{year:1940},go:true},{id:'ger_pact',name:'苏德互不侵犯条约',icon:'📜',days:10,req:[],desc:'与斯大林签署互不侵犯条约，秘密划分东欧势力范围，确保东方暂时安全。（HOI4：Molotov-Ribbentrop Pact）',effects:{pact:'ussr',rel:{t:'ussr',d:30}}},{id:'ger_barbarossa',name:'巴巴罗萨行动',icon:'🦅',days:21,req:['ger_pact'],desc:'撕毁条约，三路大军闪击苏联！这是决定欧洲命运的攻势。（HOI4：War with the USSR / Operation Barbarossa）',effects:{war:'ussr',buff:{atk:25,ws:10}},need:{year:1941,warFirst:'poland'},go:true},{id:'ger_ostland',name:'东方总督辖区',icon:'🏚️',days:14,req:['ger_barbarossa'],desc:'在占领区实施总督统治，系统性榨取东方的战争资源。（HOI4：Reichskommissariat）',effects:{buff:{prod:20},res:{steel:100}}}]},{name:'工业与经济',nodes:[{id:'ger_4year',name:'四年计划',icon:'🏭',days:14,req:[],desc:'戈林主导的重工业化冲刺，以自给自足为目标扩建民用工厂。（HOI4：The Four-Year Plan）',effects:{fac:{civ:3}}},{id:'ger_autarky',name:'自给自足运动',icon:'⛏️',days:14,req:['ger_4year'],desc:'减少对外国原料的依赖，扩建合成材料产能。（HOI4：Autarky Efforts）',effects:{res:{steel:80}}},{id:'ger_fuel',name:'煤炭液化 · 合成燃料',icon:'⛽',days:14,req:['ger_autarky'],desc:'煤变油！摆脱对进口石油的依赖，为机械化战争供血。（HOI4：Coal Liquefaction）',effects:{res:{oil:150}}},{id:'ger_rearm',name:'加速重整军备',icon:'🔧',days:14,req:['ger_4year'],desc:'全面加速军备生产，扩建军工厂。（HOI4：Accelerate the Rearmament Program）',effects:{fac:{mil:2}}},{id:'ger_totwar',name:'总体战',icon:'⚒️',days:21,req:['ger_fuel','ger_rearm'],desc:'施佩尔统筹战时经济，产能全面动员。（HOI4：Totaler Krieg）',effects:{buff:{prod:30},fac:{mil:3}}}]},{name:'陆军建设',nodes:[{id:'ger_panzer',name:'采纳新装甲学说',icon:'⚙️',days:14,req:[],desc:'古德里安的闪击战理论：以装甲集群实施纵深突破。（HOI4：Adopt New Panzer Doctrine）',effects:{buff:{atk:15}}},{id:'ger_instill',name:'灌输任务式战术',icon:'📡',days:14,req:['ger_panzer'],desc:'Auftragstaktik：下级指挥官独立决断，体现在灵活进攻上。（HOI4：Instill Auftragstaktik）',effects:{buff:{atk:10}}},{id:'ger_afrikakorps',name:'组建非洲军团',icon:'🏜️',days:14,req:['ger_instill'],desc:'隆美尔远征北非，组建机动的非洲军团。（HOI4：Establish the Afrikakorps）',effects:{buff:{atk:10}}},{id:'ger_panzergrenadier',name:'装甲掷弹兵',icon:'🛡️',days:14,req:['ger_instill'],desc:'机械化步兵协同坦克突击，组建精锐装甲掷弹兵师。（HOI4：Panzergrenadier）',effects:{buff:{atk:10},fac:{mil:1}}},{id:'ger_westwall',name:'齐格菲防线 · 保卫祖国',icon:'🧱',days:14,req:['ger_rhine'],desc:'西部边境的钢筋混凝土堡垒群，加固防守。（HOI4：Fortify the Vaterland / Westwall）',effects:{buff:{def:15}}},{id:'ger_desert',name:'沙漠战争经验',icon:'🌵',days:14,req:['ger_west'],desc:'北非沙漠作战积累了宝贵经验，进一步磨炼战术。（HOI4：Desert Warfare）',effects:{buff:{atk:10}}}]},{name:'空军建设',nodes:[{id:'ger_sealion',name:'海狮计划',icon:'🦁',days:21,req:['ger_west'],desc:'横渡英吉利海峡登陆不列颠，夺取西线最后的桥头堡。（HOI4：Operation Sea Lion）',effects:{war:'uk',buff:{atk:15,ws:10}},need:{year:1940}},{id:'ger_blitz',name:'不列颠空战',icon:'✈️',days:14,req:['ger_sealion'],desc:'戈林的鹰日行动：以大规模空袭夺取制空权。（HOI4：Battle of Britain）',effects:{buff:{atk:15}}},{id:'ger_stuka',name:'斯图卡俯冲轰炸机',icon:'🎯',days:14,req:['ger_blitz'],desc:'斯图卡尖啸着俯冲，为地面部队提供精确支援。（HOI4：Dive Bombers）',effects:{buff:{atk:10}}},{id:'ger_v2',name:'V2火箭工程',icon:'🚀',days:21,req:['ger_stuka'],desc:'复仇武器：世界第一枚远程弹道导弹投入实战。（HOI4：Rocketry Innovations）',effects:{buff:{atk:20},res:{cash:200}}},{id:'ger_jets',name:'Me-262喷气式战机',icon:'💨',days:21,req:['ger_v2'],desc:'跨越时代的喷气式空战革命。（HOI4：Jet Propulsion）',effects:{buff:{atk:15,def:10}}}]},{name:'海军建设',nodes:[{id:'ger_trade',name:'海上破交战',icon:'🌊',days:14,req:[],desc:'以袭击盟国商船航线为核心的海军战略。（HOI4：Trade Interdiction）',effects:{buff:{prod:10}}},{id:'ger_wolf',name:'狼群战术',icon:'🐺',days:14,req:['ger_trade'],desc:'邓尼茨的U艇绞索：集群潜艇封锁英国海运命脉。（HOI4：Wolfpack Tactics）',effects:{buff:{prod:15},res:{steel:60}}},{id:'ger_uboat',name:'U艇部队扩建',icon:'🚢',days:14,req:['ger_wolf'],desc:'大规模建造潜艇，扩大狼群规模。（HOI4：U-Boat Efforts）',effects:{fac:{mil:2}}}]},{name:'过渡国策 · 党内整合',nodes:[{id:'ger_t_gleich',name:'一体化运动',icon:'🔓',days:7,req:[],desc:'（HOI4：Gleichschaltung）本作没有对应的政治机制，此国策保留为过渡：必须先完成它才能解锁后续国策。',transition:true,effects:{}},{id:'ger_t_kdf',name:'力量来自欢乐',icon:'🔓',days:7,req:['ger_t_gleich'],desc:'（HOI4：Kraft durch Freude）本作没有对应的政治机制，此国策保留为过渡：必须先完成它才能解锁后续国策。',transition:true,effects:{}},{id:'ger_t_bank',name:'帝国银行改组',icon:'🔓',days:7,req:['ger_t_kdf'],desc:'（HOI4：Reichsbank）本作没有对应的政治机制，此国策保留为过渡：必须先完成它才能解锁后续国策。',transition:true,effects:{}}]}]},ussr:{name:'苏联国策树 · 社会主义的钢铁洪流（钢铁雄心4）',branches:[{name:'政治与统治',nodes:[{id:'sov_purge',name:'大清洗',icon:'⚖️',days:14,req:[],desc:'肃反运动清洗军官团与旧反对派：权威集中带来进攻锐气，但稳定下降。（HOI4：The Great Purge）',effects:{buff:{atk:10,stab:-10}}},{id:'sov_constitution',name:'斯大林宪法',icon:'📜',days:14,req:['sov_purge'],desc:'颁布新宪法，巩固社会主义体制的合法性。（HOI4：The Stalin Constitution）',effects:{buff:{stab:10}}},{id:'sov_cult',name:'个人崇拜',icon:'⭐',days:14,req:['sov_constitution'],desc:'树立领袖权威，凝聚全民意志。（HOI4：Stalin\'s Cult of Personality）',effects:{buff:{stab:10,ws:5}}},{id:'sov_centralization',name:'集中化与纪律',icon:'🏛️',days:14,req:['sov_purge'],desc:'加强中央计划与党纪，夯实工业动员的制度基础。（HOI4：Centralization and Discipline）',effects:{fac:{civ:2}}}]},{name:'工业建设',nodes:[{id:'sov_5year',name:'五年计划',icon:'🏭',days:21,req:[],desc:'乌拉尔工业大迁徙，在纵深建成完整的军工基地。（HOI4：Finish the Five Year Plan）',effects:{fac:{mil:3,civ:2}}},{id:'sov_heavy',name:'重工业化',icon:'⚙️',days:14,req:['sov_5year'],desc:'优先发展钢铁与机械，奠定重工业骨架。（HOI4：Heavy Industry）',effects:{fac:{mil:2}}},{id:'sov_ural',name:'开发乌拉尔',icon:'⛏️',days:14,req:['sov_5year'],desc:'把工业东撤到乌拉尔山脉后方，远离前线。（HOI4：Develop the Urals）',effects:{res:{steel:100}}},{id:'sov_shift',name:'转向军备生产',icon:'🔧',days:14,req:['sov_heavy'],desc:'工厂全面转产军备，为大战积累装备。（HOI4：Shift to Armaments Production）',effects:{fac:{mil:2}}},{id:'sov_oil',name:'石油工业',icon:'⛽',days:14,req:['sov_ural'],desc:'开发伏尔加—乌拉尔油田，保障机械化战争燃料。（HOI4：Oil Production）',effects:{res:{oil:150}}}]},{name:'外交与扩张',nodes:[{id:'sov_pact',name:'苏德互不侵犯条约',icon:'📜',days:10,req:[],desc:'与德国签署互不侵犯条约，争取宝贵的备战时间。（HOI4：Molotov-Ribbentrop Pact）',effects:{pact:'germany',rel:{t:'germany',d:30}}},{id:'sov_neutral',name:'苏日中立条约',icon:'🕊️',days:10,req:['sov_pact'],desc:'与日本签订中立条约，稳住远东。（HOI4：Soviet-Japanese Neutrality Pact）',effects:{pact:'japan',rel:{t:'japan',d:20}}},{id:'sov_baltic',name:'收复波罗的海',icon:'🧩',days:14,req:['sov_neutral'],desc:'依据秘密议定书，合并立陶宛、拉脱维亚与爱沙尼亚。（HOI4：Secure the Baltics）',effects:{annex:['lithuania','latvia','estonia'],buff:{ws:5}},need:{year:1940}},{id:'sov_winter',name:'冬季战争',icon:'❄️',days:14,req:['sov_baltic'],desc:'卡累利阿地峡的炮声：对芬兰宣战，索取边境领土。（HOI4：Secure Finland / Winter War）',effects:{war:'finland',buff:{atk:5}},need:{year:1939},go:true},{id:'sov_bessarabia',name:'收复比萨拉比亚',icon:'🌾',days:14,req:['sov_baltic'],desc:'向罗马尼亚提出领土要求，夺回比萨拉比亚。（HOI4：Claim on Bessarabia）',effects:{war:'romania',buff:{atk:5}},need:{year:1940}}]},{name:'红军建设',nodes:[{id:'sov_deep',name:'大纵深作战理论',icon:'🛡️',days:14,req:['sov_5year'],desc:'大纵深防御与进攻理论，配合广袤国土实施弹性防御。（HOI4：Deep Battle）',effects:{buff:{def:15},res:{man:50}}},{id:'sov_greatp',name:'伟大卫国战争',icon:'⭐',days:14,req:['sov_deep'],desc:'遭到德国入侵后全民动员，祖国母亲在召唤！（HOI4：The Fatherland Calls）',effects:{buff:{def:10,atk:10,ws:15}},need:{year:1940,warFirst:'germany'}},{id:'sov_counter',name:'库尔斯克会战',icon:'💥',days:21,req:['sov_greatp'],desc:'史上最大坦克会战：普罗霍罗夫卡的钢铁碰撞。（HOI4：Kursk）',effects:{buff:{atk:15,def:10}}},{id:'sov_bagration',name:'巴格拉季昂行动',icon:'🔨',days:21,req:['sov_counter'],desc:'粉碎德军中央集团军群，收复白俄罗斯。（HOI4：Bagration）',effects:{buff:{atk:20},res:{man:60}}},{id:'sov_berlin',name:'攻克柏林',icon:'🏰',days:21,req:['sov_bagration'],desc:'红旗插上国会大厦，把战争推向终点。（HOI4：Fall of Berlin）',effects:{buff:{atk:20,ws:10}}}]},{name:'装甲与空军',nodes:[{id:'sov_tankograd',name:'坦克服厂',icon:'⚙️',days:14,req:['sov_5year'],desc:'乌拉尔的坦克生产线昼夜不停。（HOI4：Tankograd）',effects:{buff:{prod:10},fac:{mil:2}}},{id:'sov_t34',name:'T-34中型坦克',icon:'🚜',days:14,req:['sov_tankograd'],desc:'倾斜装甲加76炮：性价比之王，卫国战争的支柱。（HOI4：T-34）',effects:{buff:{atk:15}}},{id:'sov_katuysha',name:'喀秋莎火箭炮',icon:'🎵',days:14,req:['sov_t34'],desc:'斯大林风琴的怒吼覆盖敌军阵地。（HOI4：Katyusha）',effects:{buff:{atk:10}}},{id:'sov_guard',name:'近卫军制度',icon:'🎖️',days:14,req:['sov_katuysha'],desc:'授予精锐部队近卫荣誉称号，士气如虹。（HOI4：Guards）',effects:{buff:{atk:10,ws:10}}},{id:'sov_air',name:'空军扩建',icon:'✈️',days:14,req:['sov_5year'],desc:'扩建航空工业与空军部队，争夺制空权。（HOI4：Expand the Aircraft Industry）',effects:{buff:{atk:10}}}]},{name:'过渡国策 · 体制巩固',nodes:[{id:'sov_t_one',name:'一国社会主义',icon:'🔓',days:7,req:[],desc:'（HOI4：Socialism in One Country）本作没有对应的政治机制，此国策保留为过渡：必须先完成它才能解锁后续国策。',transition:true,effects:{}},{id:'sov_t_party',name:'党指挥一切',icon:'🔓',days:7,req:['sov_t_one'],desc:'（HOI4：The Party in Power）本作没有对应的政治机制，此国策保留为过渡：必须先完成它才能解锁后续国策。',transition:true,effects:{}},{id:'sov_t_cult2',name:'领袖崇拜深化',icon:'🔓',days:7,req:['sov_t_party'],desc:'（HOI4：Cult of Personality）本作没有对应的政治机制，此国策保留为过渡：必须先完成它才能解锁后续国策。',transition:true,effects:{}}]}]},japan:{name:'日本国策树 · 八纮一宇（钢铁雄心4）',branches:[{name:'中国事变',nodes:[{id:'jap_marco',name:'卢沟桥事变',icon:'🌉',days:10,req:[],desc:'宛平城外的枪声，全面侵华战争爆发。（HOI4：China Incident / Marco Polo Bridge）',effects:{war:'china',buff:{atk:10}},need:{year:1937},go:true},{id:'jap_three',name:'以战养战',icon:'💸',days:14,req:['jap_marco'],desc:'在占领区疯狂掠夺资源，让战争自我造血。（HOI4：Exploit the Occupied Territories）',effects:{buff:{prod:15},res:{steel:100,oil:50}}},{id:'jap_nanking',name:'以华制华 · 汪伪政府',icon:'🎭',days:14,req:['jap_three'],desc:'扶植南京伪国民政府，以华制华。（HOI4：Reorganized National Government）',effects:{buff:{prod:15}}},{id:'jap_spear',name:'刺刀突击',icon:'🗡️',days:14,req:['jap_three'],desc:'白刃战与精神注入，强化步兵突击。（HOI4：Infantry Offensives）',effects:{buff:{atk:15,ws:10}}},{id:'jap_manchukuo',name:'满洲国五年计划',icon:'🏭',days:14,req:['jap_marco'],desc:'在满洲国推行工业五年计划，建设帝国经济圈。（HOI4：Manchuria Five Year Plan）',effects:{res:{steel:80},fac:{mil:1}}}]},{name:'政治与军部',nodes:[{id:'jap_purge',name:'肃清皇道派',icon:'🗡️',days:14,req:[],desc:'二二六事件后清洗皇道派，统制派掌握军部。（HOI4：Purge the Kodoha Faction）',effects:{buff:{stab:10}}},{id:'jap_military',name:'军部大臣现役武官制',icon:'🎩',days:14,req:['jap_purge'],desc:'恢复现役武官制，军部得以左右内阁。（HOI4：Military Ministers\' System）',effects:{buff:{atk:5,stab:5}}},{id:'jap_neworder',name:'新秩序运动',icon:'📯',days:14,req:['jap_military'],desc:'推进国内总动员体制，为总体战奠基。（HOI4：New Order Movement）',effects:{buff:{stab:10}}},{id:'jap_axis',name:'三国同盟条约',icon:'⚫',days:10,req:['jap_marco'],desc:'与德意缔结三国同盟，轴心国阵营正式成型。（HOI4：Tripartite Pact）',effects:{rel:{t:'germany',d:40},buff:{stab:5}}}]},{name:'南进政策',nodes:[{id:'jap_nomonhan',name:'诺门罕停战',icon:'🐫',days:10,req:[],desc:'对苏联保持中立，集中全力南进。（HOI4：Soviet-Japanese Neutrality Pact）',effects:{pact:'ussr',rel:{t:'ussr',d:20}}},{id:'jap_indochina',name:'进驻印度支那',icon:'🌴',days:14,req:['jap_nomonhan'],desc:'进驻法属印度支那，攫取东南亚资源。（HOI4：Occupy Indochina）',effects:{res:{oil:100,steel:60}}},{id:'jap_south',name:'南进政策 · 南方作战',icon:'🗺️',days:21,req:['jap_indochina'],desc:'夺取东南亚资源地带，对美英开战！（HOI4：Strike the Southern Road）',effects:{war:'usa',war2:'uk',buff:{atk:10}},need:{year:1941}},{id:'jap_zuharu',name:'偷袭珍珠港',icon:'✈️',days:14,req:['jap_south'],desc:'虎！虎！虎！重创美国太平洋舰队。（HOI4：Pearl Harbor）',effects:{buff:{atk:20,ws:10}}},{id:'jap_malaya',name:'马来亚登陆',icon:'🌏',days:14,req:['jap_zuharu'],desc:'沿马来半岛快速南下，直取新加坡。（HOI4：Malaya）',effects:{buff:{atk:10}}}]},{name:'联合舰队',nodes:[{id:'jap_fleet',name:'八八舰队',icon:'⚓',days:14,req:[],desc:'建造世界第三强大的海军舰队。（HOI4：Fleet Expansion）',effects:{res:{steel:80}}},{id:'jap_carrier',name:'航母机动部队',icon:'🛩️',days:21,req:['jap_fleet'],desc:'南云忠一的航母打击群成型，舰载机称雄太平洋。（HOI4：Kido Butai）',effects:{buff:{prod:15}}},{id:'jap_yamato',name:'大和号战列舰',icon:'🚢',days:21,req:['jap_carrier'],desc:'史上最大战列舰下水，巨舰大炮主义的巅峰。（HOI4：Yamato Class）',effects:{buff:{def:10},res:{steel:120}}},{id:'jap_zero',name:'零式战斗机',icon:'✈️',days:14,req:['jap_carrier'],desc:'机动性冠绝太平洋的舰载机。（HOI4：Zero）',effects:{buff:{atk:15}}},{id:'jap_kamikaze',name:'神风特攻',icon:'💥',days:14,req:['jap_zuharu'],desc:'一机换一舰的绝望突击，战支虽损但攻击凌厉。（HOI4：Kamikaze）',effects:{buff:{atk:20,ws:-5}}}]},{name:'北进论',nodes:[{id:'jap_kantokuen',name:'关特演 · 窥视西伯利亚',icon:'🐻',days:14,req:['jap_nomonhan'],desc:'关东军特别演习，为可能的对苏作战做准备。（HOI4：Kantokuen）',effects:{buff:{atk:10},res:{man:40}}},{id:'jap_siberia',name:'北进攻苏',icon:'❄️',days:21,req:['jap_kantokuen'],desc:'放弃南下，转而北进取西伯利亚。（HOI4：Pre-emptive War / Hokushin-ron）',effects:{war:'ussr',buff:{atk:10}},need:{year:1941}}]},{name:'过渡国策 · 国体锻造',nodes:[{id:'jap_t_kokutai',name:'国体明征',icon:'🔓',days:7,req:[],desc:'（HOI4：Kokutai）本作没有对应的政治机制，此国策保留为过渡：必须先完成它才能解锁后续国策。',transition:true,effects:{}},{id:'jap_t_milit',name:'军阀势力抬头',icon:'🔓',days:7,req:['jap_t_kokutai'],desc:'（HOI4：Rise of the Militarists）本作没有对应的政治机制，此国策保留为过渡：必须先完成它才能解锁后续国策。',transition:true,effects:{}},{id:'jap_t_grea',name:'大东亚共荣圈构想',icon:'🔓',days:7,req:['jap_t_milit'],desc:'（HOI4：Greater East Asia Co-Prosperity Sphere）本作没有对应的政治机制，此国策保留为过渡：必须先完成它才能解锁后续国策。',transition:true,effects:{}}]}]},italy:{name:'意大利国策树 · 新罗马帝国（钢铁雄心4）',branches:[{name:'复兴罗马',nodes:[{id:'ita_ethiopia',name:'侵略埃塞俄比亚',icon:'🛡️',days:10,req:[],desc:'为洗刷阿杜瓦之耻，出兵东非，战争支持高涨。（HOI4：Ethiopia）',effects:{war:'ethiopia',buff:{atk:10,ws:10}},go:true},{id:'ita_spain',name:'武装干涉西班牙',icon:'🇪🇸',days:14,req:['ita_ethiopia'],desc:'派遣军团援助佛朗哥，在西班牙内战中锻炼部队。（HOI4：Spanish Civil War）',effects:{buff:{atk:5,ws:5}}},{id:'ita_albania',name:'吞并阿尔巴尼亚',icon:'🗺️',days:10,req:['ita_spain'],desc:'控制亚得里亚海东岸，和平吞并阿尔巴尼亚。（HOI4：Albanian Occupation）',effects:{annex:'albania',res:{steel:40}},need:{year:1939},go:true},{id:'ita_greece',name:'进攻希腊',icon:'⚔️',days:14,req:['ita_albania'],desc:'墨索里尼的"平行战争"：向希腊宣战。（HOI4：War with Greece）',effects:{war:'greece',buff:{atk:10}},need:{year:1940},go:true},{id:'ita_egypt',name:'北非攻势',icon:'🏜️',days:14,req:['ita_greece'],desc:'从利比亚向东推进，争夺苏伊士与北非。（HOI4：North Africa）',effects:{war:'egypt',buff:{atk:10}},need:{year:1940}}]},{name:'法西斯体制',nodes:[{id:'ita_march',name:'向罗马进军',icon:'⚫',days:14,req:[],desc:'黑衫军进军罗马，法西斯党夺取政权。（HOI4：March on Rome）',effects:{buff:{stab:10}}},{id:'ita_blackshirt',name:'巩固黑衫军',icon:'🎖️',days:14,req:['ita_march'],desc:'整编黑衫军，强化党内纪律与动员力。（HOI4：Blackshirt Loyalty）',effects:{buff:{atk:5,stab:5}}},{id:'ita_axis',name:'罗马—柏林轴心',icon:'🤝',days:10,req:[],desc:'墨索里尼与希特勒结盟，与德国关系大幅改善。（HOI4：Rome-Berlin Axis）',effects:{rel:{t:'germany',d:50},buff:{stab:5}}},{id:'ita_pactsteel',name:'钢铁条约',icon:'⚙️',days:10,req:['ita_axis'],desc:'德意军事同盟正式化，产能与战争支持提升。（HOI4：Pact of Steel）',effects:{buff:{prod:10,ws:5}}}]},{name:'罗马海军',nodes:[{id:'ita_littorio',name:'利托里奥级战列舰',icon:'⚓',days:14,req:[],desc:'建造现代化的利托里奥级战列舰。（HOI4：Littorio Class）',effects:{buff:{prod:10},res:{steel:80}}},{id:'ita_mare',name:'我们的海 · Mare Nostrum',icon:'🌊',days:21,req:['ita_littorio'],desc:'制霸地中海，恢复罗马帝国的荣光。（HOI4：Mare Nostrum）',effects:{buff:{atk:10,def:10}}},{id:'ita_regia',name:'皇家海军扩建',icon:'🚢',days:14,req:['ita_littorio'],desc:'扩建意大利皇家海军舰队。（HOI4：Naval Expansion）',effects:{fac:{mil:2}}}]},{name:'世界大战',nodes:[{id:'ita_war',name:'对法宣战',icon:'⚔️',days:14,req:['ita_pactsteel'],desc:'趁法国崩溃之际参战，分一杯羹。（HOI4：War with France）',effects:{war:'france',buff:{atk:10}},need:{year:1940}},{id:'ita_uk',name:'对英宣战',icon:'🇬🇧',days:14,req:['ita_war'],desc:'跟随德国对英国开战。（HOI4：War with the UK）',effects:{war:'uk',buff:{atk:10}},need:{year:1940}},{id:'ita_ussr',name:'反斯大林主义远征',icon:'❄️',days:21,req:['ita_pactsteel'],desc:'向东线派兵，参与对苏联的战争。（HOI4：The Fight Against Stalinism）',effects:{war:'ussr',buff:{atk:10}},need:{year:1941}}]},{name:'过渡国策 · 体制建设',nodes:[{id:'ita_t_corp',name:'社团国家',icon:'🔓',days:7,req:[],desc:'（HOI4：Corporate State）本作没有对应的政治机制，此国策保留为过渡：必须先完成它才能解锁后续国策。',transition:true,effects:{}},{id:'ita_t_duce',name:'领袖崇拜',icon:'🔓',days:7,req:['ita_t_corp'],desc:'（HOI4：Cult of the Duce）本作没有对应的政治机制，此国策保留为过渡：必须先完成它才能解锁后续国策。',transition:true,effects:{}}]}]},france:{name:'法国国策树 · 共和国的抉择（钢铁雄心4）',branches:[{name:'国防建设',nodes:[{id:'fra_maginot',name:'马奇诺防线',icon:'🏰',days:14,req:[],desc:'沿东部边境修筑铜墙铁壁般的防御工事。（HOI4：Maginot Line）',effects:{buff:{def:20}}},{id:'fra_mobilize',name:'总动员',icon:'📢',days:14,req:['fra_maginot'],desc:'全民皆兵，扩充后备役兵力。（HOI4：National Mobilization）',effects:{buff:{def:10},res:{man:50}}},{id:'fra_rearm',name:'重整军备',icon:'🔧',days:14,req:['fra_maginot'],desc:'加快军队现代化与装备更新。（HOI4：Begin Rearmament）',effects:{fac:{mil:2},buff:{atk:5}}},{id:'fra_air',name:'航空工业改组',icon:'✈️',days:14,req:['fra_rearm'],desc:'重组航空工业，追赶列强的空军差距。（HOI4：Reorganize the Aviation Industry）',effects:{buff:{atk:10}}}]},{name:'政治抉择',nodes:[{id:'fra_appease',name:'绥靖政策',icon:'🤝',days:10,req:[],desc:'对德妥协退让，换取虚假的和平。（HOI4：Appeasement）',effects:{rel:{t:'germany',d:30},buff:{stab:5}}},{id:'fra_front',name:'人民阵线',icon:'✊',days:14,req:[],desc:'左翼联合执政，推动社会改革与劳工权益。（HOI4：Popular Front）',effects:{buff:{stab:10,prod:5}}},{id:'fra_resist',name:'宁死不降',icon:'🇫🇷',days:14,req:[],desc:'一战老兵的血性：一旦遭到入侵就全民抵抗，绝不屈服。（HOI4：No Further Humiliations）',effects:{buff:{def:15,ws:10}},need:{warFirst:'germany'}},{id:'fra_british',name:'英法协约',icon:'🤝',days:14,req:['fra_appease'],desc:'拉近与英国的关系，构建共同防线。（HOI4：Entente with Britain）',effects:{rel:{t:'uk',d:30}}}]},{name:'帝国与殖民',nodes:[{id:'fra_colonies',name:'开发殖民地',icon:'🌍',days:14,req:[],desc:'开发广阔的海外殖民地，动员其人力与资源。（HOI4：Develop the Colonies）',effects:{res:{steel:100,oil:50}}},{id:'fra_empire',name:'帝国整合',icon:'🏭',days:14,req:['fra_colonies'],desc:'整合帝国经济，提升整体产能。（HOI4：Global Integration）',effects:{fac:{civ:2},buff:{prod:10}}},{id:'fra_suez',name:'拓展苏伊士',icon:'🚢',days:14,req:['fra_empire'],desc:'巩固在中东与苏伊士运河的影响力，保障东方航路。（HOI4：Expand to the Suez）',effects:{buff:{prod:10},res:{oil:100}},need:{year:1939}}]},{name:'自由法国',nodes:[{id:'fra_dunkirk',name:'敦刻尔克大撤退',icon:'🚢',days:10,req:['fra_resist'],desc:'发电机行动：数十万军队撤往英国，保存有生力量。（HOI4：Dunkirk）',effects:{buff:{def:10}}},{id:'fra_resistance',name:'抵抗运动',icon:'✊',days:14,req:['fra_dunkirk'],desc:'地下游击网络骚扰占领军。（HOI4：Resistance）',effects:{buff:{def:10,prod:10}}},{id:'fra_normandy',name:'跟随霸王行动',icon:'🌊',days:21,req:['fra_resistance'],desc:'自由法国随盟军重返欧陆，解放祖国。（HOI4：Overlord）',effects:{buff:{atk:15,ws:10}},need:{year:1944}}]},{name:'过渡国策 · 政治重组',nodes:[{id:'fra_t_rass',name:'民族联合',icon:'🔓',days:7,req:[],desc:'（HOI4：Rassemblement National）本作没有对应的政治机制，此国策保留为过渡：必须先完成它才能解锁后续国策。',transition:true,effects:{}},{id:'fra_t_laic',name:'世俗化巩固',icon:'🔓',days:7,req:['fra_t_rass'],desc:'（HOI4：Laïcité）本作没有对应的政治机制，此国策保留为过渡：必须先完成它才能解锁后续国策。',transition:true,effects:{}}]}]},uk:{name:'英国国策树 · 日不落的黄昏（钢铁雄心4）',branches:[{name:'至暗时刻',nodes:[{id:'uk_appease',name:'绥靖政策',icon:'☂️',days:10,req:[],desc:'"一代人的和平"：与德国周旋，争取备战时间。（HOI4：Appeasement）',effects:{rel:{t:'germany',d:20},buff:{stab:5}}},{id:'uk_churchill',name:'丘吉尔上台',icon:'🎩',days:10,req:[],desc:'"我们将战斗到底！"战争支持大幅高涨。（HOI4：Churchill）',effects:{buff:{ws:20,stab:5}}},{id:'uk_dunkirk',name:'敦刻尔克精神',icon:'🚢',days:14,req:['uk_churchill'],desc:'撤退不是失败：保全的军队成为反攻的火种。（HOI4：Dunkirk）',effects:{buff:{def:15}}},{id:'uk_home',name:'本土防御',icon:'🛡️',days:14,req:['uk_churchill'],desc:'完善本土防御体系，准备抵御入侵。（HOI4：Home Defence）',effects:{buff:{def:10}}},{id:'uk_gasmask',name:'发放防毒面具',icon:'😷',days:14,req:['uk_home'],desc:'为平民与军队配发防毒面具。（HOI4：Issue Gasmasks）',effects:{res:{man:40}}},{id:'uk_overlord',name:'霸王行动',icon:'🌊',days:21,req:['uk_dunkirk'],desc:'诺曼底登陆，反攻欧陆！（HOI4：Operation Overlord）',effects:{war:'germany',buff:{atk:20}},need:{year:1944},go:true}]},{name:'皇家空军',nodes:[{id:'uk_radar',name:'本土链雷达',icon:'📡',days:10,req:[],desc:'道丁系统预警网络，构成不列颠的空防神经。（HOI4：Chain Home Radar）',effects:{buff:{def:10}}},{id:'uk_spitfire',name:'喷火战斗机',icon:'✈️',days:14,req:['uk_radar'],desc:'喷火与飓风，是不列颠空战的利爪。（HOI4：Spitfire）',effects:{buff:{prod:15}}},{id:'uk_battle',name:'不列颠空战',icon:'🛡️',days:14,req:['uk_spitfire'],desc:'"从未有如此多的人，从如此少的人那里得到如此多。"（HOI4：Battle of Britain）',effects:{buff:{def:15,ws:10}}},{id:'uk_bomber',name:'战略轰炸司令部',icon:'💥',days:21,req:['uk_battle'],desc:'千机轰炸德意志腹地，打击其工业与士气。（HOI4：Bomber Command）',effects:{buff:{atk:15}}}]},{name:'帝国与全球战场',nodes:[{id:'uk_guarantee',name:'对波兰安全保证',icon:'🛡️',days:10,req:[],desc:'1939年：承诺保护波兰独立，德国进攻时自动参战。（HOI4：Guarantee Poland）',effects:{buff:{stab:5}}},{id:'uk_desert',name:'北非战役',icon:'🏜️',days:14,req:['uk_guarantee'],desc:'韦维尔与蒙哥马利鏖战利比亚沙漠。（HOI4：Desert War）',effects:{buff:{atk:10}}},{id:'uk_elalamein',name:'阿拉曼战役',icon:'⚡',days:14,req:['uk_desert'],desc:'蒙哥马利的大捷，把德意联军逐出埃及。（HOI4：El Alamein）',effects:{buff:{atk:15,ws:10}}},{id:'uk_burma',name:'缅甸远征军',icon:'🌿',days:14,req:['uk_desert'],desc:'与日军在丛林战场周旋，保卫印度。（HOI4：Burma）',effects:{buff:{atk:10},res:{man:40}}},{id:'uk_empire',name:'强化帝国',icon:'🌍',days:14,req:[],desc:'动员帝国的资源与人力，巩固全球殖民体系。（HOI4：Reinforce the Empire）',effects:{fac:{civ:2},res:{steel:80}}},{id:'uk_rearm',name:'全面重整军备',icon:'🔧',days:14,req:['uk_empire'],desc:'扩充三军军备，为长期战争做准备。（HOI4：General Rearmament）',effects:{fac:{mil:2}}},{id:'uk_atlantic',name:'大西洋海战',icon:'🌊',days:14,req:['uk_rearm'],desc:'保卫跨洋补给线，对抗德国潜艇绞索。（HOI4：Battle of the Atlantic）',effects:{buff:{def:10},res:{steel:60}}}]},{name:'过渡国策 · 举国体制',nodes:[{id:'uk_t_natgov',name:'国民政府',icon:'🔓',days:7,req:[],desc:'（HOI4：National Government）本作没有对应的政治机制，此国策保留为过渡：必须先完成它才能解锁后续国策。',transition:true,effects:{}},{id:'uk_t_common',name:'英联邦协调',icon:'🔓',days:7,req:['uk_t_natgov'],desc:'（HOI4：Commonwealth Ties）本作没有对应的政治机制，此国策保留为过渡：必须先完成它才能解锁后续国策。',transition:true,effects:{}}]}]},usa:{name:'美国国策树 · 民主兵工厂（钢铁雄心4）',branches:[{name:'孤立与参战',nodes:[{id:'us_isolation',name:'孤立主义',icon:'🛋️',days:10,req:[],desc:'远离欧洲战争：稳定上升，但战争支持低迷。（HOI4：America First / Neutrality Act）',effects:{buff:{stab:10,ws:-10}}},{id:'us_lendlease',name:'租借法案',icon:'📦',days:14,req:['us_isolation'],desc:'民主兵工厂开动，向盟国输送海量物资。（HOI4：Lend-Lease Act）',effects:{buff:{prod:25}}},{id:'us_arsenal',name:'民主兵工厂',icon:'🏭',days:14,req:['us_lendlease'],desc:'全面动员工业产能，成为盟国的兵工厂。（HOI4：Arsenal of Democracy）',effects:{fac:{mil:2},buff:{prod:15}}},{id:'us_day',name:'国耻日 · 珍珠港',icon:'🔥',days:14,req:['us_lendlease'],desc:'珍珠港的浓烟唤醒巨人：对日宣战！（HOI4：Day of Infamy / Pearl Harbor）',effects:{war:'japan',buff:{ws:30,atk:15}},need:{year:1941},go:true},{id:'us_normandy',name:'诺曼底登陆',icon:'🚢',days:21,req:['us_day'],desc:'霸王行动：开辟欧洲第二战场，对德宣战。（HOI4：Operation Overlord）',effects:{war:'germany',buff:{atk:20}},need:{year:1944},go:true}]},{name:'工业巨人',nodes:[{id:'us_industry',name:'工业巨人觉醒',icon:'🏭',days:14,req:[],desc:'自由企业的战争动员，工厂遍地开花。（HOI4：Industrial Mobilization）',effects:{fac:{civ:3,mil:2}}},{id:'us_liberty',name:'自由轮下饺子',icon:'🚢',days:14,req:['us_industry'],desc:'霍夫曼的预制件流水线：一天一艘船。（HOI4：Liberty Ships）',effects:{buff:{prod:20}}},{id:'us_manhattan',name:'曼哈顿计划',icon:'☢️',days:30,req:['us_industry'],desc:'绝密的核武器工程。（HOI4：Manhattan Project）',effects:{buff:{atk:10},res:{cash:300}}},{id:'us_nuke',name:'三位一体核试验',icon:'💥',days:21,req:['us_manhattan'],desc:'"我现在成了死神，世界的毁灭者。"（HOI4：Trinity）',effects:{buff:{atk:20},res:{cash:200}}}]},{name:'太平洋战争',nodes:[{id:'us_midway',name:'中途岛海战',icon:'🌀',days:14,req:['us_day'],desc:'AF的伏击：击沉日本四艘主力航母。（HOI4：Midway）',effects:{buff:{atk:15}}},{id:'us_island',name:'跳岛战术',icon:'🏝️',days:14,req:['us_midway'],desc:'越过一个岛，轰炸下一个岛，逐步推进。（HOI4：Island Hopping）',effects:{buff:{atk:10,prod:10}}},{id:'us_iam',name:'重返菲律宾',icon:'🎖️',days:21,req:['us_island'],desc:'"我回来了！"麦克阿瑟涉水上岸。（HOI4：I Shall Return）',effects:{buff:{atk:15,ws:10}}},{id:'us_navyact',name:'两洋海军法案',icon:'⚓',days:14,req:['us_arsenal'],desc:'同时建设大西洋与太平洋舰队，打造双洋海军。（HOI4：Two Ocean Navy Act）',effects:{fac:{mil:2},res:{steel:100}}}]},{name:'过渡国策 · 新政遗产',nodes:[{id:'us_t_newdeal',name:'新政',icon:'🔓',days:7,req:[],desc:'（HOI4：New Deal）本作没有对应的政治机制，此国策保留为过渡：必须先完成它才能解锁后续国策。',transition:true,effects:{}},{id:'us_t_good',name:'睦邻政策',icon:'🔓',days:7,req:['us_t_newdeal'],desc:'（HOI4：Good Neighbor Policy）本作没有对应的政治机制，此国策保留为过渡：必须先完成它才能解锁后续国策。',transition:true,effects:{}},{id:'us_t_neut',name:'中立法案辩论',icon:'🔓',days:7,req:['us_t_good'],desc:'（HOI4：Neutrality Acts）本作没有对应的政治机制，此国策保留为过渡：必须先完成它才能解锁后续国策。',transition:true,effects:{}}]}]},poland:{name:'波兰国策树 · 波兰永不亡（钢铁雄心4）',branches:[{name:'求存图强',nodes:[{id:'pol_alliance',name:'英波同盟',icon:'🤝',days:10,req:[],desc:'获得英国的安全保证，为独立寻求靠山。（HOI4：Alliance with Britain）',effects:{rel:{t:'uk',d:40},buff:{stab:10}}},{id:'pol_mobilize',name:'总动员令',icon:'📢',days:10,req:['pol_alliance'],desc:'一切为了保卫共和国！扩充兵力与战备。（HOI4：Mobilization）',effects:{buff:{def:15,ws:10},res:{man:40}}},{id:'pol_bear',name:'熊之准备',icon:'🐻',days:14,req:['pol_mobilize'],desc:'预判德国的进攻计划，加强边境防御。（HOI4：Preparation）',effects:{buff:{def:10}}},{id:'pol_uprising',name:'华沙起义',icon:'✊',days:14,req:['pol_bear'],desc:'华沙军民悲壮的抵抗，宁死不屈。（HOI4：Warsaw Uprising）',effects:{buff:{def:15,ws:10}}},{id:'pol_exile',name:'流亡政府',icon:'🛫',days:10,req:['pol_uprising'],desc:'政府流亡伦敦，永不承认国家的灭亡。（HOI4：Government in Exile）',effects:{buff:{stab:10,def:10}}}]},{name:'外交纵横',nodes:[{id:'pol_guarantee',name:'波罗的海安全',icon:'🛡️',days:14,req:['pol_alliance'],desc:'联合波罗的海国家，构建东部安全屏障。（HOI4：Baltic Security）',effects:{rel:{t:'lithuania',d:30},buff:{stab:5}}},{id:'pol_czech',name:'保护捷克斯洛伐克',icon:'🤝',days:14,req:['pol_guarantee'],desc:'与捷克斯洛伐克结盟，共同抵制侵略。（HOI4：Protect Czechoslovakia）',effects:{rel:{t:'czechoslovakia',d:30}}},{id:'pol_romania',name:'邀请罗马尼亚',icon:'📜',days:14,req:['pol_guarantee'],desc:'拉拢罗马尼亚加入地区同盟。（HOI4：Morges Pact）',effects:{rel:{t:'romania',d:30}}}]},{name:'军工建设',nodes:[{id:'pol_industry',name:'工业化',icon:'🏭',days:14,req:[],desc:'在国家东部建设新的工业基地。（HOI4：Industrialization）',effects:{fac:{civ:2}}},{id:'pol_army',name:'军队现代化',icon:'🎖️',days:14,req:['pol_industry'],desc:'更新装备与编制，提升军队战斗力。（HOI4：Modernize the Army）',effects:{fac:{mil:2},buff:{atk:10}}},{id:'pol_cavalry',name:'骑兵传统',icon:'🐎',days:14,req:['pol_army'],desc:'发扬波兰骑兵（乌兰）传统，打造精锐机动部队。（HOI4：Uhlans）',effects:{buff:{atk:10}}}]},{name:'过渡国策 · 国家重建',nodes:[{id:'pol_t_san',name:'复兴运动',icon:'🔓',days:7,req:[],desc:'（HOI4：Sanation）本作没有对应的政治机制，此国策保留为过渡：必须先完成它才能解锁后续国策。',transition:true,effects:{}},{id:'pol_t_cath',name:'天主教传统',icon:'🔓',days:7,req:['pol_t_san'],desc:'（HOI4：Catholic Heritage）本作没有对应的政治机制，此国策保留为过渡：必须先完成它才能解锁后续国策。',transition:true,effects:{}}]}]}};
 const FOCUS_GENERIC = {name:'国家发展',branches:[
   {name:'国防建设',nodes:[
     {id:'gen_defense',name:'国防现代化',icon:'🎖️',days:10,req:[],desc:'更新军队装备。',effects:{buff:{atk:5,def:5}}},
@@ -3808,6 +3807,58 @@ function gainExp(u, amount){
   return leveled;
 }
 
+// ==================== v3.0.0 行军遭遇战：敌对部队移动中碰撞即开战 ====================
+// 用户："如果两个部队在移动的时候互相碰撞的话，那么就判定开战。"
+// 语义（已确认）：只有敌对/交战双方碰撞才触发；友军、盟友、傀儡可互相穿过。
+// 判定用 combatSideOf() —— 志愿军按受援国归属，仍听我指挥的志愿军也会打受援国的敌人。
+// 命中阈值按地图坐标（省份中心间距通常几十~上百，10 视为"撞上"）。
+const COLLISION_DIST = 10;
+function resolveCollisions(){
+  let movers = units.filter(u=>u.moving && u.moveTo!==null && u.moveTotal>0);
+  if(movers.length < 2) return;
+  let pos = new Map();
+  movers.forEach(u=>{
+    let from = provinces[u.provinceId], to = provinces[u.moveTo];
+    if(!from || !to) return;
+    let t = Math.max(0, Math.min(1, u.moveProgress/u.moveTotal));
+    pos.set(u.id, {x:from.x+(to.x-from.x)*t, y:from.y+(to.y-from.y)*t, from:from, to:to});
+  });
+  let meet = new Map(); // uid -> encounter province id
+  for(let i=0;i<movers.length;i++){
+    let a=movers[i], pa=pos.get(a.id); if(!pa) continue;
+    for(let j=i+1;j<movers.length;j++){
+      let b=movers[j], pb=pos.get(b.id); if(!pb) continue;
+      if(meet.has(a.id) || meet.has(b.id)) continue;
+      let sa=combatSideOf(a), sb=combatSideOf(b);
+      if(!sa || !sb || sa===sb) continue;
+      if(!areAtWar(sa, sb)) continue;
+      if(Math.hypot(pa.x-pb.x, pa.y-pb.y) > COLLISION_DIST) continue;
+      // 相遇点最近的省（从双方涉及的省里挑）
+      let mx=(pa.x+pb.x)/2, my=(pa.y+pb.y)/2;
+      let cand=[pa.from,pa.to,pb.from,pb.to].filter(Boolean);
+      let best=null, bd=Infinity;
+      cand.forEach(p=>{ let dd=Math.hypot(p.x-mx,p.y-my); if(dd<bd){bd=dd;best=p;} });
+      if(!best) continue;
+      meet.set(a.id, best.id); meet.set(b.id, best.id);
+      let an=COUNTRY_DEFS[sa]?COUNTRY_DEFS[sa].short:sa, bn=COUNTRY_DEFS[sb]?COUNTRY_DEFS[sb].short:sb;
+      addLog('⚔️','遭遇战！'+an+' 与 '+bn+' 的部队在 '+best.name+' 相撞，就地开战');
+    }
+  }
+  if(meet.size===0) return;
+  meet.forEach((pid, uid)=>{
+    let u = units.find(x=>x.id===uid); if(!u) return;
+    let oldP = provinces[u.provinceId];
+    if(oldP) oldP.unitIds = oldP.unitIds.filter(id=>id!==u.id);
+    let newP = provinces[pid];
+    if(newP && newP.unitIds.indexOf(u.id)<0) newP.unitIds.push(u.id);
+    u.provinceId = pid;
+    u.moving=false; u.moveTo=null; u.moveProgress=0; u.moveTotal=0;
+    u.fighting=true; u.fightTarget=pid;
+    if(u._orderAt) delete u._orderAt;
+  });
+  if(typeof SFX!=='undefined' && SFX.attack) SFX.attack();
+}
+
 function fightTick(){
   let battles = [];
   
@@ -4230,7 +4281,9 @@ function moveUnit(unit, toProvinceId){
     return true;
   }
   
-  let dist = Math.hypot(to.x-from.x, to.y-from.y)*2;
+  // v3.0.0：地面单位从相邻「区」出发 —— 用最近区对距离，缩短行军路程
+  let _districtDist = districtPassDist(unit.provinceId, toProvinceId);
+  let dist = (_districtDist!==null ? _districtDist : Math.hypot(to.x-from.x, to.y-from.y))*2;
   
   // Sea crossing rules
   let seaKey = Math.min(unit.provinceId,toProvinceId)+':'+Math.max(unit.provinceId,toProvinceId);
@@ -4498,6 +4551,19 @@ function setZoom(newScale){
   // v2.1.5：引导关卡里「缩放看阵营」这一步靠缩放触发完成判定
   if(game.guidedMission) checkGuideProgress();
   drawMap();
+}
+// v3.0.0：把视野放大到某省并居中，进入「区」视图（DISTRICT_ZOOM）
+function zoomToDistricts(pid){
+  let p = provinces[pid];
+  if(!p || !isFinite(canvas.width)) return false;
+  mapScale = Math.max(DISTRICT_ZOOM, mapScale);
+  mapOffsetX = canvas.width/2 - p.x*mapScale;
+  mapOffsetY = canvas.height/2 - p.y*mapScale;
+  clampView();
+  updateZoomLabel();
+  game.selectedProvince = pid;
+  drawMap();
+  return true;
 }
 function updateZoomLabel(){
   let el = document.getElementById('zoom-label');
@@ -4786,6 +4852,9 @@ WORLD_BORDERS.aden=[[810.7,275.2,815.3,275.2,815.3,279.8,810.7,279.8]];
 const PROVINCE_SHAPES = {};   // pid -> [{x,y},...] 省份拼图块多边形
 const PROVINCE_BBOXES = {};   // pid -> {minX,minY,maxX,maxY} 包围盒（命中检测加速）
 const COUNTRY_OUTLINES = {};  // cid -> [{x1,y1,x2,y2},...] 国家外轮廓边集合
+// v3.0.0 城市细分：省 → 若干「区」。派生数据（由省多边形切出），不进存档，命中仍按整省。
+const PROVINCE_DISTRICTS = {};   // pid -> [{id,name,x,y,poly,area}]
+const DISTRICT_ZOOM = 3;          // 放大到 300% 才显示区（避免默认视图糊成一片）
 
 function mulberry32(seed){
   return function(){
@@ -4860,6 +4929,145 @@ function clipHalfPlane(poly, px, py, qx, qy, keep){
     }
   }
   return out;
+}
+
+// ---- v3.0.0 城市细分：把每个省多边形切成若干「区」----
+// 区的用途：进攻时放大视角显示区，从相邻区发起进攻（缩短行军距离）。
+// 关键约束：命中检测仍按整省（getProvinceAtPoint 不变），区不进存档（随 PROVINCE_SHAPES 重建）。
+function polyCentroid(poly){
+  let a=0,cx=0,cy=0,n=poly.length;
+  for(let i=0;i<n;i++){
+    let p=poly[i], q=poly[(i+1)%n];
+    let f=p.x*q.y-q.x*p.y; a+=f; cx+=(p.x+q.x)*f; cy+=(p.y+q.y)*f;
+  }
+  a*=0.5;
+  if(Math.abs(a)<1e-9){
+    cx=0;cy=0; poly.forEach(p=>{cx+=p.x;cy+=p.y;});
+    return {x:cx/n, y:cy/n};
+  }
+  return {x:cx/(6*a), y:cy/(6*a)};
+}
+function polyAreaAbs(poly){
+  let a=0,n=poly.length;
+  for(let i=0;i<n;i++){ let p=poly[i],q=poly[(i+1)%n]; a+=p.x*q.y-q.x*p.y; }
+  return Math.abs(a)/2;
+}
+// 把省多边形按 bbox 网格切成 nx×ny 个区，每格再和省多边形求交（clipHalfPlane 四次）
+function subdivideProvince(poly, bb, nx, ny){
+  let cells=[];
+  let w=bb.maxX-bb.minX, h=bb.maxY-bb.minY;
+  for(let gy=0; gy<ny; gy++){
+    for(let gx=0; gx<nx; gx++){
+      let x0=bb.minX+w*gx/nx, x1=bb.minX+w*(gx+1)/nx;
+      let y0=bb.minY+h*gy/ny, y1=bb.minY+h*(gy+1)/ny;
+      let c=poly.slice();
+      // 网格裁剪：先垂直带 (x0..x1)，再水平带 (y0..y1)
+      c=clipBoxVertical(c, x0, x1);
+      if(c.length<3) continue;
+      c=clipBoxHorizontal(c, y0, y1);
+      if(c.length<3) continue;
+      let area=polyAreaAbs(c);
+      if(area < 1.2) continue;   // 太小（尖角碎片）丢弃
+      let cen=polyCentroid(c);
+      cells.push({poly:c, cx:cen.x, cy:cen.y, gx, gy, area});
+    }
+  }
+  return cells;
+}
+// 垂直带裁剪：保留 minX<=x<=maxX
+function clipBoxVertical(poly, minX, maxX){
+  let out=[], n=poly.length;
+  for(let i=0;i<n;i++){
+    let s=poly[i], e=poly[(i+1)%n];
+    let sin=s.x>=minX && s.x<=maxX, ein=e.x>=minX && e.x<=maxX;
+    if(sin) out.push(s);
+    if(sin!==ein){
+      let bx = sin ? maxX : minX;
+      let t=(bx-s.x)/(e.x-s.x);
+      out.push({x:bx, y:s.y+(e.y-s.y)*t});
+    }
+  }
+  return out;
+}
+// 水平带裁剪：保留 minY<=y<=maxY
+function clipBoxHorizontal(poly, minY, maxY){
+  let out=[], n=poly.length;
+  for(let i=0;i<n;i++){
+    let s=poly[i], e=poly[(i+1)%n];
+    let sin=s.y>=minY && s.y<=maxY, ein=e.y>=minY && e.y<=maxY;
+    if(sin) out.push(s);
+    if(sin!==ein){
+      let by = sin ? maxY : minY;
+      let t=(by-s.y)/(e.y-s.y);
+      out.push({x:s.x+(e.x-s.x)*t, y:by});
+    }
+  }
+  return out;
+}
+// 为所有省生成区（在 buildProvinceShapes 末尾调用）
+function buildDistricts(){
+  for(let k in PROVINCE_DISTRICTS) delete PROVINCE_DISTRICTS[k];
+  provinces.forEach(p=>{
+    let poly=PROVINCE_SHAPES[p.id], bb=PROVINCE_BBOXES[p.id];
+    if(!poly || poly.length<3 || !bb) return;
+    let w=bb.maxX-bb.minX, h=bb.maxY-bb.minY;
+    // 小岛/微型地区不细分（整省即一城，区没有意义）
+    if(w<8 || h<8) return;
+    // 网格密度随省面积增长：大省 3×3，中等 2×2，小省 2×1
+    let nx = w>=40 ? 3 : 2;
+    let ny = h>=40 ? 3 : (h>=14 ? 2 : 1);
+    let cells=subdivideProvince(poly, bb, nx, ny);
+    if(cells.length<2) return;
+    // 按格子中心到省中心距离排序 → 中间那格叫「中心区」，其余按方位命名
+    let centerDist=cells.map(c=>({c,d:Math.hypot(c.cx-p.x,c.cy-p.y)}));
+    let centerIdx=centerDist.reduce((a,b)=>b.d<a.d?b:a).c;
+    let kinds=[];
+    cells.forEach((c,i)=>{
+      let name;
+      if(c===centerIdx) name='中心区';
+      else{
+        let dx=c.cx-p.x, dy=c.cy-p.y;
+        let vertical = Math.abs(dy)>Math.abs(dx)*1.3;
+        if(vertical) name = dy>0 ? '南区' : '北区';
+        else name = dx>0 ? '东区' : '西区';
+        // 同位多个区用中文数字区分（北二区/西三区），读起来更自然
+        let base = name.replace('区','');
+        let dup = kinds.filter(k=>k===name || k.indexOf(base)===0).length;
+        if(dup>0) name = base + '一二三四五六七八九十'[Math.min(dup,9)] + '区';
+      }
+      kinds.push(name);
+    });
+    PROVINCE_DISTRICTS[p.id]=cells.map((c,i)=>({
+      id:p.id+'_d'+i,
+      name:kinds[i],
+      x:c.cx, y:c.cy,
+      poly:c.poly,
+      area:c.area
+    }));
+  });
+}
+// 从 (x,y) 找最近的区 id（进攻时判定从哪个区出发/抵达）
+function districtNearestId(pid, x, y){
+  let ds=PROVINCE_DISTRICTS[pid];
+  if(!ds || !ds.length) return null;
+  let best=ds[0], bd=Infinity;
+  ds.forEach(d=>{ let dist=Math.hypot(d.x-x,d.y-y); if(dist<bd){bd=dist;best=d;} });
+  return best.id;
+}
+// v3.0.0：两省之间的「最近区对」中心距离 —— 进攻时从相邻区出发，路程比省中心更短
+function districtPassDist(fromPid, toPid){
+  let A=PROVINCE_DISTRICTS[fromPid], B=PROVINCE_DISTRICTS[toPid];
+  let pa=provinces[fromPid], pb=provinces[toPid];
+  if(!pa || !pb) return null;
+  let center = Math.hypot(pa.x-pb.x, pa.y-pb.y);
+  if(!A || !A.length || !B || !B.length) return center;
+  let best=Infinity;
+  for(let a of A) for(let b of B){
+    let d=Math.hypot(a.x-b.x, a.y-b.y);
+    if(d<best) best=d;
+  }
+  // 区对距离只会让行军更短，绝不因为区质心漂移而把路程拖长
+  return Math.min(best, center);
 }
 
 // Andrew monotone chain 凸包：保证抖动后的省块多边形不自交（自交会在填充时挖洞）
@@ -5063,6 +5271,8 @@ function buildProvinceShapes(){  // 清空缓存
     });
     COUNTRY_OUTLINES[cid] = edges;
   }
+  // v3.0.0：省块就绪后派生「区」数据（不进存档）
+  buildDistricts();
 }
 
 function buildTerritories(){
@@ -6098,6 +6308,58 @@ function drawMapStatic(){
   ctx.restore();   // 静态层结束：恢复本函数开头的 translate/scale
 }
 
+// ==================== v3.0.0 城市「区」渲染（动态层，放大到 300% 才显示）====================
+// 只在 mapScale>=DISTRICT_ZOOM 时画；视口裁剪；陆地∩国家 clip；所有线宽/字号 /mapScale + labelPx。
+function drawDistricts(){
+  if(mapScale < DISTRICT_ZOOM) return;
+  let sel = (game.selectedProvince===undefined) ? null : game.selectedProvince;
+  // 自包含视口裁剪（drawMapDynamic 没有 drawMapStatic 的局部 inViewBox）
+  let _m = 90/mapScale;
+  let _vx0 = (-mapOffsetX)/mapScale - _m, _vy0 = (-mapOffsetY)/mapScale - _m;
+  let _vx1 = (canvas.width-mapOffsetX)/mapScale + _m, _vy1 = (canvas.height-mapOffsetY)/mapScale + _m;
+  for(let p of provinces){
+    let ds = PROVINCE_DISTRICTS[p.id];
+    if(!ds || !ds.length) continue;
+    let bb = PROVINCE_BBOXES[p.id];
+    if(bb && (bb.maxX<_vx0 || bb.minX>_vx1 || bb.maxY<_vy0 || bb.minY>_vy1)) continue;
+    let isSel = (sel===p.id);
+    ctx.save();
+    if(!p._outOfBorder){
+      clipLandPath();
+      let owner = borderOwnerOf(p.cid);
+      if(owner) clipCountryPath(owner);
+    }
+    // 选中省：亮边界+区名；其他省：只画淡边界（放大时看清划分，但避免名字糊成一片）
+    let edge = isSel ? 'rgba(255,215,94,0.9)' : 'rgba(200,220,255,0.35)';
+    let fill = isSel ? 'rgba(255,215,94,0.10)' : 'rgba(120,160,220,0.04)';
+    ds.forEach((d,i)=>{
+      let poly=d.poly;
+      if(!poly || poly.length<3) return;
+      ctx.beginPath();
+      ctx.moveTo(poly[0].x, poly[0].y);
+      for(let k=1;k<poly.length;k++) ctx.lineTo(poly[k].x, poly[k].y);
+      ctx.closePath();
+      ctx.fillStyle = fill;
+      ctx.fill();
+      ctx.strokeStyle = edge;
+      ctx.lineWidth = (isSel?1.6:0.8)/mapScale;
+      ctx.stroke();
+      // 区名：只给选中省标注（保持画面清爽）
+      if(isSel){
+        let fs = labelPx(11, 8)/mapScale;
+        ctx.font = 'bold '+fs+'px Microsoft YaHei';
+        ctx.textAlign='center'; ctx.textBaseline='middle';
+        ctx.lineWidth = labelPx(2.5,2)/mapScale;
+        ctx.strokeStyle='rgba(0,0,0,0.8)';
+        ctx.strokeText(d.name, d.x, d.y);
+        ctx.fillStyle = '#ffd75e';
+        ctx.fillText(d.name, d.x, d.y);
+      }
+    });
+    ctx.restore();
+  }
+}
+
 // 冬季飘雪粒子（动态层）：按真实时间连续飘落，和 rAF 同步 → 比原来"每 tick 跳一次"平滑得多。
 // 原来这 14 个点用的是 game.tick 当时间轴，被迫塞在静态层里，导致每 tick 都要重烘焙底图。
 function drawSnowFlurry(){
@@ -6121,6 +6383,9 @@ function drawSnowFlurry(){
 function drawMapDynamic(){
   // 选中/悬停/可攻击的省块与城市标注（原先埋在静态层里 → 鼠标一动就要重烘焙底图）
   drawSelectionOverlay();
+
+  // v3.0.0：放大视图下的城市「区」细分层
+  drawDistricts();
 
   // 冬季飘雪粒子（按真实时间连续飘落 -> 平滑；放在动态层，底图不必因此失效）
   drawSnowFlurry();
@@ -6875,6 +7140,13 @@ function renderProvPanel(){
     html += `<div class="t-info" style="color:#ff7b72">⚑ 占领区 · 从 ${occFrom} 占领</div>`;
   }
   html += `<div class="t-info">地形: ${terrainName(p.terrain)} | 🏰 要塞: ${p.fortLevel>0?('Lv'+p.fortLevel):'无'}</div>`;
+  // v3.0.0 城市细分：显示该市辖区数量 + 放大查看区按钮
+  let _districts = PROVINCE_DISTRICTS[p.id] || [];
+  if(_districts.length){
+    let _dNames = _districts.map(d=>d.name).join('、');
+    html += `<div class="t-info" style="color:#a5d6ff">🏙️ 辖区 ${_districts.length} 个: ${_dNames}</div>`;
+    html += `<div class="t-info"><button class="btn btn-sm" style="background:#1f3a5f;color:#c9e0ff;border:1px solid #2f5a8f;padding:2px 8px;font-size:11px" onclick="zoomToDistricts(${p.id})">🔍 放大查看区</button></div>`;
+  }
   // 💰 税收：与经济结算同口径（民用×3 + 军用×2 /天）；军阀辖区只上缴部分
   let tax = p.civFactories*3 + p.milFactories*2;
   if(isWarlordZone(p)){
@@ -7351,6 +7623,9 @@ function gameTick(){
     }
   });
   
+  // v3.0.0 行军遭遇战：敌对部队移动中碰撞 → 就地开战（在 fightTick 前钉入战场）
+  resolveCollisions();
+
   // Fight resolution
   fightTick();
   
@@ -13326,6 +13601,9 @@ function dropNukeAI(cid, targetProvinceId, targetCtrl){
 // ==================== 国策树 UI ====================
 function focusEffectText(node){
   let e = node.effects||{}, parts=[];
+  // v3.0.0 过渡国策：HOI4 里只给政治点/民族精神等本作无对应机制的国策，
+  // 不再删除，而是保留成"过渡国策"——点完它才能点下一个（作为前置门）。
+  if(node.transition) parts.push('🔓 过渡国策 · 完成后解锁后续国策');
   let b = e.buff||{};
   if(b.atk) parts.push('攻击+'+b.atk+'%');
   if(b.def) parts.push('防御+'+b.def+'%');
@@ -13355,6 +13633,7 @@ function openFocusTree(){
     let nodes = branch.nodes.map(node=>{
       let st = focusNodeState(cid, node);
       let style, badge, prog='';
+      let transTag = node.transition ? '<span style="font-size:8px;color:#a371f7;border:1px solid #6e40c9;border-radius:3px;padding:0 3px;margin-left:3px">过渡</span>' : '';
       if(st==='done'){ style='border-color:#56d364;background:#12261e;color:#7ee787'; badge='✓'; }
       else if(st==='active'){
         style='border-color:#f0c040;background:#2b230d;color:#f0c040';
@@ -13370,7 +13649,7 @@ function openFocusTree(){
       return `<div style="border:1px solid;border-radius:6px;padding:6px 8px;margin-bottom:4px;${style};cursor:${cursor};min-width:120px" ${clickable}>
         <div style="display:flex;align-items:center;gap:6px;font-size:12px">
           <span style="font-size:14px">${node.icon}</span>
-          <b style="flex:1">${node.name}</b>
+          <b style="flex:1">${node.name}${transTag}</b>
           <span style="font-size:10px">${badge}</span>
         </div>
         <div style="font-size:9px;opacity:0.7;margin-top:2px">${node.days}天</div>
@@ -13406,6 +13685,7 @@ function focusDetail(nodeId){
   mpShowModal(`
     <h2>${node.icon} ${node.name}</h2>
     <p style="color:#c9d1d9;font-size:13px;line-height:1.6">${node.desc}</p>
+    ${node.transition?`<div style="color:#a371f7;font-size:11px;background:#1b1526;border:1px solid #6e40c9;border-radius:4px;padding:6px 8px;margin-bottom:8px">🔓 过渡国策：HOI4 中此国策仅提供政治点数/民族精神等本作没有的机制。在本作中它不产生直接效果，但必须先完成它才能解锁后续国策。</div>`:''}
     <div style="border:1px solid #30363d;border-radius:6px;padding:8px;margin:10px 0;font-size:12px">
       <div style="color:#8b949e;font-size:10px;margin-bottom:4px">效果</div>
       <span style="color:#7ee787">${focusEffectText(node)||'—'}</span>
@@ -14377,8 +14657,13 @@ setSpeed = function(s){
 // ---- 版本与更新日志 ----
 // 每次发布新版本：改 GAME_VERSION，并在 UPDATE_HISTORY 顶部加一条。
 // 玩家打开线上版时若版本号与 localStorage 记录不同，就弹「本次版本更新了以下内容」弹窗。
-const GAME_VERSION = 'v2.9.0';
+const GAME_VERSION = 'v3.0.0';
 const UPDATE_HISTORY = [
+  { ver:'v3.0.0', date:'2026-12-19', items:[
+    '🏙️ **城市细分「区」（全新）**：每个城市/省份现在被切成若干「区」（中心区/东区/西区/…）。**点击仍然选中整座城市**，不变；但当你**放大到 300% 以上**（或点省份信息卡里的「🔍 放大查看区」）就会显示区界与区名，选中城市时区名高亮。进攻时部队从**离目标最近的区**出发，行军路程更短、不再「绕远路」。区是根据省的形状自动派生的，不增加存档体积、不影响旧存档',
+    '⚔️ **行军遭遇战**：两支部队在行军途中**撞到一起**就会就地开战——不用再等走到目的地才交火。判定按敌我关系：只有**交战双方**碰撞才打，友军、盟友、傀儡互相穿过不受影响；志愿军按受援国归属判定敌我',
+    '🎯 **国策树对齐 HOI4 + 过渡国策**：八大国的国策树按《钢铁雄心4》还原国策名与分支。HOI4 里只给政治点数/民族精神等本作没有的机制的国策，不再直接删掉，而是保留为「🔓 过渡国策」——点了没有直接效果，但**必须先完成它才能解锁后续国策**，忠实还原原版国策树的推进节奏（本作不支持的政治点数/ doctrine/科研槽等本身仍不实现）',
+  ]},
   { ver:'v2.9.0', date:'2026-12-19', items:[
     '🔧 **部队武器系统（全新）**：现在可以给**每一支部队单独装备武器**了！在「🎖 训练」面板底部的「部队武器升级」列表里逐支升级，最高 **Lv3**。每级武器让该部队**攻击力 +6**（防守时也享受加成），Lv3 满级 +18 攻击。升级消耗对应兵种的装备资源（步兵师用步兵装备、装甲师用坦克等），成本随等级递增（3/6/10）。装备精锐部队、打造王牌之师，攻防兼备',
   ]},
