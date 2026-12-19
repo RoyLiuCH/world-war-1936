@@ -2959,7 +2959,7 @@ function spawnUnitRaw(provinceId, typeKey, countryOverride){
     country: cid,
     hp: type.hp, maxHp: type.hp,
     org: 100, maxOrg: 100,
-    exp: 0, lvl: 0,
+    exp: 0, lvl: 0, weaponLv: 0,
     moving: false, moveTo: null, moveProgress: 0, moveTotal: 0,
     fighting: false, fightTarget: null
   };
@@ -3179,6 +3179,7 @@ function createUnit(provinceId, typeKey){
     maxOrg: 100,
     exp: 0, // 经验值
     lvl: 0, // 等级: 0新兵 1老兵 2精锐 3王牌
+    weaponLv: 0, // 武器等级: 0无 1~3（v2.9.0，每级+6攻击）
     moving: false,
     moveTo: null,
     moveProgress: 0,
@@ -3750,6 +3751,43 @@ function getBombingPower(cid){
   return (bomberLvl ? 5 : 0) + bomberCount * 8; // Each bomber squadron adds bombing power
 }
 
+// ==================== 部队武器（v2.9.0）====================
+// 用户需求：每支部队可单独装备武器，最高 Lv3，装武器后攻击力提升。
+// 消耗对应兵种的装备资源升级；每级 +6 攻击力；Lv 越高加成越大。
+const WEAPON_MAX_LV = 3;
+const WEAPON_ATK_PER_LV = 6;                 // 每级武器 +6 攻击力
+const WEAPON_UPGRADE_COSTS = [3, 6, 10];     // 升到 Lv1/Lv2/Lv3 消耗的对应兵种装备数
+function weaponAtkBonus(u){ return (u && u.weaponLv ? u.weaponLv : 0) * WEAPON_ATK_PER_LV; }
+function weaponNextCost(u){
+  let lv = (u && u.weaponLv) ? u.weaponLv : 0;
+  return lv >= WEAPON_MAX_LV ? null : WEAPON_UPGRADE_COSTS[lv];
+}
+function getWeaponTypeName(u){
+  let t = UNIT_TYPES[u.type] || {};
+  return t.eqName || '步兵装备';
+}
+// 给某支部队升级武器（仅玩家自己的现役部队）
+function upgradeUnitWeapon(unitId){
+  if(!game.player) return {ok:false, why:'未选择国家'};
+  let u = units.find(x=>x.id===unitId);
+  if(!u) return {ok:false, why:'部队不存在'};
+  if(u.country !== game.player) return {ok:false, why:'只能升级自己的部队'};
+  let cost = weaponNextCost(u);
+  if(cost === null) return {ok:false, why:'武器已满级'};
+  let c = countries[game.player];
+  let eqName = getWeaponTypeName(u);
+  if((c.equipment[eqName]||0) < cost){
+    return {ok:false, why:'装备不足：需 '+cost+' '+eqName+'（现有 '+Math.floor(c.equipment[eqName]||0)+'）'};
+  }
+  c.equipment[eqName] -= cost;
+  u.weaponLv = (u.weaponLv||0) + 1;
+  let t = UNIT_TYPES[u.type] || {};
+  addLog('🔧', '⚔️ '+(t.name||'部队')+' 武器升级至 Lv'+u.weaponLv+'（攻击 +'+weaponAtkBonus(u)+'）');
+  if(typeof SFX !== 'undefined' && SFX && SFX.click) SFX.click();
+  updateUI();
+  return {ok:true, lv:u.weaponLv, cost, eqName};
+}
+
 // ==================== 战斗系统 ====================
 // ==================== 部队经验值 ====================
 const EXP_THRESHOLDS = [0, 100, 300, 600]; // 各等级所需经验
@@ -3887,7 +3925,7 @@ function fightTick(){
     
     b.attackers.forEach(u=>{
       let t = UNIT_TYPES[u.type];
-      let atk = t.atk + getCombatBonus(b.aCid, 2);
+      let atk = t.atk + getCombatBonus(b.aCid, 2) + weaponAtkBonus(u); // v2.9.0：武器等级加攻击
       let c = countries[b.aCid];
       if(c.techLevels[0]) atk+=5;
       if(c.techLevels[1]) atk+=8;
@@ -3932,7 +3970,7 @@ function fightTick(){
     
     b.defenders.forEach(u=>{
       let t = UNIT_TYPES[u.type];
-      let def = t.def + getCombatBonus(b.dCid, 3);
+      let def = t.def + getCombatBonus(b.dCid, 3) + weaponAtkBonus(u); // v2.9.0：武器等级也加防御（武器提升整体战力）
       let c = countries[b.dCid];
       if(c.techLevels[4]) def+=10;
       // 经验加成
@@ -11209,7 +11247,35 @@ function renderActiveTab(){
         let myUnits = getUnitsAt(p.id, game.player);
         content.innerHTML += `<div style="margin-top:6px;color:#f0c040">📍${p.name}: ${myUnits.length}个师</div>`;
       }
-      content.innerHTML += `</div></div>`;
+      content.innerHTML += `</div>`;
+
+      // v2.9.0：现役部队武器升级（逐支部队装备武器，最高 Lv3，每级 +6 攻击）
+      let myArmy = units.filter(u=>u.country===game.player);
+      content.innerHTML += `<div class="panel" style="margin-top:6px"><h3>🔧 部队武器升级</h3>`;
+      content.innerHTML += `<p style="font-size:11px;color:#8b949e">给每支部队单独装备武器，最高 Lv3，每级 +6 攻击/防御。消耗对应兵种装备。</p>`;
+      if(myArmy.length === 0){
+        content.innerHTML += `<div style="font-size:11px;color:#8b949e">暂无现役部队</div>`;
+      } else {
+        // 缓冲一次写入，避免 innerHTML += 循环（面板性能铁律）
+        let rows = [];
+        myArmy.forEach(u=>{
+          let t = UNIT_TYPES[u.type] || {};
+          let lv = u.weaponLv||0;
+          let cost = weaponNextCost(u);
+          let eqName = getWeaponTypeName(u);
+          let have = Math.floor(c.equipment[eqName]||0);
+          let canUp = cost!==null && have>=cost;
+          let btn = cost===null
+            ? '<span style="color:#ffd700;font-size:10px">MAX</span>'
+            : `<button class="btn-sm" style="font-size:10px;padding:1px 6px;${canUp?'':'opacity:.45'}" onclick="upgradeUnitWeapon(${u.id})">Lv${lv+1} ${cost}${eqName.slice(0,2)}</button>`;
+          let lvlTag = u.lvl>0?'★'.repeat(u.lvl):'';
+          rows.push(`<div style="display:flex;align-items:center;gap:4px;font-size:11px;margin:2px 0;padding:2px 4px;background:#161b22;border:1px solid #30363d;border-radius:3px">`
+            + `<span style="flex:1">${t.name||u.type} <span style="color:#f0c040">🔧Lv${lv}</span> <span style="color:#8b949e">+${weaponAtkBonus(u)}攻</span>${lvlTag}</span>`
+            + btn + `</div>`);
+        });
+        content.innerHTML += rows.join('');
+      }
+      content.innerHTML += `</div>`;
       break;
       
     case 'tech':
@@ -12916,7 +12982,7 @@ function doLoadFromSlot(slot){
       let u = {
         id: su.id, type: su.type, provinceId: su.provinceId, country: su.country,
         hp: su.hp, maxHp: su.maxHp, org: su.org, maxOrg: su.maxOrg,
-        exp: su.exp || 0, lvl: su.lvl || 0,
+        exp: su.exp || 0, lvl: su.lvl || 0, weaponLv: su.weaponLv || 0,
         moving: false, moveTo: null, moveProgress: 0, moveTotal: 0,
         fighting: false, fightTarget: null
       };
@@ -12993,7 +13059,7 @@ function buildSaveData(){
     units: units.map(u=>({
       id: u.id, type: u.type, provinceId: u.provinceId, country: u.country,
       hp: u.hp, maxHp: u.maxHp, org: u.org, maxOrg: u.maxOrg,
-      exp: u.exp || 0, lvl: u.lvl || 0,
+      exp: u.exp || 0, lvl: u.lvl || 0, weaponLv: u.weaponLv || 0,
       moving: !!u.moving, moveTo: u.moveTo!==undefined?u.moveTo:null,
       moveProgress: u.moveProgress||0, moveTotal: u.moveTotal||0,
       fighting: !!u.fighting, fightTarget: (u.fightTarget!==undefined&&u.fightTarget!==null)?u.fightTarget:null,
@@ -14083,7 +14149,7 @@ function mpApplySnapshot(save){
       let u = {
         id: su.id, type: su.type, provinceId: su.provinceId, country: su.country,
         hp: su.hp, maxHp: su.maxHp, org: su.org, maxOrg: su.maxOrg,
-        exp: su.exp || 0, lvl: su.lvl || 0,
+        exp: su.exp || 0, lvl: su.lvl || 0, weaponLv: su.weaponLv || 0,
         moving: false, moveTo: null, moveProgress: 0, moveTotal: 0,
         fighting: false, fightTarget: null
       };
@@ -14311,8 +14377,11 @@ setSpeed = function(s){
 // ---- 版本与更新日志 ----
 // 每次发布新版本：改 GAME_VERSION，并在 UPDATE_HISTORY 顶部加一条。
 // 玩家打开线上版时若版本号与 localStorage 记录不同，就弹「本次版本更新了以下内容」弹窗。
-const GAME_VERSION = 'v2.8.0';
+const GAME_VERSION = 'v2.9.0';
 const UPDATE_HISTORY = [
+  { ver:'v2.9.0', date:'2026-12-19', items:[
+    '🔧 **部队武器系统（全新）**：现在可以给**每一支部队单独装备武器**了！在「🎖 训练」面板底部的「部队武器升级」列表里逐支升级，最高 **Lv3**。每级武器让该部队**攻击力 +6**（防守时也享受加成），Lv3 满级 +18 攻击。升级消耗对应兵种的装备资源（步兵师用步兵装备、装甲师用坦克等），成本随等级递增（3/6/10）。装备精锐部队、打造王牌之师，攻防兼备',
+  ]},
   { ver:'v2.8.0', date:'2026-12-17', items:[
     '🎭 **宗主国可收取附属国上缴**：宗主国每天从每个存活的附属国（殖民地/保护国/傀儡国都算）收取 **80% 的工厂力量 + 50% 的人力**——收取的部分直接并入宗主的装备生产/现金/人力恢复，附属国自己只剩 20% 工厂 / 50% 人力。总量守恒，不是凭空多造；灭亡的附属国不再上缴。建造面板会显示你收了多少',
     '🛢 **新增可建造建筑「油井」**：在自己的省份建造油井，逐级升级，最高 **Lv3**。每级每天额外产油 **+3🛢**（作为燃料储备，直接计入国家石油产出与燃料评估），等级越高产能越强',
